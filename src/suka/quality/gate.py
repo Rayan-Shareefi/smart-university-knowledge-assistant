@@ -242,31 +242,75 @@ def _gate_chunks(settings: Settings, emitter: LineageEmitter, raise_on_failure: 
 
 
 def _gate_gold(settings: Settings, emitter: LineageEmitter, raise_on_failure: bool) -> GateResult:
-    department = run_gate(
-        gate_name="gate_gold_department_summary",
-        table_path=settings.paths.gold_department_summary,
-        suite_factory=suites.gold_department_suite,
-        asset_name="gold_department_summary",
-        settings=settings,
-        emitter=emitter,
-        raise_on_failure=raise_on_failure,
-    )
-    ingestion = run_gate(
-        gate_name="gate_gold_ingestion_quality",
-        table_path=settings.paths.gold_ingestion_quality,
-        suite_factory=suites.gold_ingestion_quality_suite,
-        asset_name="gold_ingestion_quality",
-        settings=settings,
-        emitter=emitter,
-        raise_on_failure=raise_on_failure,
-    )
-    merged = GateResult(
-        gate="gate_gold",
-        table=f"{department.table}, {ingestion.table}",
-        rows=department.rows + ingestion.rows,
-        success=department.success and ingestion.success,
-        outcomes=department.outcomes + ingestion.outcomes,
-    )
+    """Gate all four Gold tables, reporting every failure rather than the first.
+
+    Each sub-gate runs with `raise_on_failure=False` so a failure in the first
+    table does not short-circuit the rest. An operator looking at a broken
+    Gold layer needs to see everything that is wrong at once, not to fix one
+    table, re-run, and discover the next.
+    """
+    specs = [
+        ("gate_gold_department_summary", settings.paths.gold_department_summary,
+         suites.gold_department_suite, "gold_department_summary"),
+        ("gate_gold_doc_type_summary", settings.paths.gold_doc_type_summary,
+         suites.gold_doc_type_suite, "gold_doc_type_summary"),
+        ("gate_gold_corpus_kpis", settings.paths.gold_corpus_kpis,
+         suites.gold_corpus_kpis_suite, "gold_corpus_kpis"),
+        ("gate_gold_ingestion_quality", settings.paths.gold_ingestion_quality,
+         suites.gold_ingestion_quality_suite, "gold_ingestion_quality"),
+    ]
+
+    datasets = [delta_dataset(path, settings.paths.data_root) for _n, path, _f, _a in specs]
+
+    # An enclosing stage, so the aggregate verdict still produces a FAIL event.
+    # The sub-gates below run with raise_on_failure=False and therefore emit
+    # COMPLETE individually; without this wrapper a failing Gold layer would
+    # raise outside any stage context and emit no FAIL event at all.
+    with emitter.stage(
+        "quality.gate_gold",
+        description="Great Expectations gates over all four Gold tables",
+        inputs=datasets,
+        outputs=datasets,
+    ) as run:
+        results = [
+            run_gate(
+                gate_name=gate_name,
+                table_path=path,
+                suite_factory=factory,
+                asset_name=asset,
+                settings=settings,
+                emitter=emitter,
+                raise_on_failure=False,
+            )
+            for gate_name, path, factory, asset in specs
+        ]
+
+        merged = GateResult(
+            gate="gate_gold",
+            table=", ".join(r.table for r in results),
+            rows=sum(r.rows for r in results),
+            success=all(r.success for r in results),
+            outcomes=[o for r in results for o in r.outcomes],
+        )
+
+        for dataset, result in zip(datasets, results):
+            run.set_quality(dataset["name"], [o.as_assertion() for o in result.outcomes])
+        run.record(
+            tables=len(results),
+            expectations_passed=len(merged.passed),
+            expectations_failed=len(merged.failed),
+        )
+
+        if not merged.success and raise_on_failure:
+            detail = "; ".join(
+                f"{o.expectation}({o.column or 'table'}) observed={o.observed!r}"
+                for o in merged.failed
+            )
+            raise QualityGateFailed(
+                f"gate_gold failed {len(merged.failed)}/{len(merged.outcomes)} expectations "
+                f"across {len(results)} Gold tables: {detail}"
+            )
+
     return merged
 
 

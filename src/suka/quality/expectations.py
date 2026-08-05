@@ -102,6 +102,41 @@ def gold_department_suite() -> gx.ExpectationSuite:
     return suite
 
 
+def gold_doc_type_suite() -> gx.ExpectationSuite:
+    suite = gx.ExpectationSuite(name="suka_gold_doc_type_summary")
+    for expectation in [
+        gxe.ExpectTableRowCountToBeBetween(min_value=1),
+        gxe.ExpectColumnValuesToNotBeNull(column="doc_type"),
+        gxe.ExpectColumnValuesToBeUnique(column="doc_type"),
+        gxe.ExpectColumnValuesToBeInSet(column="doc_type", value_set=DOC_TYPES),
+        gxe.ExpectColumnValuesToBeBetween(column="document_count", min_value=1),
+        gxe.ExpectColumnValuesToBeBetween(column="total_pages", min_value=1),
+        # Every row is a share of the same corpus, so no single type can
+        # account for more than all of it. A value above 100 means the
+        # denominator drifted away from the numerator.
+        gxe.ExpectColumnValuesToBeBetween(column="share_of_corpus_pct", min_value=0, max_value=100),
+        gxe.ExpectColumnValuesToBeBetween(column="avg_chunks_per_document", min_value=0),
+    ]:
+        suite.add_expectation(expectation)
+    return suite
+
+
+def gold_corpus_kpis_suite() -> gx.ExpectationSuite:
+    suite = gx.ExpectationSuite(name="suka_gold_corpus_kpis")
+    for expectation in [
+        gxe.ExpectTableRowCountToBeBetween(min_value=1),
+        gxe.ExpectColumnValuesToNotBeNull(column="metric"),
+        gxe.ExpectColumnValuesToBeUnique(column="metric"),
+        gxe.ExpectColumnValuesToNotBeNull(column="unit"),
+        # KPIs here are counts, averages and percentages; none of them can be
+        # negative, and a negative would mean an aggregate was computed over an
+        # empty or mis-joined frame.
+        gxe.ExpectColumnValuesToBeBetween(column="value", min_value=0),
+    ]:
+        suite.add_expectation(expectation)
+    return suite
+
+
 def gold_ingestion_quality_suite() -> gx.ExpectationSuite:
     suite = gx.ExpectationSuite(name="suka_gold_ingestion_quality")
     for expectation in [
