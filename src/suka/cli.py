@@ -222,6 +222,17 @@ def cmd_ask(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_evidence(args: argparse.Namespace) -> int:
+    """Snapshot the lakehouse into Markdown for the evidence folder."""
+    from . import evidence
+
+    written = evidence.write_all()
+    print("Wrote evidence snapshots:")
+    for name, path in written.items():
+        print(f"  {name:<16} {path}")
+    return 0
+
+
 def cmd_demo(args: argparse.Namespace) -> int:
     """Prove the failure paths: schema enforcement, gate halting, FAIL lineage."""
     from . import demos
@@ -451,6 +462,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--top-n", type=int, default=None, help="how many chunks to ground the answer in")
     p.add_argument("--explain", action="store_true", help="show the retrieval trace")
     p.set_defaults(func=cmd_ask)
+
+    p = sub.add_parser("evidence", help="write Markdown snapshots of the lakehouse")
+    p.set_defaults(func=cmd_evidence)
 
     p = sub.add_parser("demo", help="prove the failure paths behave correctly")
     p.add_argument(
