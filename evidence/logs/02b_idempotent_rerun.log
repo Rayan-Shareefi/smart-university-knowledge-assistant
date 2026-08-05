@@ -1,0 +1,63 @@
+### Silver Delta history BEFORE the repeat run
+Delta transaction log for silver (1 entries, newest first)
+ VER  OPERATION            TIMESTAMP                  METRICS
+--------------------------------------------------------------------------------------------------------------
+   0  WRITE                1785972954860              {}
+
+### Row counts BEFORE
+TABLE                             ROWS  VERSION
+------------------------------------------------
+bronze.documents                    22        0
+quarantine.documents                12        0
+silver.documents                    22        0
+silver.document_chunks             249        0
+gold.department_summary              9        0
+gold.doc_type_summary                9        0
+gold.corpus_kpis                    14        0
+gold.ingestion_quality               1        0
+
+Vector store: {'collection': 'suka_document_chunks', 'vectors': 249}
+BM25 index:   present
+Lineage:      /mnt/d/Claude-Code/Data-Engineer/data/lineage/events.jsonl (present)
+
+### Publishing and consuming the identical corpus a second time
+02:37:16 INFO    openlineage.client.client    OpenLineageClient will use `file` transport
+02:37:16 INFO    suka.lineage                 lineage START  job=ingest.produce run=252acb6e-5b3a-49dc-8646-a1e6f8715eeb
+02:37:17 INFO    suka.lineage                 lineage COMPLETE job=ingest.produce run=252acb6e-5b3a-49dc-8646-a1e6f8715eeb metrics={'batch_id': 'batch-20260805T233716Z-d3bda7', 'valid_sent': 22, 'invalid_sent': 0, 'malformed_json_sent': 0}
+02:37:17 INFO    suka.ingestion.producer      produced 22 messages to suka.documents.raw (22 valid, 0 invalid, 0 malformed JSON)
+Published 22 messages to suka.documents.raw: 22 valid, 0 contract violations, 0 malformed JSON.
+02:37:18 INFO    openlineage.client.client    OpenLineageClient will use `file` transport
+02:37:18 INFO    suka.lineage                 lineage START  job=ingest.consume_validate run=30d97cbc-b5ef-4fb5-9021-d1ab50ea75da
+02:37:27 INFO    suka.lakehouse.delta_io      appended 22 rows to documents -> version 1
+02:37:27 INFO    suka.lineage                 lineage COMPLETE job=ingest.consume_validate run=30d97cbc-b5ef-4fb5-9021-d1ab50ea75da metrics={'consumed': 22, 'accepted': 22, 'rejected': 0}
+02:37:27 INFO    suka.ingestion.consumer      consumed 22 messages: 22 accepted -> Bronze v1, 0 rejected -> quarantine v0 (0.0% rejected)
+Consumed 22 messages: 22 accepted into Bronze (v1), 0 quarantined (v0), rejection rate 0.0%.
+02:37:28 INFO    openlineage.client.client    OpenLineageClient will use `file` transport
+02:37:28 INFO    suka.lineage                 lineage START  job=lakehouse.build_silver run=3c6ea35e-186f-4c9d-83cb-ae0fbae0741c
+02:37:28 INFO    suka.lakehouse.delta_io      merged documents -> version 0 (inserted=0 updated=0 source_rows=22)
+02:37:28 INFO    suka.lineage                 lineage COMPLETE job=lakehouse.build_silver run=3c6ea35e-186f-4c9d-83cb-ae0fbae0741c metrics={'bronze_rows': 44, 'silver_candidates': 22, 'operation': 'merge', 'version': 0, 'num_source_rows': 22, 'num_target_rows_inserted': 0, 'num_target_rows_updated': 0, 'num_target_rows_deleted': 0, 'num_target_rows_copied': 0, 'num_output_rows': 0, 'num_target_files_scanned': 1, 'num_target_files_skipped_during_scan': 0, 'num_target_files_added': 0, 'num_target_files_removed': 0, 'execution_time_ms': 101, 'scan_time_ms': 25, 'rewrite_time_ms': 0}
+02:37:28 INFO    suka.lakehouse.silver        silver built: {'bronze_rows': 44, 'deduplicated_to': 22, 'silver_rows': 22, 'operation': 'merge', 'version': 0, 'num_source_rows': 22, 'num_target_rows_inserted': 0, 'num_target_rows_updated': 0, 'num_target_rows_deleted': 0, 'num_target_rows_copied': 0, 'num_output_rows': 0, 'num_target_files_scanned': 1, 'num_target_files_skipped_during_scan': 0, 'num_target_files_added': 0, 'num_target_files_removed': 0, 'execution_time_ms': 101, 'scan_time_ms': 25, 'rewrite_time_ms': 0}
+Silver: 44 Bronze rows deduplicated to 22, table now holds 22 documents (Delta version 0).
+  MERGE inserted 0 and updated 0 rows (22 source rows evaluated).
+
+### Silver Delta history AFTER the repeat run
+Delta transaction log for silver (1 entries, newest first)
+ VER  OPERATION            TIMESTAMP                  METRICS
+--------------------------------------------------------------------------------------------------------------
+   0  WRITE                1785972954860              {}
+
+### Row counts AFTER
+TABLE                             ROWS  VERSION
+------------------------------------------------
+bronze.documents                    44        1
+quarantine.documents                12        0
+silver.documents                    22        0
+silver.document_chunks             249        0
+gold.department_summary              9        0
+gold.doc_type_summary                9        0
+gold.corpus_kpis                    14        0
+gold.ingestion_quality               1        0
+
+Vector store: {'collection': 'suka_document_chunks', 'vectors': 249}
+BM25 index:   present
+Lineage:      /mnt/d/Claude-Code/Data-Engineer/data/lineage/events.jsonl (present)

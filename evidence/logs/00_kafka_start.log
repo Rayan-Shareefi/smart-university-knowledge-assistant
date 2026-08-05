@@ -1,6 +1,6 @@
-[kafka] formatting KRaft storage (cluster id XBdQFBCLRsu9RvtPIiafxQ)
+[kafka] formatting KRaft storage (cluster id UyK8QwrJQIOWDO-derUi1Q)
 [kafka] starting broker ...
-[kafka] broker pid 237365, log: /home/sbrsh/.suka/kafka.out
+[kafka] broker pid 298253, log: /home/sbrsh/.suka/kafka.out
 [kafka] waiting for broker to accept API requests ...
 [kafka] broker ready after 2s
 [kafka] topic created: suka.documents.raw (3 partitions)

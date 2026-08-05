@@ -1,15 +1,15 @@
-00:48:52 INFO    suka.demos                   running failure-path demo: schema-enforcement
-00:48:53 INFO    suka.demos                   running failure-path demo: gate-failure
-00:48:53 INFO    openlineage.client.client    OpenLineageClient will use `file` transport
-00:48:53 INFO    suka.lineage                 lineage START  job=quality.demo_gate_silver_duplicated_doc_id run=4f43cef8-b76f-45d1-8c8c-ad011e568257
-Calculating Metrics:   0%|          | 0/80 [00:00<?, ?it/s]Calculating Metrics:   0%|          | 0/80 [00:00<?, ?it/s]Calculating Metrics:   5%|▌         | 4/80 [00:00<00:00, 4363.39it/s]Calculating Metrics:   5%|▌         | 4/80 [00:00<00:00, 3403.09it/s]Calculating Metrics:   8%|▊         | 6/80 [00:00<00:00, 4770.77it/s]Calculating Metrics:   8%|▊         | 6/80 [00:00<00:00, 4087.35it/s]Calculating Metrics:  31%|███▏      | 25/80 [00:00<00:00, 3033.37it/s]Calculating Metrics:  31%|███▏      | 25/80 [00:00<00:00, 2942.38it/s]Calculating Metrics: 100%|██████████| 80/80 [00:00<00:00, 3159.08it/s]Calculating Metrics: 100%|██████████| 80/80 [00:00<00:00, 3136.54it/s]Calculating Metrics: 100%|██████████| 80/80 [00:00<00:00, 3129.81it/s]Calculating Metrics: 100%|██████████| 80/80 [00:00<00:00, 3121.49it/s]
-00:48:54 INFO    suka.quality.gate            [FAIL] demo_gate_silver_duplicated_doc_id: 12/13 expectations met on 26 rows of _demo/silver_gate_failure
-00:48:54 ERROR   suka.quality.gate              FAILED expect_column_values_to_be_unique column=doc_id observed=None unexpected=4
-00:48:54 ERROR   suka.lineage                 lineage FAIL   job=quality.demo_gate_silver_duplicated_doc_id run=4f43cef8-b76f-45d1-8c8c-ad011e568257 error=demo_gate_silver_duplicated_doc_id failed 1/13 expectations on _demo/silver_gate_failure: expect_column_values_to_be_unique(doc_id) observed=None
-00:48:54 INFO    suka.demos                   running failure-path demo: lineage-failure
-00:48:54 INFO    openlineage.client.client    OpenLineageClient will use `file` transport
-00:48:54 INFO    suka.lineage                 lineage START  job=demo.deliberate_failure.214854 run=032dab46-f40f-4daf-9150-5e03b05a06a7
-00:48:54 ERROR   suka.lineage                 lineage FAIL   job=demo.deliberate_failure.214854 run=032dab46-f40f-4daf-9150-5e03b05a06a7 error=deliberate failure to demonstrate the FAIL lineage event
+02:39:25 INFO    suka.demos                   running failure-path demo: schema-enforcement
+02:39:26 INFO    suka.demos                   running failure-path demo: gate-failure
+02:39:26 INFO    openlineage.client.client    OpenLineageClient will use `file` transport
+02:39:26 INFO    suka.lineage                 lineage START  job=quality.demo_gate_silver_duplicated_doc_id run=278421f4-209b-4c63-9af7-f9d2b203f6c7
+Calculating Metrics:   0%|          | 0/80 [00:00<?, ?it/s]Calculating Metrics:   0%|          | 0/80 [00:00<?, ?it/s]Calculating Metrics:   5%|▌         | 4/80 [00:00<00:00, 5864.11it/s]Calculating Metrics:   5%|▌         | 4/80 [00:00<00:00, 4316.24it/s]Calculating Metrics:   8%|▊         | 6/80 [00:00<00:00, 5993.29it/s]Calculating Metrics:   8%|▊         | 6/80 [00:00<00:00, 4881.83it/s]Calculating Metrics:  31%|███▏      | 25/80 [00:00<00:00, 3893.42it/s]Calculating Metrics:  31%|███▏      | 25/80 [00:00<00:00, 3731.06it/s]Calculating Metrics: 100%|██████████| 80/80 [00:00<00:00, 3974.42it/s]Calculating Metrics: 100%|██████████| 80/80 [00:00<00:00, 3942.94it/s]Calculating Metrics: 100%|██████████| 80/80 [00:00<00:00, 3932.87it/s]Calculating Metrics: 100%|██████████| 80/80 [00:00<00:00, 3919.91it/s]
+02:39:28 INFO    suka.quality.gate            [FAIL] demo_gate_silver_duplicated_doc_id: 12/13 expectations met on 26 rows of _demo/silver_gate_failure
+02:39:28 ERROR   suka.quality.gate              FAILED expect_column_values_to_be_unique column=doc_id observed=None unexpected=4
+02:39:28 ERROR   suka.lineage                 lineage FAIL   job=quality.demo_gate_silver_duplicated_doc_id run=278421f4-209b-4c63-9af7-f9d2b203f6c7 error=demo_gate_silver_duplicated_doc_id failed 1/13 expectations on _demo/silver_gate_failure: expect_column_values_to_be_unique(doc_id) observed=None
+02:39:28 INFO    suka.demos                   running failure-path demo: lineage-failure
+02:39:28 INFO    openlineage.client.client    OpenLineageClient will use `file` transport
+02:39:28 INFO    suka.lineage                 lineage START  job=demo.deliberate_failure.233928 run=fb2152d1-6c15-4d20-9e58-9349883ca8cd
+02:39:28 ERROR   suka.lineage                 lineage FAIL   job=demo.deliberate_failure.233928 run=fb2152d1-6c15-4d20-9e58-9349883ca8cd error=deliberate failure to demonstrate the FAIL lineage event
 
 DEMO                                         CORRECT  DETAIL
 ----------------------------------------------------------------------------------------------------------------------
@@ -38,7 +38,7 @@ gate_halts_on_duplicate_doc_id               yes      the gate raised QualityGat
                                                         duplicated_doc_ids: ['CYS-PLN-001', 'STU-HSG-001']
                                                         error: demo_gate_silver_duplicated_doc_id failed 1/13 expectations on _demo/silver_gate_failure: expect
 lineage_emits_fail_event                     yes      emitted START -> FAIL (expected START -> FAIL)
-                                                        job: demo.deliberate_failure.214854
+                                                        job: demo.deliberate_failure.233928
                                                         states: ['START', 'FAIL']
                                                         error_message: ValueError: deliberate failure to demonstrate the FAIL lineage event
 

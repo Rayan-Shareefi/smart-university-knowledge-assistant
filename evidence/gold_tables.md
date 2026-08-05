@@ -63,7 +63,7 @@ _Silver holds **24** documents; the tables below are all coarser._
 
 | batch_id | accepted_records | rejected_records | total_records | rejection_rate_pct | distinct_rejection_reasons | top_rejection_field |
 |---|---|---|---|---|---|---|
-| batch-20260805T214947Z-f1a7ae | 22 | 12 | 34 | 35.29 | 9 | <root> |
-| batch-20260805T215046Z-3bdc8d | 5 | 0 | 5 | 0.0 | 0 | none |
+| batch-20260805T234018Z-5ce729 | 22 | 12 | 34 | 35.29 | 9 | <root> |
+| batch-20260805T234106Z-0d5c34 | 5 | 0 | 5 | 0.0 | 0 | none |
 
 
