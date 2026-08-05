@@ -226,9 +226,29 @@ class QuarantineRecord(BaseModel):
         )
 
 
-def validate_payload(payload: dict[str, Any]) -> DocumentEnvelope:
-    """Validate a decoded message against the contract. Raises ValidationError."""
-    return DocumentEnvelope.model_validate(payload)
+def validate_message(raw: bytes | str) -> DocumentEnvelope:
+    """Validate a raw Kafka message body against the contract.
+
+    Validation runs on the JSON bytes rather than on a pre-decoded dict. In
+    strict mode Pydantic will not accept a `str` where a `date` is declared
+    when validating Python objects, but it does accept an ISO-8601 string when
+    validating JSON, because that is JSON's only representation of a date.
+    Decoding first and validating second would therefore reject every
+    well-formed document.
+
+    Validating the bytes also keeps the strictness that matters: a JSON string
+    where an integer is declared is still refused, so `"page_count": "12"` is a
+    contract breach rather than a silent coercion.
+
+    Raises `ValidationError` for both malformed JSON and contract violations;
+    `is_json_decode_error` tells the two apart.
+    """
+    return DocumentEnvelope.model_validate_json(raw)
+
+
+def is_json_decode_error(error: ValidationError) -> bool:
+    """True when the payload was not parseable JSON at all."""
+    return any(e.get("type", "").startswith("json_") for e in error.errors())
 
 
 def _truncate(text: str, limit: int) -> str:
