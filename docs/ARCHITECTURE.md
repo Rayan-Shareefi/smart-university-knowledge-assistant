@@ -318,7 +318,9 @@ store and returning two copies of every answer.
 **A gate is only a gate if failing it prevents the next stage running.** The
 runner raises `QualityGateFailed`. The stage is a separate Airflow task, so the
 exception becomes a failed task, and the default `all_success` trigger rule
-leaves every downstream task in `upstream_failed`, unrun. No custom
+means no downstream task is ever scheduled. `airflow dags test` records them as
+`unrunnable tasks`; a scheduler-backed run marks them `upstream_failed`. Either
+way they do not run, and the DAG run itself ends `state=failed`. No custom
 orchestration logic is involved.
 
 Results are attached to the lineage event **before** the raise, and the FAIL

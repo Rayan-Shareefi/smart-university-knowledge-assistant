@@ -77,7 +77,8 @@ from the target:
 It is also guarded by `s.content_sha256 <> t.content_sha256`, which suppresses
 no-op updates. This is directly observable:
 
-- **Second identical run:** Bronze grows 22 → 44 rows, while Silver reports
+- **Second identical run** (`evidence/logs/02b_idempotent_rerun.log`): Bronze
+  grows 22 → 44 rows, while Silver reports
   `MERGE inserted 0 and updated 0 rows (22 source rows evaluated)` and stays at
   Delta version 0. Delta does not even create a new version.
 - **Update batch:** 3 revisions + 2 new documents drives both branches at once,
@@ -182,9 +183,9 @@ answer.
 | Requirement | Implementation | Evidence |
 |---|---|---|
 | Real Airflow | `apache-airflow` 2.11.2 | `evidence/logs/02_airflow_dag_run.log` |
-| Every stage wired | [`dags/suka_pipeline_dag.py`](../dags/suka_pipeline_dag.py) — 14 tasks | DAG run log shows all 14 marked SUCCESS |
+| Every stage wired | [`dags/suka_pipeline_dag.py`](../dags/suka_pipeline_dag.py) — 15 tasks, starting from `build_corpus` so the DAG is self-sufficient on a fresh clone | DAG run log shows all 15 marked SUCCESS |
 | Correct dependencies | Strict linear chain with gates interleaved between the stages they guard | DAG graph |
-| **A failed gate halts the pipeline** | Gates exit non-zero → task fails → default `all_success` trigger rule leaves downstream tasks `upstream_failed` | `evidence/logs/08_airflow_gate_failure.log` — a real DAG run where the Silver gate fails |
+| **A failed gate halts the pipeline** | Gates exit non-zero → the task fails → the default `all_success` trigger rule means no downstream task is ever scheduled | `evidence/logs/08_airflow_gate_failure.log` — a real DAG run where the Silver gate fails and the run ends `state=failed` |
 
 ```
 begin → produce_to_kafka → consume_and_validate → gate_bronze
@@ -224,7 +225,7 @@ MERGE upserted rather than appended. `suka demo gate-failure` corrupts a copy
 of Silver with duplicate `doc_id` values and shows the gate catching it:
 
 ```
-[FAIL] demo_gate_silver_duplicated_doc_id: 12/13 expectations met on 24 rows
+[FAIL] demo_gate_silver_duplicated_doc_id: 12/13 expectations met on 26 rows
   FAILED expect_column_values_to_be_unique column=doc_id unexpected=4
 QualityGateFailed raised → Airflow task fails → downstream tasks unrun
 ```
@@ -234,13 +235,26 @@ QualityGateFailed raised → Airflow task fails → downstream tasks unrun
 `evidence/logs/08_airflow_gate_failure.log` is a real Airflow run against a
 Silver table deliberately corrupted with a duplicate `doc_id`, injected by
 `suka inject-fault duplicate-doc-id`. That appends a real duplicate row; it does
-not mock a gate result. The run shows `gate_silver` FAILED and every task after
-it left `upstream_failed`, unrun: the chunk table was never rebuilt, the vector
-store was never re-indexed, and the assistant could not have begun answering
-from the corrupted table.
+not mock a gate result.
+
+The log records `gate_silver` as FAILED, then lists every task after it under
+`unrunnable tasks` — they were never scheduled, so they have no state at all.
+The run itself finishes `state=failed`.
+
+```
+Marking task as FAILED. ... task_id=gate_silver
+No tasks to run. unrunnable tasks: {... build_chunks ... gate_chunks ...
+    build_gold ... gate_gold ... build_indexes ... evaluate_rag ...}
+DagRun Finished: ... state=failed
+```
+
+The chunk table was never rebuilt, the vector store was never re-indexed, and
+the assistant could not have begun answering from the corrupted table.
 
 That is Airflow's default `all_success` trigger rule doing the work, not logic
-of ours.
+of ours. A scheduler-backed run reports the same tasks as `upstream_failed`;
+`airflow dags test`, which is what the captured log uses, simply never creates
+them.
 
 ### Lineage carries the quality results
 

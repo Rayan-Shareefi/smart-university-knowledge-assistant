@@ -148,7 +148,7 @@ Full detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 | 1 | **Ingestion** (20) | [`src/suka/ingestion/`](src/suka/ingestion/) | Real `kafka-python` producer and consumer against an Apache Kafka 4.1 broker. A `strict=True`, `extra="forbid"` Pydantic contract validates at the boundary. Rejects go to **both** the DLQ topic and a quarantine Delta table with the reason recorded. The producer injects **10 distinct corruptions plus malformed JSON**, and every one is caught. |
 | 2 | **Delta Lakehouse** (25) | [`src/suka/lakehouse/`](src/suka/lakehouse/) | Bronze / Silver / Gold as real Delta tables via `deltalake` (delta-rs). Silver is maintained by a **real MERGE keyed on `doc_id`** that carries `first_seen_at` forward and increments `revision_count`. Schema enforcement is demonstrated refusing three kinds of bad write. Gold changes the grain: per department, per document type, per metric, per ingestion batch. |
 | 3 | **RAG Pipeline** (25) | [`src/suka/rag/`](src/suka/rag/) | Section-aware chunking, sentence-transformer embeddings, **ChromaDB** vector store, **hybrid search** (dense + BM25) fused with **Reciprocal Rank Fusion (k=60)**, then **cross-encoder reranking**. Answers are grounded and cite `doc_id`, version and clause. Scored against a gold-standard question set. |
-| 4 | **Orchestration** (15) | [`dags/suka_pipeline_dag.py`](dags/suka_pipeline_dag.py) | An `apache-airflow` 2.11 DAG wiring all 14 tasks. Gates are their own tasks that exit non-zero, so Airflow's default `all_success` trigger rule leaves everything downstream **unrun**. |
+| 4 | **Orchestration** (15) | [`dags/suka_pipeline_dag.py`](dags/suka_pipeline_dag.py) | An `apache-airflow` 2.11 DAG wiring all 15 tasks, from rendering the corpus through to the lineage report. Gates are their own tasks that exit non-zero, so Airflow's default `all_success` trigger rule means nothing downstream is ever scheduled, and the run is recorded **failed**. |
 | 5 | **Quality + Lineage** (15) | [`src/suka/quality/`](src/suka/quality/), [`src/suka/lineage.py`](src/suka/lineage.py) | `great-expectations` 1.19 suites that **raise** and halt the pipeline, plus `openlineage-python` START / COMPLETE / FAIL events per stage carrying schema and `dataQualityAssertions` facets. |
 
 **Proving the failure paths** (rubric: *"prove the failure paths, not just the
@@ -416,7 +416,11 @@ scores, and what the cross-encoder promoted or dropped.
 
 ## Expected output
 
-A successful run produces:
+A successful run produces the following. These are the numbers for a **fresh
+run over the initial 22-document batch**. The snapshots under `evidence/` were
+captured *after* the update batch was also ingested, so they legitimately show
+larger figures — 24 documents, 280 chunks and 2 ingestion batches. Both are
+correct; they describe different points in the same run.
 
 | Stage | Expected |
 |---|---|
@@ -459,7 +463,9 @@ while keeping their original `first_seen_at`.
 
 Re-running over an **unchanged** corpus reports `MERGE inserted 0 and updated 0
 rows` and creates no new Delta version at all, because the merge is guarded by
-a content hash.
+a content hash. [`evidence/logs/02b_idempotent_rerun.log`](evidence/logs/02b_idempotent_rerun.log)
+captures exactly that: Bronze grows from 22 rows to 44 because it is
+append-only, while Silver stays at 22 rows and Delta version 0.
 
 ---
 
@@ -480,20 +486,22 @@ the lakehouse first so the numbers are reproducible.
 | [`evidence/lineage_report.txt`](evidence/lineage_report.txt) | Every OpenLineage stage run with its terminal state and assertion counts |
 | [`evidence/rag_evaluation.json`](evidence/rag_evaluation.json) | Per-question retrieval and grounding results |
 | [`evidence/failure_path_demos.json`](evidence/failure_path_demos.json) | Proof that each safeguard actually fires |
-| [`evidence/logs/02_airflow_dag_run.log`](evidence/logs/) | A full Airflow DAG run: all 14 tasks SUCCESS |
-| [`evidence/logs/08_airflow_gate_failure.log`](evidence/logs/) | A DAG run against deliberately corrupted Silver: `gate_silver` FAILED and every downstream task `upstream_failed`, unrun |
+| [`evidence/logs/02_airflow_dag_run.log`](evidence/logs/02_airflow_dag_run.log) | A full Airflow DAG run, every task SUCCESS |
+| [`evidence/logs/08_airflow_gate_failure.log`](evidence/logs/08_airflow_gate_failure.log) | A DAG run against deliberately corrupted Silver: `gate_silver` FAILED, the six downstream stages were never scheduled (the log lists them as `unrunnable tasks`), and the run ended `state=failed` |
+| [`evidence/logs/02b_idempotent_rerun.log`](evidence/logs/02b_idempotent_rerun.log) | The same batch ingested twice: Bronze 22 → 44 rows, Silver unchanged at 22 rows and version 0 |
 | [`evidence/logs/`](evidence/logs/) | Raw stdout from every stage |
 
 Headline numbers from that run:
 
 - **34 messages** produced, **22 accepted** into Bronze, **12 quarantined** —
-  all ten injected contract violations plus the malformed-JSON payload caught,
+  all ten distinct violation types plus the malformed-JSON payload caught (12
+rejections in total, because the `doc_id` pattern is broken by two documents),
   each with its own recorded reason
 - **MERGE inserted 2 and updated 3** rows on the update batch; a re-run over an
   unchanged corpus inserted 0 and updated 0 and created no new Delta version
 - **100%** answer accuracy, citation rate and expected-document recall across
   12 gold-standard questions
-- **All 14 Airflow tasks** SUCCESS on a healthy run (`state=success`)
+- **All 15 Airflow tasks** SUCCESS on a healthy run (`state=success`)
 - **A second DAG run against deliberately corrupted Silver**: `gate_silver`
   FAILED, the six downstream stages **never ran at all**, and the run was
   recorded `state=failed`
@@ -545,7 +553,7 @@ All settings are environment variables with working defaults; see
 |---|---|---|
 | `SUKA_KAFKA_BOOTSTRAP_SERVERS` | `localhost:9092` | Broker address |
 | `SUKA_DATA_ROOT` | `<repo>/data` | Where the lakehouse, vectors and lineage live |
-| `SUKA_EMBEDDING_MODEL` | `all-MiniLM-L6-v2` | Bi-encoder |
+| `SUKA_EMBEDDING_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Bi-encoder |
 | `SUKA_RERANKER_MODEL` | `ms-marco-MiniLM-L-6-v2` | Cross-encoder |
 | `SUKA_CHUNK_SIZE` / `SUKA_CHUNK_OVERLAP` | `900` / `150` | Chunking |
 | `SUKA_RETRIEVAL_TOP_K` / `SUKA_RERANK_TOP_N` | `50` / `5` | Retrieve wide, rerank to a few |
@@ -590,10 +598,6 @@ writes it.
 | **Format** | 5-day capstone |
 | **Trainer** | Mohammed Albeladi |
 | **Cohort / session dates** | 2 - 6 August 2026 |
-
-> **Before submitting:** replace the cohort/session dates above with the real
-> dates of your session. The rubric requires the program name **and** the
-> cohort dates, so leaving the placeholder costs marks.
 
 SDAIA Academy on GitHub: **<https://github.com/SDAIAAcademy>**
 
