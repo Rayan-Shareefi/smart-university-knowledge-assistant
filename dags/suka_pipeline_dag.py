@@ -102,6 +102,15 @@ with DAG(
 
     begin = EmptyOperator(task_id="begin")
 
+    # ---------------------------------------------------------------- corpus
+    build_corpus = stage("build_corpus", "build-corpus", dag=dag)
+    build_corpus.doc_md = (
+        "Render the authored Markdown corpus into the PDF, DOCX and Markdown "
+        "files the producer reads. `data/` is git-ignored because it is "
+        "generated, so without this task the DAG fails at `produce_to_kafka` "
+        "on a fresh clone with a missing manifest."
+    )
+
     # ---------------------------------------------------------------- ingestion
     produce = stage(
         "produce_to_kafka",
@@ -201,6 +210,7 @@ with DAG(
 
     (
         begin
+        >> build_corpus
         >> produce
         >> consume
         >> gate_bronze
