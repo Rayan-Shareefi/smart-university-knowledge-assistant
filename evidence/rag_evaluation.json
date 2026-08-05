@@ -24,14 +24,13 @@
     {
       "question": "How many credit hours are required to complete a bachelor's degree?",
       "answered": true,
-      "answer": "6.2 The 30 credit hours of the Preparatory Year are not counted toward the 132 credit hours required for the bachelor's degree and are recorded on a separate transcript. [2] 2.2 Students admitted through the Preparatory Year complete one year of 30 credit hours, which are not counted toward the bachelor's degree. [4] 2.1 The bachelor's degree requires 132 credit hours, distributed as follows. | Component | Credit hours | Notes | University requirements | 24 | Islamic culture, Arabic, English, and | general education courses | College requirements | 33 | Common computing, mathematics, | and statistics core | Major requirements [1] of 40 transferred credit hours, each with a grade of at least C (2.00). Surplus credit hours beyond 132 do | not substitute for a missing component. [1]",
+      "answer": "6.2 The 30 credit hours of the Preparatory Year are not counted toward the 132 credit hours required for the bachelor's degree and are recorded on a separate transcript. [2] 2.1 The bachelor's degree requires 132 credit hours, distributed as follows. | Component | Credit hours | Notes | University requirements | 24 | Islamic culture, Arabic, English, and | general education courses | College requirements | 33 | Common computing, mathematics, | and statistics core | Major requirements [1] 6.4 A student who does not complete the Preparatory Year within two academic years is withdrawn. [2] of 40 transferred credit hours, each with a grade of at least C (2.00). Surplus credit hours beyond 132 do | not substitute for a missing component. [1]",
       "correct": true,
       "cited": true,
       "expected_doc_id": "CCS-GRD-001",
       "cited_doc_ids": [
         "CCS-GRD-001",
-        "ADM-ADM-001",
-        "CCS-REG-001"
+        "ADM-ADM-001"
       ],
       "retrieved_expected_doc": true,
       "top_rerank_score": 7.345
@@ -39,16 +38,17 @@
     {
       "question": "How many credit hours is SWE 321 Software Architecture and Design?",
       "answered": true,
-      "answer": "Software Engineering Core Course Descriptions > Course descriptions > SWE 321 Software Architecture and Design [3] Credit hours: 3 | Prerequisites: SWE 321, 100 credit hours completed The first half of the capstone sequence. [2] SWE 498 requires at least 100 completed credit hours, and a student following [1] Major electives are chosen from an approved list that currently includes CSC 361 Computer Networks, CSC 380 based advanced topics, SWE 211 Introduction to Software Engineering, SWE 321 Software Architecture and Design, CYS 241 Fundamentals of Cybersecurity and CYS 341 Cryptography. [1]",
+      "answer": "Software Engineering Core Course Descriptions > Course descriptions > SWE 321 Software Architecture and Design [4] Major electives are chosen from an approved list that includes DSA 201 Introduction to Data Science, DSA 311 Machine Learning, DSA 331 Big Data Engineering, CSC 329 Distributed Systems, SWE 321 Software Architecture and Design and SWE 455 DevOps and Continuous Delivery, each of 3 credit hours, so [2] Major electives are chosen from an approved list that currently includes CSC 361 Computer Networks, CSC 380 based advanced topics, SWE 211 Introduction to Software Engineering, SWE 321 Software Architecture and Design, CYS 241 Fundamentals of Cybersecurity and CYS 341 Cryptography. [1] Credit hours: 3 | Prerequisites: SWE 321, 100 credit hours completed The first half of the capstone sequence. [3]",
       "correct": true,
       "cited": true,
       "expected_doc_id": "SWE-CRS-001",
       "cited_doc_ids": [
         "DSA-PLN-001",
+        "CYS-PLN-001",
         "SWE-CRS-001"
       ],
       "retrieved_expected_doc": true,
-      "top_rerank_score": 7.004
+      "top_rerank_score": 7.045
     },
     {
       "question": "What cumulative GPA is required to qualify for a merit scholarship?",
@@ -123,7 +123,7 @@
     {
       "question": "What happens after three consecutive academic warnings?",
       "answered": true,
-      "answer": "6.1 A student who receives 3 consecutive academic warnings is dismissed from the College. [1] Academic Advising and Probation Policy > Article 6: Academic Dismissal [1] 9.1 A housing place is withdrawn where the resident ceases to be registered, is suspended or dismissed from the university, fails to pay the housing fee, sublets or transfers the room, commits a serious residence offence under Article 6, or receives three written warnings in one academic year. [5] Academic Advising and Probation Policy > Article 3: Academic Warning [2]",
+      "answer": "6.1 A student who receives 3 consecutive academic warnings is dismissed from the College. [1] 9.1 A housing place is withdrawn where the resident ceases to be registered, is suspended or dismissed, fails to pay the fee, sublets or transfers the room, commits a serious residence offence, or receives three written warnings in one academic year. [5] Academic Advising and Probation Policy > Article 6: Academic Dismissal [1] Academic Advising and Probation Policy > Article 3: Academic Warning [2]",
       "correct": true,
       "cited": true,
       "expected_doc_id": "CCS-REG-003",
@@ -151,7 +151,7 @@
     {
       "question": "What is the weight of the final examination in the course grade?",
       "answered": true,
-      "answer": "2.1 The final mark in every undergraduate course is composed as follows. | Component | Weight | Coursework | 30% | Midterm examination | 30% | Final examination | 40% | Total | 100% | 2.2 Coursework comprises assignments, laboratory work, quizzes, and project deliverables. Its distribution | is stated in the syllabus issued in week 1 and may not change after week 3. [1] Examination and Assessment Regulations > Article 7: The Incomplete Grade [2] 2.3 The midterm is held between weeks 7 and 9, and a course may substitute two midterms of 15% each | where the syllabus says so. The final examination follows week 15 and covers the whole course unless the | syllabus states otherwise. [1] Examination and Assessment Regulations > Article 8: Results and Grade Appeals [3]",
+      "answer": "2.1 The final mark in every undergraduate course is composed as follows. | Component | Weight | Coursework | 30% | Midterm examination | 30% | Final examination | 40% | Total | 100% | 2.2 Coursework comprises assignments, laboratory work, quizzes, and project deliverables, as stated in | the syllabus issued in week 1 and unchanged after week 3. [1] Examination and Assessment Regulations > Article 7: The Incomplete Grade [2] 2.3 The midterm falls between weeks 7 and 9, or two midterms of 15% each where the syllabus says so. | The final examination follows week 15 and covers the whole course. [1] Examination and Assessment Regulations > Article 8: Results and Grade Appeals [3]",
       "correct": true,
       "cited": true,
       "expected_doc_id": "CCS-EXM-001",
@@ -159,7 +159,7 @@
         "CCS-EXM-001"
       ],
       "retrieved_expected_doc": true,
-      "top_rerank_score": 3.755
+      "top_rerank_score": 4.024
     },
     {
       "question": "What minimum cumulative GPA is needed to graduate?",

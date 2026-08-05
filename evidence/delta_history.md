@@ -30,7 +30,7 @@ MERGE operations appear, with the rows each one inserted and updated.
 
 
 
-## `silver.document_chunks` (current version 1, 282 rows)
+## `silver.document_chunks` (current version 1, 280 rows)
 
 | version | operation | metrics |
 |---|---|---|

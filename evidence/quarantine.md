@@ -56,7 +56,7 @@ Each row is one clause of the data contract, deliberately violated by the produc
 
 ## Example: full error detail
 
-Record `suka.documents.raw-0-2` from batch `batch-20260805T203502Z-c780bb`:
+Record `suka.documents.raw-0-2` from batch `batch-20260805T204556Z-1936ad`:
 
 ```json
 [
