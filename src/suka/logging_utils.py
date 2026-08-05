@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 import os
 import sys
+import warnings
 from pathlib import Path
 
 FORMAT = "%(asctime)s %(levelname)-7s %(name)-28s %(message)s"
@@ -33,3 +34,12 @@ def configure(level: str | None = None, *, log_file: Path | None = None) -> None
     # buries the pipeline's own output.
     for noisy in ("kafka", "chromadb", "httpx", "urllib3", "great_expectations", "sentence_transformers"):
         logging.getLogger(noisy).setLevel(logging.WARNING)
+
+    # huggingface_hub warns on every model load that the request is
+    # unauthenticated. It is advice about rate limits, not a problem: the
+    # models here are public and cached after the first run. Left alone it is
+    # the first thing printed by every command.
+    for chatty in ("huggingface_hub", "transformers", "filelock"):
+        logging.getLogger(chatty).setLevel(logging.ERROR)
+    warnings.filterwarnings("ignore", message=r".*unauthenticated requests.*")
+    warnings.filterwarnings("ignore", category=FutureWarning, module="sentence_transformers")

@@ -22,6 +22,18 @@ from ..config import get_settings
 log = logging.getLogger(__name__)
 
 
+def _dimension_of(model) -> int:
+    """Vector width, across sentence-transformers versions.
+
+    `get_sentence_embedding_dimension` was renamed to `get_embedding_dimension`
+    in sentence-transformers 5; calling the old name still works but emits a
+    FutureWarning on every load, which is noise in every log and, on Windows,
+    is enough to make PowerShell treat the run as failed.
+    """
+    getter = getattr(model, "get_embedding_dimension", None) or model.get_sentence_embedding_dimension
+    return int(getter())
+
+
 @lru_cache(maxsize=2)
 def get_encoder(model_name: str | None = None):
     from sentence_transformers import SentenceTransformer
@@ -29,15 +41,12 @@ def get_encoder(model_name: str | None = None):
     model_name = model_name or get_settings().rag.embedding_model
     log.info("loading embedding model %s", model_name)
     model = SentenceTransformer(model_name)
-    log.info(
-        "embedding model ready: %s (dimension %d)",
-        model_name, model.get_sentence_embedding_dimension(),
-    )
+    log.info("embedding model ready: %s (dimension %d)", model_name, _dimension_of(model))
     return model
 
 
 def embedding_dimension(model_name: str | None = None) -> int:
-    return int(get_encoder(model_name).get_sentence_embedding_dimension())
+    return _dimension_of(get_encoder(model_name))
 
 
 def embed_documents(texts: list[str], *, model_name: str | None = None, batch_size: int = 64) -> np.ndarray:

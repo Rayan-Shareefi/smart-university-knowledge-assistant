@@ -498,7 +498,16 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    logging_utils.configure(args.log_level, log_file=args.log_file)
+
+    # `ask` is the one command whose output a person reads directly, so it
+    # stays quiet unless the retrieval trace was requested or a level was set
+    # explicitly. Every other command is a pipeline stage whose log *is* the
+    # output.
+    level = args.log_level
+    if level is None and args.command == "ask" and not getattr(args, "explain", False):
+        level = "WARNING"
+
+    logging_utils.configure(level, log_file=args.log_file)
     get_settings().paths.ensure()
     return args.func(args)
 
