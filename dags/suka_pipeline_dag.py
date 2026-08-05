@@ -1,4 +1,4 @@
-"""Airflow DAG for the Smart University Knowledge Assistant pipeline.
+﻿"""Airflow DAG for the Smart University Knowledge Assistant pipeline.
 
     produce -> consume -> gate_bronze -> build_silver -> gate_silver
             -> build_chunks -> gate_chunks -> build_gold -> gate_gold
@@ -28,6 +28,7 @@ produced for a failed run, which is exactly when someone needs to read it.
 from __future__ import annotations
 
 import os
+import shlex
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -39,7 +40,13 @@ from airflow.operators.empty import EmptyOperator
 # Set these in the Airflow environment (or airflow.cfg env vars) to point the
 # DAG at a checkout and a Python environment.
 REPO_ROOT = os.environ.get("SUKA_REPO_ROOT", str(Path(__file__).resolve().parents[1]))
-PYTHON_BIN = os.environ.get("SUKA_PYTHON", f"{os.environ['HOME']}/.venvs/suka/bin/python")
+
+# `os.environ.get(key, default)` evaluates its default eagerly, so writing
+# os.environ['HOME'] inline would raise KeyError while *parsing this file* on
+# any host where HOME is unset - systemd units and slim containers, typically -
+# even when SUKA_PYTHON is set. The DAG would then never appear in the UI at
+# all. Path.home() falls back to the password database instead of raising.
+PYTHON_BIN = os.environ.get("SUKA_PYTHON") or str(Path.home() / ".venvs" / "suka" / "bin" / "python")
 
 DEFAULT_ARGS = {
     "owner": "suka",
@@ -50,17 +57,32 @@ DEFAULT_ARGS = {
 }
 
 
-def stage(task_id: str, command: str, *, dag: DAG, trigger_rule: str = "all_success") -> BashOperator:
-    """One pipeline stage, run through the pipeline virtual environment."""
+def stage(
+    task_id: str,
+    command: str,
+    *,
+    dag: DAG,
+    trigger_rule: str = "all_success",
+    retries: int | None = None,
+) -> BashOperator:
+    """One pipeline stage, run through the pipeline virtual environment.
+
+    Paths are shell-quoted: a checkout under "C:\\Users\\My Name\\..." reaches
+    WSL as a path containing a space, which would otherwise split into two
+    arguments and fail with a confusing "No such file or directory".
+    """
+    repo = shlex.quote(REPO_ROOT)
+    python = shlex.quote(PYTHON_BIN)
     return BashOperator(
         task_id=task_id,
         bash_command=(
-            f"cd {REPO_ROOT} && "
-            f"PYTHONPATH={REPO_ROOT}/src "
-            f"SUKA_PIPELINE_RUN_ID={{{{ run_id }}}} "
-            f"{PYTHON_BIN} -m suka.cli {command}"
+            f"cd {repo} && "
+            f"PYTHONPATH={repo}/src "
+            f'SUKA_PIPELINE_RUN_ID="{{{{ run_id }}}}" '
+            f"{python} -m suka.cli {command}"
         ),
         trigger_rule=trigger_rule,
+        retries=retries,
         dag=dag,
     )
 
@@ -104,7 +126,10 @@ with DAG(
         "they failed. Kafka offsets are committed only after the Delta write."
     )
 
-    gate_bronze = stage("gate_bronze", "gate bronze", dag=dag)
+    # Gates get no retries. They fail on deterministic bad data, so retrying
+    # only delays the failure by the retry interval and makes the DAG look
+    # flaky when it is in fact working exactly as designed.
+    gate_bronze = stage("gate_bronze", "gate bronze", dag=dag, retries=0)
     gate_bronze.doc_md = (
         "Great Expectations suite over Bronze. A failure here stops the run "
         "before any document is promoted to Silver."
@@ -118,7 +143,7 @@ with DAG(
         "unseen documents are inserted."
     )
 
-    gate_silver = stage("gate_silver", "gate silver", dag=dag)
+    gate_silver = stage("gate_silver", "gate silver", dag=dag, retries=0)
     gate_silver.doc_md = (
         "Asserts one row per `doc_id`, which is the check that the MERGE "
         "upserted rather than appended. A duplicate here would otherwise reach "
@@ -126,7 +151,7 @@ with DAG(
     )
 
     build_chunks = stage("build_chunks", "chunk", dag=dag)
-    gate_chunks = stage("gate_chunks", "gate chunks", dag=dag)
+    gate_chunks = stage("gate_chunks", "gate chunks", dag=dag, retries=0)
 
     build_gold = stage("build_gold", "gold", dag=dag)
     build_gold.doc_md = (
@@ -134,7 +159,7 @@ with DAG(
         "corpus-wide KPIs, and per-batch ingestion quality."
     )
 
-    gate_gold = stage("gate_gold", "gate gold", dag=dag)
+    gate_gold = stage("gate_gold", "gate gold", dag=dag, retries=0)
 
     # ---------------------------------------------------------------- rag
     build_indexes = stage("build_indexes", "index", dag=dag)
