@@ -226,9 +226,10 @@ def _gate_silver(settings: Settings, emitter: LineageEmitter, raise_on_failure: 
 
 
 def _gate_chunks(settings: Settings, emitter: LineageEmitter, raise_on_failure: bool) -> GateResult:
-    # Chunks may exceed the configured size by the overlap carried from the
-    # previous chunk, so the ceiling allows for that plus a small margin.
-    ceiling = settings.rag.chunk_size + settings.rag.chunk_overlap + 200
+    # A chunk may exceed the configured size by the overlap carried from the
+    # previous chunk plus the heading path prepended to make it
+    # self-describing, so the ceiling allows for both plus a margin.
+    ceiling = settings.rag.chunk_size + settings.rag.chunk_overlap + 400
     return run_gate(
         gate_name="gate_chunks",
         table_path=settings.paths.silver_chunks,

@@ -174,13 +174,21 @@ def build_chunks(
                 chunk_size=settings.rag.chunk_size,
                 chunk_overlap=settings.rag.chunk_overlap,
             ):
+                # Prepend the heading path so the chunk is self-describing.
+                # Splitting at headings moves the identifying words out of the
+                # body: the chunk under "SWE 321 Software Architecture and
+                # Design" reads "Credit hours: 3 | Prerequisites: ...", which
+                # contains nothing a search for SWE 321 could match. Carrying
+                # the heading into the text fixes retrieval for both legs and
+                # makes a quoted chunk meaningful on its own.
+                text = f"{chunk.section_path}\n\n{chunk.text}"
                 rows.append({
                     "chunk_id": chunk.chunk_id,
                     "doc_id": chunk.doc_id,
                     "chunk_index": chunk.chunk_index,
-                    "chunk_text": chunk.text,
-                    "chunk_chars": len(chunk.text),
-                    "chunk_words": len(chunk.text.split()),
+                    "chunk_text": text,
+                    "chunk_chars": len(text),
+                    "chunk_words": len(text.split()),
                     "section_path": chunk.section_path,
                     "doc_title": doc.title,
                     "department": doc.department,

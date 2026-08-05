@@ -91,6 +91,12 @@ def parse_source(path: Path) -> SourceDocument:
     if not body:
         raise ValueError(f"{path.name}: empty document body")
 
+    # Every source opens with an H1 repeating the title, which each renderer
+    # already emits as the document title. Dropping it here stops the title
+    # appearing twice and stops it becoming a section heading that wraps the
+    # entire document, which would leave the chunker with one giant section.
+    body = re.sub(r"^#\s+.*?\n+", "", body, count=1)
+
     return SourceDocument(path=path, meta=meta, body=body)
 
 
@@ -355,12 +361,8 @@ def render_md(doc: SourceDocument, out_path: Path) -> None:
         f"Effective: {doc.meta['effective_date']} | Next review: {doc.meta['review_date']}\n\n"
         "---\n\n"
     )
-    body = doc.body
-    # The body usually opens with its own H1 repeating the title; drop it.
-    body = re.sub(r"^#\s+.*?\n+", "", body, count=1)
-
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(header + body + "\n", encoding="utf-8")
+    out_path.write_text(header + doc.body + "\n", encoding="utf-8")
 
 
 RENDERERS = {"pdf": render_pdf, "docx": render_docx, "md": render_md}

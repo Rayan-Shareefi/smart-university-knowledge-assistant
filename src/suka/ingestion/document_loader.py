@@ -51,11 +51,86 @@ class LoadedDocument:
 
 # --------------------------------------------------------------------------- extractors
 def _extract_pdf(path: Path) -> tuple[str, int]:
+    """Extract PDF text while recovering its heading structure.
+
+    `extract_text()` returns a flat wall of text in which a heading is
+    indistinguishable from a sentence. Everything downstream then degrades:
+    the chunker cannot split on sections, so it falls back to blind character
+    windows that cut mid-sentence, and a chunk loses the heading that says
+    what it is about.
+
+    A PDF does carry the information, just not in the text stream. pypdf's
+    visitor exposes the font and size of every fragment, so the body size can
+    be taken as the most common one and anything set larger and bold treated
+    as a heading. Headings are re-emitted as Markdown so that PDF, DOCX and
+    Markdown all reach the chunker in one structural form.
+    """
     from pypdf import PdfReader
 
     reader = PdfReader(str(path))
-    pages = [page.extract_text() or "" for page in reader.pages]
-    return "\n\n".join(pages), len(reader.pages)
+    pages: list[list[tuple[float, str, float, bool]]] = []
+
+    for page in reader.pages:
+        fragments: list[tuple[float, str, float, bool]] = []
+
+        def visitor(text, cm, tm, font_dict, font_size, _sink=fragments):
+            if not text or not text.strip():
+                return
+            # The declared size is in text-space; the text matrix scales it.
+            scale = (abs(tm[0]) + abs(tm[3])) / 2 if tm else 1.0
+            size = round((font_size or 0) * scale, 2)
+            font = str((font_dict or {}).get("/BaseFont", ""))
+            y = float(tm[5]) if tm else 0.0
+            _sink.append((y, text.strip(), size, "Bold" in font))
+
+        page.extract_text(visitor_text=visitor)
+        pages.append(fragments)
+
+    all_fragments = [f for page in pages for f in page]
+    if not all_fragments:
+        # Encrypted or image-only PDF: fall back rather than returning nothing.
+        return "\n\n".join(p.extract_text() or "" for p in reader.pages), len(reader.pages)
+
+    # Body size = the size carrying the most characters, not the most
+    # fragments: a run of short headings must not outvote the prose.
+    weight: dict[float, int] = {}
+    for _, text, size, _bold in all_fragments:
+        weight[size] = weight.get(size, 0) + len(text)
+    body_size = max(weight, key=lambda s: weight[s])
+
+    lines: list[str] = []
+    for fragments in pages:
+        previous_y: float | None = None
+        gaps = [
+            abs(fragments[i][0] - fragments[i - 1][0])
+            for i in range(1, len(fragments))
+            if abs(fragments[i][0] - fragments[i - 1][0]) > 0.1
+        ]
+        typical_gap = sorted(gaps)[len(gaps) // 2] if gaps else 14.0
+
+        for y, text, size, bold in fragments:
+            # Running heads and page numbers are set smaller than the body.
+            if size < body_size - 1.5:
+                previous_y = y
+                continue
+
+            if size >= body_size + 6:
+                lines.append(f"# {text}")
+            elif size >= body_size + 3:
+                lines.append(f"## {text}")
+            elif bold and size > body_size + 0.4:
+                lines.append(f"### {text}")
+            else:
+                # A gap noticeably larger than the line leading is a paragraph
+                # break; reportlab adds space between paragraphs but not
+                # between the wrapped lines of one.
+                if previous_y is not None and abs(previous_y - y) > 1.5 * typical_gap:
+                    lines.append("")
+                lines.append(text)
+            previous_y = y
+        lines.append("")
+
+    return "\n".join(lines), len(reader.pages)
 
 
 def _extract_docx(path: Path) -> tuple[str, int]:
@@ -74,8 +149,21 @@ def _extract_docx(path: Path) -> tuple[str, int]:
     for child in body.iterchildren():
         tag = child.tag.split("}")[-1]
         if tag == "p":
-            text = Paragraph(child, document).text.strip()
-            if text:
+            paragraph = Paragraph(child, document)
+            text = paragraph.text.strip()
+            if not text:
+                continue
+            # DOCX records heading level in the paragraph style, so structure
+            # is recoverable exactly rather than inferred. Re-emit it as
+            # Markdown to match the PDF and Markdown paths.
+            style = (paragraph.style.name or "") if paragraph.style else ""
+            if style.lower().startswith("heading"):
+                tail = style.split()[-1]
+                level = int(tail) if tail.isdigit() else 1
+                parts.append(f"{'#' * min(level, 4)} {text}")
+            elif style.lower() == "title":
+                parts.append(f"# {text}")
+            else:
                 parts.append(text)
         elif tag == "tbl":
             table = Table(child, document)
