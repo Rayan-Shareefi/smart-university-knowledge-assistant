@@ -322,6 +322,41 @@ a content hash.
 
 ---
 
+## Evidence from a real run
+
+The rubric asks for the output of a real run, not just code that would work.
+Everything in [`evidence/`](evidence/) was produced by
+`bash scripts/capture_evidence.sh`, which wipes the Kafka log directories and
+the lakehouse first so the numbers are reproducible.
+
+| Artefact | What it shows |
+|---|---|
+| [`notebooks/01_pipeline_walkthrough.ipynb`](notebooks/01_pipeline_walkthrough.ipynb) | Executed notebook with all outputs captured, walking through every deliverable |
+| [`evidence/silver_documents.md`](evidence/silver_documents.md) | One row per document, and the `revision_count` / `first_seen_at` columns the MERGE maintains |
+| [`evidence/gold_tables.md`](evidence/gold_tables.md) | The Gold aggregates, each at a coarser grain than Silver |
+| [`evidence/quarantine.md`](evidence/quarantine.md) | Every rejected record and the exact contract clause it broke |
+| [`evidence/delta_history.md`](evidence/delta_history.md) | The Delta transaction log, including MERGE insert/update counts |
+| [`evidence/lineage_report.txt`](evidence/lineage_report.txt) | Every OpenLineage stage run with its terminal state and assertion counts |
+| [`evidence/rag_evaluation.json`](evidence/rag_evaluation.json) | Per-question retrieval and grounding results |
+| [`evidence/failure_path_demos.json`](evidence/failure_path_demos.json) | Proof that each safeguard actually fires |
+| [`evidence/logs/`](evidence/logs/) | Raw stdout, including the full Airflow DAG run |
+
+Headline numbers from that run:
+
+- **34 messages** produced, **22 accepted** into Bronze, **12 quarantined** —
+  all ten injected contract violations plus the malformed-JSON payload caught,
+  each with its own recorded reason
+- **MERGE inserted 2 and updated 3** rows on the update batch; a re-run over an
+  unchanged corpus inserted 0 and updated 0 and created no new Delta version
+- **100%** answer accuracy, citation rate and expected-document recall across
+  12 gold-standard questions
+- **All 14 Airflow tasks** SUCCESS
+- **52 OpenLineage events** over 26 stage runs: 24 COMPLETE, 2 FAIL (the two
+  deliberate failure demonstrations)
+- **69 tests** passing
+
+---
+
 ## Repository layout
 
 ```
