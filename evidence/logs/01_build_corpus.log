@@ -1,0 +1,58 @@
+23:34:58 INFO    suka.corpus                  rendered ADM-ADM-001 -> ADM-ADM-001.pdf (9097 bytes)
+23:34:59 INFO    suka.corpus                  rendered ADM-ADM-002 -> ADM-ADM-002.docx (39225 bytes)
+23:34:59 INFO    suka.corpus                  rendered CCS-EXM-001 -> CCS-EXM-001.pdf (8583 bytes)
+23:34:59 INFO    suka.corpus                  rendered CCS-GRD-001 -> CCS-GRD-001.pdf (9152 bytes)
+23:34:59 INFO    suka.corpus                  rendered CCS-REG-001 -> CCS-REG-001.pdf (9044 bytes)
+23:34:59 INFO    suka.corpus                  rendered CCS-REG-002 -> CCS-REG-002.docx (39265 bytes)
+23:34:59 INFO    suka.corpus                  rendered CCS-REG-003 -> CCS-REG-003.docx (39141 bytes)
+23:34:59 INFO    suka.corpus                  rendered CSC-PLN-001 -> CSC-PLN-001.pdf (11235 bytes)
+23:34:59 INFO    suka.corpus                  rendered CYS-CRS-001 -> CYS-CRS-001.md (5854 bytes)
+23:34:59 INFO    suka.corpus                  rendered DSA-CRS-001 -> DSA-CRS-001.docx (39548 bytes)
+23:34:59 INFO    suka.corpus                  rendered DSA-PLN-001 -> DSA-PLN-001.pdf (11202 bytes)
+23:34:59 INFO    suka.corpus                  rendered GRS-PLN-001 -> GRS-PLN-001.docx (39190 bytes)
+23:34:59 INFO    suka.corpus                  rendered GRS-REG-001 -> GRS-REG-001.pdf (8894 bytes)
+23:34:59 INFO    suka.corpus                  rendered LIB-REG-001 -> LIB-REG-001.md (5215 bytes)
+23:34:59 INFO    suka.corpus                  rendered REG-FAQ-001 -> REG-FAQ-001.md (5400 bytes)
+23:34:59 INFO    suka.corpus                  rendered SCH-SCH-001 -> SCH-SCH-001.pdf (8570 bytes)
+23:34:59 INFO    suka.corpus                  rendered SCH-SCH-002 -> SCH-SCH-002.docx (39373 bytes)
+23:34:59 INFO    suka.corpus                  rendered STU-CND-001 -> STU-CND-001.pdf (8965 bytes)
+23:34:59 INFO    suka.corpus                  rendered STU-FAQ-001 -> STU-FAQ-001.md (5706 bytes)
+23:34:59 INFO    suka.corpus                  rendered STU-HBK-001 -> STU-HBK-001.pdf (9156 bytes)
+23:34:59 INFO    suka.corpus                  rendered SWE-CRS-001 -> SWE-CRS-001.docx (39800 bytes)
+23:35:00 INFO    suka.corpus                  rendered SWE-PLN-001 -> SWE-PLN-001.pdf (11071 bytes)
+23:35:00 INFO    suka.corpus                  wrote manifest /mnt/d/Claude-Code/Data-Engineer/data/raw_documents/_manifest.json (22 documents)
+23:35:00 INFO    suka.corpus                  rendered CCS-EXM-001 -> CCS-EXM-001.pdf (9793 bytes)
+23:35:00 INFO    suka.corpus                  rendered CCS-REG-001 -> CCS-REG-001.pdf (9571 bytes)
+23:35:00 INFO    suka.corpus                  rendered CYS-PLN-001 -> CYS-PLN-001.pdf (11834 bytes)
+23:35:00 INFO    suka.corpus                  rendered STU-HSG-001 -> STU-HSG-001.docx (39845 bytes)
+23:35:00 INFO    suka.corpus                  rendered SWE-PLN-001 -> SWE-PLN-001.pdf (11768 bytes)
+23:35:00 INFO    suka.corpus                  wrote manifest /mnt/d/Claude-Code/Data-Engineer/data/raw_documents_update/_manifest.json (5 documents)
+Rendered 22 initial documents and 5 update documents.
+  ADM-ADM-001    pdf      9097 bytes  Undergraduate Admission Policy
+  ADM-ADM-002    docx    39225 bytes  Transfer and Advanced Standing Policy
+  CCS-EXM-001    pdf      8583 bytes  Examination and Assessment Regulations
+  CCS-GRD-001    pdf      9152 bytes  Undergraduate Graduation Requirements
+  CCS-REG-001    pdf      9044 bytes  Undergraduate Academic Regulations
+  CCS-REG-002    docx    39265 bytes  Attendance and Absence Policy
+  CCS-REG-003    docx    39141 bytes  Academic Advising and Probation Policy
+  CSC-PLN-001    pdf     11235 bytes  BSc Computer Science Study Plan
+  CYS-CRS-001    md       5854 bytes  Cybersecurity Course Descriptions
+  DSA-CRS-001    docx    39548 bytes  Data Science and AI Course Descriptions
+  DSA-PLN-001    pdf     11202 bytes  BSc Data Science and Artificial Intelligence Study Plan
+  GRS-PLN-001    docx    39190 bytes  MSc Data Science Study Plan
+  GRS-REG-001    pdf      8894 bytes  Graduate Studies Academic Regulations
+  LIB-REG-001    md       5215 bytes  Library and Learning Resources Policy
+  REG-FAQ-001    md       5400 bytes  Registration and Records FAQ
+  SCH-SCH-001    pdf      8570 bytes  Scholarship and Financial Aid Policy
+  SCH-SCH-002    docx    39373 bytes  External Sponsorship and Employer Funding Guidelines
+  STU-CND-001    pdf      8965 bytes  Student Code of Conduct and Academic Integrity
+  STU-FAQ-001    md       5706 bytes  Student Services FAQ
+  STU-HBK-001    pdf      9156 bytes  Undergraduate Student Handbook
+  SWE-CRS-001    docx    39800 bytes  Software Engineering Core Course Descriptions
+  SWE-PLN-001    pdf     11071 bytes  BSc Software Engineering Study Plan
+Update batch:
+  CCS-EXM-001    pdf      9793 bytes  Examination and Assessment Regulations
+  CCS-REG-001    pdf      9571 bytes  Undergraduate Academic Regulations
+  CYS-PLN-001    pdf     11834 bytes  BSc Cybersecurity Study Plan
+  STU-HSG-001    docx    39845 bytes  Student Housing Policy
+  SWE-PLN-001    pdf     11768 bytes  BSc Software Engineering Study Plan

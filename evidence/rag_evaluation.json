@@ -1,0 +1,180 @@
+{
+  "questions": 12,
+  "answer_accuracy": 1.0,
+  "citation_rate": 1.0,
+  "expected_doc_recall": 1.0,
+  "min_accuracy_required": 0.75,
+  "passed": true,
+  "results": [
+    {
+      "question": "What is the minimum attendance requirement for a course?",
+      "answered": true,
+      "answer": "Attendance and Absence Policy > Article 2: The Attendance Requirement [1] 2.3 Attendance is recorded by the course instructor at each session in the Student Information System within 24 hours of the session. [1] 2.1 These are the numbers students ask about most often. | Item | Threshold | Minimum attendance per course | 75% | Minimum cumulative GPA to graduate | 2.00 | Credit hours for the degree | 132 | Normal semester load | 12 to 18 credit hours | Load with cumulative GPA of 3.50 or above | up to 21 credit hours [2] 3.2 There is no separate major GPA requirement, but every prescribed major course must be passed with a grade of D or above. [3]",
+      "correct": true,
+      "cited": true,
+      "expected_doc_id": "CCS-REG-002",
+      "cited_doc_ids": [
+        "CCS-REG-002",
+        "STU-HBK-001",
+        "CCS-GRD-001"
+      ],
+      "retrieved_expected_doc": true,
+      "top_rerank_score": 5.361
+    },
+    {
+      "question": "How many credit hours are required to complete a bachelor's degree?",
+      "answered": true,
+      "answer": "6.2 The 30 credit hours of the Preparatory Year are not counted toward the 132 credit hours required for the bachelor's degree and are recorded on a separate transcript. [2] 2.2 Students admitted through the Preparatory Year complete one year of 30 credit hours, which are not counted toward the bachelor's degree. [4] 2.1 The bachelor's degree requires 132 credit hours, distributed as follows. | Component | Credit hours | Notes | University requirements | 24 | Islamic culture, Arabic, English, and | general education courses | College requirements | 33 | Common computing, mathematics, | and statistics core | Major requirements [1] of 40 transferred credit hours, each with a grade of at least C (2.00). Surplus credit hours beyond 132 do | not substitute for a missing component. [1]",
+      "correct": true,
+      "cited": true,
+      "expected_doc_id": "CCS-GRD-001",
+      "cited_doc_ids": [
+        "CCS-GRD-001",
+        "ADM-ADM-001",
+        "CCS-REG-001"
+      ],
+      "retrieved_expected_doc": true,
+      "top_rerank_score": 7.345
+    },
+    {
+      "question": "How many credit hours is SWE 321 Software Architecture and Design?",
+      "answered": true,
+      "answer": "Software Engineering Core Course Descriptions > Course descriptions > SWE 321 Software Architecture and Design [3] Credit hours: 3 | Prerequisites: SWE 321, 100 credit hours completed The first half of the capstone sequence. [2] SWE 498 requires at least 100 completed credit hours, and a student following [1] Major electives are chosen from an approved list that currently includes CSC 361 Computer Networks, CSC 380 based advanced topics, SWE 211 Introduction to Software Engineering, SWE 321 Software Architecture and Design, CYS 241 Fundamentals of Cybersecurity and CYS 341 Cryptography. [1]",
+      "correct": true,
+      "cited": true,
+      "expected_doc_id": "SWE-CRS-001",
+      "cited_doc_ids": [
+        "DSA-PLN-001",
+        "SWE-CRS-001"
+      ],
+      "retrieved_expected_doc": true,
+      "top_rerank_score": 7.004
+    },
+    {
+      "question": "What cumulative GPA is required to qualify for a merit scholarship?",
+      "answered": true,
+      "answer": "A merit scholarship requires a cumulative GPA of 3.50 or above and a full time load of at least 12 credit hours. [1] 2.1 The merit scholarship is awarded to a registered undergraduate student holding a cumulative GPA of 3.50 or above. [2] Scholarship and Financial Aid Policy > Article 2: The Merit Scholarship [2] 7.3 The threshold is a cumulative GPA of 3.50 for the merit scholarship and 2.00 for need-based aid. [4]",
+      "correct": true,
+      "cited": true,
+      "expected_doc_id": "SCH-SCH-001",
+      "cited_doc_ids": [
+        "STU-FAQ-001",
+        "SCH-SCH-001"
+      ],
+      "retrieved_expected_doc": true,
+      "top_rerank_score": 8.375
+    },
+    {
+      "question": "What is the deadline for withdrawing from a course?",
+      "answered": true,
+      "answer": "What is the deadline to withdraw from a course? [1] A course withdrawn by that deadline is recorded as W. [1] Withdrawing from every registered course counts as withdrawal from the semester and needs the approval of the Vice Dean for Academic Affairs. [3] 8.2 A student may withdraw from a course up to the end of week 12, the mark being W, which does not affect the GPA. [2]",
+      "correct": true,
+      "cited": true,
+      "expected_doc_id": "CCS-REG-001",
+      "cited_doc_ids": [
+        "REG-FAQ-001",
+        "CCS-REG-001"
+      ],
+      "retrieved_expected_doc": true,
+      "top_rerank_score": 9.036
+    },
+    {
+      "question": "What secondary school average is required for undergraduate admission?",
+      "answered": true,
+      "answer": "3.1 An application is considered only if the applicant meets all three minimum thresholds below. Falling | below any one threshold makes the application ineligible regardless of performance on the other two. | Criterion | Minimum required | Secondary school average | 80% | Qudurat (General Aptitude Test, GAT) [1] Undergraduate Admission Policy > Article 3: Minimum Entry Thresholds [1] 2.4 The applicant must satisfy the thresholds set out in the Undergraduate Admission Policy (ADM-ADM-001): a secondary school average of 80% or higher, Qudurat of 75 or higher, and Tahsili of 70 or higher. [3] Undergraduate Admission Policy > Article 4: Composite Admission Score [2]",
+      "correct": true,
+      "cited": true,
+      "expected_doc_id": "ADM-ADM-001",
+      "cited_doc_ids": [
+        "ADM-ADM-001",
+        "ADM-ADM-002"
+      ],
+      "retrieved_expected_doc": true,
+      "top_rerank_score": 7.776
+    },
+    {
+      "question": "How much is the library overdue fine per day?",
+      "answered": true,
+      "answer": "An overdue fine of SAR 2 per item per day accrues, capped at SAR 200 per item. [1] 3.1 An overdue fine of SAR 2 per item per day accrues from the day after the due date, including days when the library is closed. [2] | Service | Key figure | | |---|---| | | Student housing fee | SAR 3,000 per semester | | | Housing eligibility distance | more than 100 km from campus | | | Library loan period | 14 days | | | Simultaneous library loans | 5 items | | | Library renewals | 2 per item | | | Library overdue fine | SAR 2 per item per day | [3] Library and Learning Resources Policy > Article 3: Overdue Items and Fines [2]",
+      "correct": true,
+      "cited": true,
+      "expected_doc_id": "LIB-REG-001",
+      "cited_doc_ids": [
+        "STU-FAQ-001",
+        "LIB-REG-001"
+      ],
+      "retrieved_expected_doc": true,
+      "top_rerank_score": 6.784
+    },
+    {
+      "question": "How many credit hours does the MSc programme require?",
+      "answered": true,
+      "answer": "3.1 The MSc requires the successful completion of 42 credit hours, distributed as follows. | Component | Credit hours | Taught courses | 30 | Thesis | 12 | Total | 42 | 3.2 The split of the 30 taught credit hours between core and elective is fixed by each programme study | plan. Every taught graduate course carries 3 credit hours unless the plan states otherwise. [1] 3.3 The normal semester load is 9 credit hours. [1] Graduate Studies Academic Regulations > Article 3: Programme Structure [1] MSc Data Science Study Plan > Article 2: Credit Hour Structure [2]",
+      "correct": true,
+      "cited": true,
+      "expected_doc_id": "GRS-REG-001",
+      "cited_doc_ids": [
+        "GRS-REG-001",
+        "GRS-PLN-001"
+      ],
+      "retrieved_expected_doc": true,
+      "top_rerank_score": 8.963
+    },
+    {
+      "question": "What happens after three consecutive academic warnings?",
+      "answered": true,
+      "answer": "6.1 A student who receives 3 consecutive academic warnings is dismissed from the College. [1] Academic Advising and Probation Policy > Article 6: Academic Dismissal [1] 9.1 A housing place is withdrawn where the resident ceases to be registered, is suspended or dismissed from the university, fails to pay the housing fee, sublets or transfers the room, commits a serious residence offence under Article 6, or receives three written warnings in one academic year. [5] Academic Advising and Probation Policy > Article 3: Academic Warning [2]",
+      "correct": true,
+      "cited": true,
+      "expected_doc_id": "CCS-REG-003",
+      "cited_doc_ids": [
+        "CCS-REG-003",
+        "STU-HSG-001"
+      ],
+      "retrieved_expected_doc": true,
+      "top_rerank_score": 4.781
+    },
+    {
+      "question": "What is the maximum number of credit hours that can be transferred?",
+      "answered": true,
+      "answer": "3.1 The following limits apply. | Item | Limit | Minimum cumulative GPA at previous institution | 2.50 | Maximum credit hours transferable | 40 | Minimum grade on a transferred course | C (2.00) | Maximum age of a transferred course | 5 years | 3.2 The maximum of 40 credit hours is a lifetime ceiling and covers all credit accepted from all external institutions. [1] Transfer and Advanced Standing Policy > Article 3: Limits on Transferred Credit [1] 4.1 Transferred courses are recorded on the transcript with the notation TR and the credit hours awarded. [3] In the optional 8-week Summer session the maximum is 9 credit hours. [5]",
+      "correct": true,
+      "cited": true,
+      "expected_doc_id": "ADM-ADM-002",
+      "cited_doc_ids": [
+        "ADM-ADM-002",
+        "REG-FAQ-001"
+      ],
+      "retrieved_expected_doc": true,
+      "top_rerank_score": 6.478
+    },
+    {
+      "question": "What is the weight of the final examination in the course grade?",
+      "answered": true,
+      "answer": "2.1 The final mark in every undergraduate course is composed as follows. | Component | Weight | Coursework | 30% | Midterm examination | 30% | Final examination | 40% | Total | 100% | 2.2 Coursework comprises assignments, laboratory work, quizzes, and project deliverables. Its distribution | is stated in the syllabus issued in week 1 and may not change after week 3. [1] Examination and Assessment Regulations > Article 7: The Incomplete Grade [2] 2.3 The midterm is held between weeks 7 and 9, and a course may substitute two midterms of 15% each | where the syllabus says so. The final examination follows week 15 and covers the whole course unless the | syllabus states otherwise. [1] Examination and Assessment Regulations > Article 8: Results and Grade Appeals [3]",
+      "correct": true,
+      "cited": true,
+      "expected_doc_id": "CCS-EXM-001",
+      "cited_doc_ids": [
+        "CCS-EXM-001"
+      ],
+      "retrieved_expected_doc": true,
+      "top_rerank_score": 3.755
+    },
+    {
+      "question": "What minimum cumulative GPA is needed to graduate?",
+      "answered": true,
+      "answer": "7.1 A cumulative GPA of 2.00 is the minimum for the award of the degree. [1] Undergraduate Academic Regulations > Article 7: Minimum Graduation GPA [1] 3.1 A minimum cumulative GPA of 2.00 on the 4.00 scale is required for graduation. [2] 4.1 A minimum cumulative GPA of 3.00 must be maintained throughout the programme and is required for the award of the degree. [3]",
+      "correct": true,
+      "cited": true,
+      "expected_doc_id": "CCS-GRD-001",
+      "cited_doc_ids": [
+        "CCS-REG-001",
+        "CCS-GRD-001",
+        "GRS-REG-001"
+      ],
+      "retrieved_expected_doc": true,
+      "top_rerank_score": 8.57
+    }
+  ]
+}

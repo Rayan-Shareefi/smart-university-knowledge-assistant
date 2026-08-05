@@ -1,0 +1,47 @@
+23:39:03 INFO    suka.demos                   running failure-path demo: schema-enforcement
+23:39:04 INFO    suka.demos                   running failure-path demo: gate-failure
+23:39:04 INFO    openlineage.client.client    OpenLineageClient will use `file` transport
+23:39:04 INFO    suka.lineage                 lineage START  job=quality.demo_gate_silver_duplicated_doc_id run=e82bb333-3533-4552-9b4e-0bec6314a884
+Calculating Metrics:   0%|          | 0/80 [00:00<?, ?it/s]Calculating Metrics:   0%|          | 0/80 [00:00<?, ?it/s]Calculating Metrics:   5%|▌         | 4/80 [00:00<00:00, 5472.02it/s]Calculating Metrics:   5%|▌         | 4/80 [00:00<00:00, 3841.82it/s]Calculating Metrics:   8%|▊         | 6/80 [00:00<00:00, 5300.30it/s]Calculating Metrics:   8%|▊         | 6/80 [00:00<00:00, 4524.60it/s]Calculating Metrics:  31%|███▏      | 25/80 [00:00<00:00, 3112.33it/s]Calculating Metrics:  31%|███▏      | 25/80 [00:00<00:00, 3020.53it/s]Calculating Metrics: 100%|██████████| 80/80 [00:00<00:00, 3285.21it/s]Calculating Metrics: 100%|██████████| 80/80 [00:00<00:00, 3257.02it/s]Calculating Metrics: 100%|██████████| 80/80 [00:00<00:00, 3248.28it/s]Calculating Metrics: 100%|██████████| 80/80 [00:00<00:00, 3238.50it/s]
+23:39:06 INFO    suka.quality.gate            [FAIL] demo_gate_silver_duplicated_doc_id: 12/13 expectations met on 26 rows of _demo/silver_gate_failure
+23:39:06 ERROR   suka.quality.gate              FAILED expect_column_values_to_be_unique column=doc_id observed=None unexpected=4
+23:39:06 ERROR   suka.lineage                 lineage FAIL   job=quality.demo_gate_silver_duplicated_doc_id run=e82bb333-3533-4552-9b4e-0bec6314a884 error=demo_gate_silver_duplicated_doc_id failed 1/13 expectations on _demo/silver_gate_failure: expect_column_values_to_be_unique(doc_id) observed=None
+23:39:06 INFO    suka.demos                   running failure-path demo: lineage-failure
+23:39:06 INFO    openlineage.client.client    OpenLineageClient will use `file` transport
+23:39:06 INFO    suka.lineage                 lineage START  job=demo.deliberate_failure.203906 run=dc7ecd5c-9d57-4cdf-bece-051cb3d2f2c4
+23:39:06 ERROR   suka.lineage                 lineage FAIL   job=demo.deliberate_failure.203906 run=dc7ecd5c-9d57-4cdf-bece-051cb3d2f2c4 error=deliberate failure to demonstrate the FAIL lineage event
+
+DEMO                                         CORRECT  DETAIL
+----------------------------------------------------------------------------------------------------------------------
+schema_enforcement_uncastable_value          yes      Delta refused the write: Exception
+                                                        error: Cast error: Cannot cast string 'not-an-integer' to value of Int32 type
+                                                        column: page_count
+                                                        declared: int32
+                                                        supplied: 'not-an-integer'
+schema_enforcement_extra_column              yes      Delta refused the write: SchemaMismatchError
+                                                        error: Cannot cast schema, number of fields does not match: 22 vs 21
+                                                        extra_column: classification
+schema_enforcement_missing_column            yes      Delta refused the write: SchemaMismatchError
+                                                        error: Cannot cast schema, number of fields does not match: 20 vs 21
+                                                        missing_column: content_sha256
+contract_catches_what_delta_coerces          yes      Delta safely casts a castable string, so the strict Pydantic con
+                                                        delta_accepted_castable_string: True
+                                                        contract_rejected_castable_string: True
+                                                        contract_error: page_count
+schema_enforcement_refused_writes_left_no_trace yes      table is at version 1 with 6 rows, exactly what the accepted wri
+                                                        version_before: 1
+                                                        version_after: 1
+                                                        rows_before: 6
+                                                        rows_after: 6
+gate_halts_on_duplicate_doc_id               yes      the gate raised QualityGateFailed, which fails the Airflow task 
+                                                        rows_in_corrupted_table: 26
+                                                        duplicated_doc_ids: ['CYS-PLN-001', 'STU-HSG-001']
+                                                        error: demo_gate_silver_duplicated_doc_id failed 1/13 expectations on _demo/silver_gate_failure: expect
+lineage_emits_fail_event                     yes      emitted START -> FAIL (expected START -> FAIL)
+                                                        job: demo.deliberate_failure.203906
+                                                        states: ['START', 'FAIL']
+                                                        error_message: ValueError: deliberate failure to demonstrate the FAIL lineage event
+
+Wrote /mnt/d/Claude-Code/Data-Engineer/evidence/failure_path_demos.json
+
+All failure paths behaved correctly.

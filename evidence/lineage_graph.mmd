@@ -1,0 +1,43 @@
+graph LR
+  n0["raw_documents"]
+  n1["suka.documents.raw"]
+  n2["lakehouse/bronze/documents"]
+  n3["lakehouse/quarantine/documents"]
+  n4["suka.documents.dlq"]
+  n5["lakehouse/silver/documents"]
+  n6["lakehouse/silver/document_chunks"]
+  n7["lakehouse/gold/department_summary"]
+  n8["lakehouse/gold/doc_type_summary"]
+  n9["lakehouse/gold/corpus_kpis"]
+  n10["lakehouse/gold/ingestion_quality"]
+  n11["suka_document_chunks"]
+  n12["bm25_index"]
+  n13["rag_evaluation"]
+  n14["raw_documents_update"]
+  n0 -->|ingest.produce| n1
+  n1 -->|ingest.consume_validate| n2
+  n1 -->|ingest.consume_validate| n3
+  n1 -->|ingest.consume_validate| n4
+  n11 -->|rag.evaluate| n13
+  n14 -->|ingest.produce| n1
+  n2 -->|lakehouse.build_gold| n10
+  n2 -->|lakehouse.build_gold| n7
+  n2 -->|lakehouse.build_gold| n8
+  n2 -->|lakehouse.build_gold| n9
+  n2 -->|lakehouse.build_silver| n5
+  n3 -->|lakehouse.build_gold| n10
+  n3 -->|lakehouse.build_gold| n7
+  n3 -->|lakehouse.build_gold| n8
+  n3 -->|lakehouse.build_gold| n9
+  n5 -->|lakehouse.build_gold| n10
+  n5 -->|lakehouse.build_gold| n7
+  n5 -->|lakehouse.build_gold| n8
+  n5 -->|lakehouse.build_gold| n9
+  n5 -->|rag.build_chunks| n6
+  n6 -->|lakehouse.build_gold| n10
+  n6 -->|lakehouse.build_gold| n7
+  n6 -->|lakehouse.build_gold| n8
+  n6 -->|lakehouse.build_gold| n9
+  n6 -->|rag.build_indexes| n11
+  n6 -->|rag.build_indexes| n12
+  n6 -->|rag.evaluate| n13

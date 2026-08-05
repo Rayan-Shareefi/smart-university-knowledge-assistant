@@ -1,0 +1,11 @@
+[kafka] formatting KRaft storage (cluster id Fvh2jD8gQWeoGhRPk8SM-Q)
+[kafka] starting broker ...
+[kafka] broker pid 169795, log: /home/sbrsh/.suka/kafka.out
+[kafka] waiting for broker to accept API requests ...
+[kafka] broker ready after 2s
+[kafka] topic created: suka.documents.raw (3 partitions)
+[kafka] topic created: suka.documents.dlq (1 partitions)
+[kafka] topics now on the cluster:
+  suka.documents.dlq
+  suka.documents.raw
+[kafka] ready at localhost:9092

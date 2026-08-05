@@ -1,0 +1,64 @@
+[
+  {
+    "demo": "schema_enforcement_uncastable_value",
+    "behaved_correctly": true,
+    "detail": "Delta refused the write: Exception",
+    "error": "Cast error: Cannot cast string 'not-an-integer' to value of Int32 type",
+    "column": "page_count",
+    "declared": "int32",
+    "supplied": "'not-an-integer'"
+  },
+  {
+    "demo": "schema_enforcement_extra_column",
+    "behaved_correctly": true,
+    "detail": "Delta refused the write: SchemaMismatchError",
+    "error": "Cannot cast schema, number of fields does not match: 22 vs 21",
+    "extra_column": "classification"
+  },
+  {
+    "demo": "schema_enforcement_missing_column",
+    "behaved_correctly": true,
+    "detail": "Delta refused the write: SchemaMismatchError",
+    "error": "Cannot cast schema, number of fields does not match: 20 vs 21",
+    "missing_column": "content_sha256"
+  },
+  {
+    "demo": "contract_catches_what_delta_coerces",
+    "behaved_correctly": true,
+    "detail": "Delta safely casts a castable string, so the strict Pydantic contract is what actually refuses a wrong JSON type at the boundary",
+    "delta_accepted_castable_string": true,
+    "contract_rejected_castable_string": true,
+    "contract_error": "page_count"
+  },
+  {
+    "demo": "schema_enforcement_refused_writes_left_no_trace",
+    "behaved_correctly": true,
+    "detail": "table is at version 1 with 6 rows, exactly what the accepted writes account for",
+    "version_before": 1,
+    "version_after": 1,
+    "rows_before": 6,
+    "rows_after": 6
+  },
+  {
+    "demo": "gate_halts_on_duplicate_doc_id",
+    "behaved_correctly": true,
+    "detail": "the gate raised QualityGateFailed, which fails the Airflow task and leaves every downstream task unrun",
+    "rows_in_corrupted_table": 26,
+    "duplicated_doc_ids": [
+      "CYS-PLN-001",
+      "STU-HSG-001"
+    ],
+    "error": "demo_gate_silver_duplicated_doc_id failed 1/13 expectations on _demo/silver_gate_failure: expect_column_values_to_be_unique(doc_id) observed=None"
+  },
+  {
+    "demo": "lineage_emits_fail_event",
+    "behaved_correctly": true,
+    "detail": "emitted START -> FAIL (expected START -> FAIL)",
+    "job": "demo.deliberate_failure.203906",
+    "states": [
+      "START",
+      "FAIL"
+    ],
+    "error_message": "ValueError: deliberate failure to demonstrate the FAIL lineage event"
+  }
+]

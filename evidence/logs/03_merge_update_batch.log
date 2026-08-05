@@ -1,0 +1,247 @@
+--- Silver before the update batch ---
+TABLE                             ROWS  VERSION
+------------------------------------------------
+bronze.documents                    22        0
+quarantine.documents                12        0
+silver.documents                    22        0
+silver.document_chunks             248        0
+gold.department_summary              9        0
+gold.doc_type_summary                9        0
+gold.corpus_kpis                    14        0
+gold.ingestion_quality               1        0
+
+Vector store: {'collection': 'suka_document_chunks', 'vectors': 248}
+BM25 index:   present
+Lineage:      /mnt/d/Claude-Code/Data-Engineer/data/lineage/events.jsonl (present)
+
+--- Producing the update batch (3 revisions + 2 new documents) ---
+23:37:00 INFO    openlineage.client.client    OpenLineageClient will use `file` transport
+23:37:00 INFO    suka.lineage                 lineage START  job=ingest.produce run=09687829-3e05-4711-a14b-ab4ced456ace
+23:37:01 INFO    suka.lineage                 lineage COMPLETE job=ingest.produce run=09687829-3e05-4711-a14b-ab4ced456ace metrics={'batch_id': 'batch-20260805T203700Z-1db51f', 'valid_sent': 5, 'invalid_sent': 0, 'malformed_json_sent': 0}
+23:37:01 INFO    suka.ingestion.producer      produced 5 messages to suka.documents.raw (5 valid, 0 invalid, 0 malformed JSON)
+Published 5 messages to suka.documents.raw: 5 valid, 0 contract violations, 0 malformed JSON.
+23:37:03 INFO    openlineage.client.client    OpenLineageClient will use `file` transport
+23:37:03 INFO    suka.lineage                 lineage START  job=ingest.consume_validate run=937ff696-db57-4406-b196-e38dfa8bdc5b
+23:37:11 INFO    suka.lakehouse.delta_io      appended 5 rows to documents -> version 1
+23:37:11 INFO    suka.lineage                 lineage COMPLETE job=ingest.consume_validate run=937ff696-db57-4406-b196-e38dfa8bdc5b metrics={'consumed': 5, 'accepted': 5, 'rejected': 0}
+23:37:11 INFO    suka.ingestion.consumer      consumed 5 messages: 5 accepted -> Bronze v1, 0 rejected -> quarantine v0 (0.0% rejected)
+Consumed 5 messages: 5 accepted into Bronze (v1), 0 quarantined (v0), rejection rate 0.0%.
+23:37:17 INFO    openlineage.client.client    OpenLineageClient will use `file` transport
+23:37:17 INFO    suka.lineage                 lineage START  job=quality.gate_bronze run=0acecfff-2431-4f8e-9f09-8971ba50d4b8
+Calculating Metrics:   0%|          | 0/73 [00:00<?, ?it/s]Calculating Metrics:   0%|          | 0/73 [00:00<?, ?it/s]Calculating Metrics:   5%|▌         | 4/73 [00:00<00:00, 7169.75it/s]Calculating Metrics:   5%|▌         | 4/73 [00:00<00:00, 4647.43it/s]Calculating Metrics:   8%|▊         | 6/73 [00:00<00:00, 6271.08it/s]Calculating Metrics:   8%|▊         | 6/73 [00:00<00:00, 5010.12it/s]Calculating Metrics:  32%|███▏      | 23/73 [00:00<00:00, 3045.30it/s]Calculating Metrics:  32%|███▏      | 23/73 [00:00<00:00, 2763.28it/s]Calculating Metrics: 100%|██████████| 73/73 [00:00<00:00, 2395.99it/s]Calculating Metrics: 100%|██████████| 73/73 [00:00<00:00, 2383.52it/s]Calculating Metrics: 100%|██████████| 73/73 [00:00<00:00, 2379.15it/s]Calculating Metrics: 100%|██████████| 73/73 [00:00<00:00, 2373.85it/s]
+23:37:17 INFO    suka.quality.gate            [PASS] gate_bronze: 12/12 expectations met on 27 rows of lakehouse/bronze/documents
+23:37:17 INFO    suka.lineage                 lineage COMPLETE job=quality.gate_bronze run=0acecfff-2431-4f8e-9f09-8971ba50d4b8 metrics={'rows': 27, 'expectations_passed': 12, 'expectations_failed': 0}
+[PASS] gate_bronze: 12/12 expectations met on 27 rows of lakehouse/bronze/documents
+  [ok  ] expect_table_row_count_to_be_between           <table>
+  [ok  ] expect_column_values_to_not_be_null            doc_id
+  [ok  ] expect_column_values_to_match_regex            doc_id
+  [ok  ] expect_column_values_to_match_regex            version
+  [ok  ] expect_column_values_to_match_regex            content_sha256
+  [ok  ] expect_column_values_to_not_be_null            content
+  [ok  ] expect_column_values_to_be_between             page_count
+  [ok  ] expect_column_values_to_be_in_set              doc_type
+  [ok  ] expect_column_values_to_be_in_set              language
+  [ok  ] expect_column_values_to_be_in_set              source_format
+  [ok  ] expect_column_values_to_not_be_null            kafka_offset
+  [ok  ] expect_column_values_to_not_be_null            batch_id
+23:37:19 INFO    openlineage.client.client    OpenLineageClient will use `file` transport
+23:37:19 INFO    suka.lineage                 lineage START  job=lakehouse.build_silver run=210879b1-bc02-4cd1-8d0c-72529330a1f0
+23:37:20 INFO    suka.lakehouse.delta_io      merged documents -> version 1 (inserted=2 updated=3 source_rows=24)
+23:37:20 INFO    suka.lineage                 lineage COMPLETE job=lakehouse.build_silver run=210879b1-bc02-4cd1-8d0c-72529330a1f0 metrics={'bronze_rows': 27, 'silver_candidates': 24, 'operation': 'merge', 'version': 1, 'num_source_rows': 24, 'num_target_rows_inserted': 2, 'num_target_rows_updated': 3, 'num_target_rows_deleted': 0, 'num_target_rows_copied': 19, 'num_output_rows': 24, 'num_target_files_scanned': 1, 'num_target_files_skipped_during_scan': 0, 'num_target_files_added': 1, 'num_target_files_removed': 1, 'execution_time_ms': 110, 'scan_time_ms': 33, 'rewrite_time_ms': 0}
+23:37:20 INFO    suka.lakehouse.silver        silver built: {'bronze_rows': 27, 'deduplicated_to': 24, 'silver_rows': 24, 'operation': 'merge', 'version': 1, 'num_source_rows': 24, 'num_target_rows_inserted': 2, 'num_target_rows_updated': 3, 'num_target_rows_deleted': 0, 'num_target_rows_copied': 19, 'num_output_rows': 24, 'num_target_files_scanned': 1, 'num_target_files_skipped_during_scan': 0, 'num_target_files_added': 1, 'num_target_files_removed': 1, 'execution_time_ms': 110, 'scan_time_ms': 33, 'rewrite_time_ms': 0}
+Silver: 27 Bronze rows deduplicated to 24, table now holds 24 documents (Delta version 1).
+  MERGE inserted 2 and updated 3 rows (24 source rows evaluated).
+23:37:26 INFO    openlineage.client.client    OpenLineageClient will use `file` transport
+23:37:26 INFO    suka.lineage                 lineage START  job=quality.gate_silver run=d6b1bb5e-0a43-4976-a344-935094020984
+Calculating Metrics:   0%|          | 0/80 [00:00<?, ?it/s]Calculating Metrics:   0%|          | 0/80 [00:00<?, ?it/s]Calculating Metrics:   5%|▌         | 4/80 [00:00<00:00, 8264.64it/s]Calculating Metrics:   5%|▌         | 4/80 [00:00<00:00, 5645.09it/s]Calculating Metrics:   8%|▊         | 6/80 [00:00<00:00, 7686.57it/s]Calculating Metrics:   8%|▊         | 6/80 [00:00<00:00, 6236.88it/s]Calculating Metrics:  31%|███▏      | 25/80 [00:00<00:00, 3539.50it/s]Calculating Metrics:  31%|███▏      | 25/80 [00:00<00:00, 3423.25it/s]Calculating Metrics: 100%|██████████| 80/80 [00:00<00:00, 3275.01it/s]Calculating Metrics: 100%|██████████| 80/80 [00:00<00:00, 3235.66it/s]Calculating Metrics: 100%|██████████| 80/80 [00:00<00:00, 3227.66it/s]Calculating Metrics: 100%|██████████| 80/80 [00:00<00:00, 3218.74it/s]
+23:37:27 INFO    suka.quality.gate            [PASS] gate_silver: 13/13 expectations met on 24 rows of lakehouse/silver/documents
+23:37:27 INFO    suka.lineage                 lineage COMPLETE job=quality.gate_silver run=d6b1bb5e-0a43-4976-a344-935094020984 metrics={'rows': 24, 'expectations_passed': 13, 'expectations_failed': 0}
+[PASS] gate_silver: 13/13 expectations met on 24 rows of lakehouse/silver/documents
+  [ok  ] expect_table_row_count_to_be_between           <table>
+  [ok  ] expect_column_values_to_not_be_null            doc_id
+  [ok  ] expect_column_values_to_be_unique              doc_id
+  [ok  ] expect_column_values_to_match_regex            doc_id
+  [ok  ] expect_column_values_to_not_be_null            content
+  [ok  ] expect_column_values_to_be_between             word_count
+  [ok  ] expect_column_values_to_be_between             char_count
+  [ok  ] expect_column_values_to_be_between             section_count
+  [ok  ] expect_column_values_to_be_between             revision_count
+  [ok  ] expect_column_values_to_be_between             page_count
+  [ok  ] expect_column_values_to_be_in_set              doc_type
+  [ok  ] expect_column_values_to_not_be_null            effective_date
+  [ok  ] expect_column_values_to_match_regex            content_sha256
+
+--- Rebuilding everything downstream of Silver ---
+23:37:29 INFO    openlineage.client.client    OpenLineageClient will use `file` transport
+23:37:29 INFO    suka.lineage                 lineage START  job=rag.build_chunks run=1d483e7b-4496-4deb-95f3-2d2b57a350e6
+23:37:30 INFO    suka.lakehouse.delta_io      overwrote document_chunks -> version 1 (282 rows)
+23:37:30 INFO    suka.lineage                 lineage COMPLETE job=rag.build_chunks run=1d483e7b-4496-4deb-95f3-2d2b57a350e6 metrics={'documents': 24, 'chunks': 282, 'delta_version': 1}
+23:37:30 INFO    suka.rag.chunking            chunking complete: {'documents': 24, 'chunks': 282, 'avg_chunks_per_document': 11.75, 'avg_chunk_chars': 529, 'delta_version': 1}
+Chunked 24 documents into 282 chunks (mean 11.75 per document, 529 chars each).
+23:37:35 INFO    openlineage.client.client    OpenLineageClient will use `file` transport
+23:37:35 INFO    suka.lineage                 lineage START  job=quality.gate_chunks run=bd6e55e2-ae26-48ba-91c1-fdeb9842a4d4
+Calculating Metrics:   0%|          | 0/55 [00:00<?, ?it/s]Calculating Metrics:   0%|          | 0/55 [00:00<?, ?it/s]Calculating Metrics:   5%|▌         | 3/55 [00:00<00:00, 3944.49it/s]Calculating Metrics:   5%|▌         | 3/55 [00:00<00:00, 2833.99it/s]Calculating Metrics:   7%|▋         | 4/55 [00:00<00:00, 3403.09it/s]Calculating Metrics:   7%|▋         | 4/55 [00:00<00:00, 2944.40it/s]Calculating Metrics:  29%|██▉       | 16/55 [00:00<00:00, 2749.46it/s]Calculating Metrics:  29%|██▉       | 16/55 [00:00<00:00, 2535.09it/s]Calculating Metrics: 100%|██████████| 55/55 [00:00<00:00, 2687.00it/s]Calculating Metrics: 100%|██████████| 55/55 [00:00<00:00, 2665.42it/s]Calculating Metrics: 100%|██████████| 55/55 [00:00<00:00, 2651.82it/s]Calculating Metrics: 100%|██████████| 55/55 [00:00<00:00, 2642.04it/s]
+23:37:37 INFO    suka.quality.gate            [PASS] gate_chunks: 10/10 expectations met on 282 rows of lakehouse/silver/document_chunks
+23:37:37 INFO    suka.lineage                 lineage COMPLETE job=quality.gate_chunks run=bd6e55e2-ae26-48ba-91c1-fdeb9842a4d4 metrics={'rows': 282, 'expectations_passed': 10, 'expectations_failed': 0}
+[PASS] gate_chunks: 10/10 expectations met on 282 rows of lakehouse/silver/document_chunks
+  [ok  ] expect_table_row_count_to_be_between           <table>
+  [ok  ] expect_column_values_to_not_be_null            chunk_id
+  [ok  ] expect_column_values_to_be_unique              chunk_id
+  [ok  ] expect_column_values_to_not_be_null            doc_id
+  [ok  ] expect_column_values_to_not_be_null            chunk_text
+  [ok  ] expect_column_values_to_be_between             chunk_chars
+  [ok  ] expect_column_values_to_be_between             chunk_words
+  [ok  ] expect_column_values_to_be_between             chunk_index
+  [ok  ] expect_column_values_to_not_be_null            section_path
+  [ok  ] expect_column_values_to_not_be_null            doc_title
+23:37:39 INFO    openlineage.client.client    OpenLineageClient will use `file` transport
+23:37:39 INFO    suka.lineage                 lineage START  job=lakehouse.build_gold run=3bb37b62-ff47-4e1c-957c-39eda27e5c3f
+23:37:39 INFO    suka.lakehouse.delta_io      overwrote department_summary -> version 1 (9 rows)
+23:37:40 INFO    suka.lakehouse.delta_io      overwrote doc_type_summary -> version 1 (9 rows)
+23:37:40 INFO    suka.lakehouse.delta_io      overwrote corpus_kpis -> version 1 (14 rows)
+23:37:40 INFO    suka.lakehouse.delta_io      overwrote ingestion_quality -> version 1 (2 rows)
+23:37:40 INFO    suka.lineage                 lineage COMPLETE job=lakehouse.build_gold run=3bb37b62-ff47-4e1c-957c-39eda27e5c3f metrics={'department_summary_rows': 9, 'doc_type_summary_rows': 9, 'corpus_kpis_rows': 14, 'ingestion_quality_rows': 2}
+23:37:40 INFO    suka.lakehouse.gold          gold built: {'department_summary': {'rows': 9, 'delta_version': 1}, 'doc_type_summary': {'rows': 9, 'delta_version': 1}, 'corpus_kpis': {'rows': 14, 'delta_version': 1}, 'ingestion_quality': {'rows': 2, 'delta_version': 1}}
+Gold aggregates rebuilt:
+  department_summary        9 rows  (Delta version 1)
+  doc_type_summary          9 rows  (Delta version 1)
+  corpus_kpis              14 rows  (Delta version 1)
+  ingestion_quality         2 rows  (Delta version 1)
+23:37:46 INFO    openlineage.client.client    OpenLineageClient will use `file` transport
+23:37:46 INFO    suka.lineage                 lineage START  job=quality.gate_gold_department_summary run=66df8b65-f72e-4a39-a8c5-5dd6a1ce1113
+Calculating Metrics:   0%|          | 0/42 [00:00<?, ?it/s]Calculating Metrics:   0%|          | 0/42 [00:00<?, ?it/s]Calculating Metrics:   7%|▋         | 3/42 [00:00<00:00, 6034.97it/s]Calculating Metrics:   7%|▋         | 3/42 [00:00<00:00, 4242.38it/s]Calculating Metrics:  10%|▉         | 4/42 [00:00<00:00, 5026.13it/s]Calculating Metrics:  10%|▉         | 4/42 [00:00<00:00, 4185.93it/s]Calculating Metrics:  33%|███▎      | 14/42 [00:00<00:00, 3410.60it/s]Calculating Metrics:  33%|███▎      | 14/42 [00:00<00:00, 3247.98it/s]Calculating Metrics: 100%|██████████| 42/42 [00:00<00:00, 3067.19it/s]Calculating Metrics: 100%|██████████| 42/42 [00:00<00:00, 3025.78it/s]Calculating Metrics: 100%|██████████| 42/42 [00:00<00:00, 3013.82it/s]Calculating Metrics: 100%|██████████| 42/42 [00:00<00:00, 2998.07it/s]
+23:37:47 INFO    suka.quality.gate            [PASS] gate_gold_department_summary: 7/7 expectations met on 9 rows of lakehouse/gold/department_summary
+23:37:47 INFO    suka.lineage                 lineage COMPLETE job=quality.gate_gold_department_summary run=66df8b65-f72e-4a39-a8c5-5dd6a1ce1113 metrics={'rows': 9, 'expectations_passed': 7, 'expectations_failed': 0}
+23:37:47 INFO    suka.lineage                 lineage START  job=quality.gate_gold_ingestion_quality run=d9497479-e975-4e51-be8a-e62ddb042155
+Calculating Metrics:   0%|          | 0/35 [00:00<?, ?it/s]Calculating Metrics:   0%|          | 0/35 [00:00<?, ?it/s]Calculating Metrics:   9%|▊         | 3/35 [00:00<00:00, 6387.26it/s]Calculating Metrics:   9%|▊         | 3/35 [00:00<00:00, 4268.29it/s]Calculating Metrics:  11%|█▏        | 4/35 [00:00<00:00, 4710.06it/s]Calculating Metrics:  11%|█▏        | 4/35 [00:00<00:00, 3842.70it/s]Calculating Metrics:  34%|███▍      | 12/35 [00:00<00:00, 3316.09it/s]Calculating Metrics:  34%|███▍      | 12/35 [00:00<00:00, 3139.84it/s]Calculating Metrics: 100%|██████████| 35/35 [00:00<00:00, 3143.28it/s]Calculating Metrics: 100%|██████████| 35/35 [00:00<00:00, 3087.55it/s]Calculating Metrics: 100%|██████████| 35/35 [00:00<00:00, 3069.54it/s]Calculating Metrics: 100%|██████████| 35/35 [00:00<00:00, 3048.63it/s]
+23:37:48 INFO    suka.quality.gate            [PASS] gate_gold_ingestion_quality: 6/6 expectations met on 2 rows of lakehouse/gold/ingestion_quality
+23:37:48 INFO    suka.lineage                 lineage COMPLETE job=quality.gate_gold_ingestion_quality run=d9497479-e975-4e51-be8a-e62ddb042155 metrics={'rows': 2, 'expectations_passed': 6, 'expectations_failed': 0}
+[PASS] gate_gold: 13/13 expectations met on 11 rows of lakehouse/gold/department_summary, lakehouse/gold/ingestion_quality
+  [ok  ] expect_table_row_count_to_be_between           <table>
+  [ok  ] expect_column_values_to_not_be_null            department
+  [ok  ] expect_column_values_to_be_unique              department
+  [ok  ] expect_column_values_to_be_between             document_count
+  [ok  ] expect_column_values_to_be_between             total_pages
+  [ok  ] expect_column_values_to_be_between             total_chunks
+  [ok  ] expect_column_values_to_be_between             avg_words_per_document
+  [ok  ] expect_table_row_count_to_be_between           <table>
+  [ok  ] expect_column_values_to_not_be_null            batch_id
+  [ok  ] expect_column_values_to_be_unique              batch_id
+  [ok  ] expect_column_values_to_be_between             rejection_rate_pct
+  [ok  ] expect_column_values_to_be_between             total_records
+  [ok  ] expect_column_values_to_be_between             accepted_records
+23:37:48 INFO    openlineage.client.client    OpenLineageClient will use `file` transport
+23:37:48 INFO    suka.lineage                 lineage START  job=rag.build_indexes run=99fc2ebf-7c70-433b-9ff1-b06b0b3560ae
+23:37:54 INFO    suka.rag.vector_store        dropped existing collection suka_document_chunks
+23:37:54 INFO    suka.rag.vector_store        embedding 282 chunks with sentence-transformers/all-MiniLM-L6-v2
+23:37:59 INFO    suka.rag.embeddings          loading embedding model sentence-transformers/all-MiniLM-L6-v2
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+23:38:00 WARNING huggingface_hub.utils._http  Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 1940.37it/s]
+/mnt/d/Claude-Code/Data-Engineer/src/suka/rag/embeddings.py:34: FutureWarning: The `get_sentence_embedding_dimension` method has been renamed to `get_embedding_dimension`.
+  model_name, model.get_sentence_embedding_dimension(),
+23:38:04 INFO    suka.rag.embeddings          embedding model ready: sentence-transformers/all-MiniLM-L6-v2 (dimension 384)
+23:38:10 INFO    suka.rag.vector_store          indexed 256/282 chunks
+23:38:11 INFO    suka.rag.vector_store          indexed 282/282 chunks
+23:38:11 INFO    suka.rag.lexical             wrote BM25 index (282 documents) to /mnt/d/Claude-Code/Data-Engineer/data/vectorstore/bm25_index.pkl
+23:38:11 INFO    suka.lineage                 lineage COMPLETE job=rag.build_indexes run=99fc2ebf-7c70-433b-9ff1-b06b0b3560ae metrics={'chunks': 282, 'vectors': 282, 'bm25_documents': 282}
+23:38:11 INFO    suka.rag.indexing            indexes built: {'chunks': 282, 'vectors': 282, 'dimension': 384, 'embedding_model': 'sentence-transformers/all-MiniLM-L6-v2', 'bm25_documents': 282, 'collection': 'suka_document_chunks'}
+Indexed 282 chunks: 282 vectors of dimension 384 in Chroma collection 'suka_document_chunks' (sentence-transformers/all-MiniLM-L6-v2), plus a 282-document BM25 index.
+23:38:13 INFO    openlineage.client.client    OpenLineageClient will use `file` transport
+23:38:13 INFO    suka.lineage                 lineage START  job=rag.evaluate run=a487b579-f2a6-43b4-b187-ed46783070ca
+23:38:19 INFO    suka.rag.embeddings          loading embedding model sentence-transformers/all-MiniLM-L6-v2
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+23:38:19 WARNING huggingface_hub.utils._http  Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 1942.48it/s]
+/mnt/d/Claude-Code/Data-Engineer/src/suka/rag/embeddings.py:34: FutureWarning: The `get_sentence_embedding_dimension` method has been renamed to `get_embedding_dimension`.
+  model_name, model.get_sentence_embedding_dimension(),
+23:38:22 INFO    suka.rag.embeddings          embedding model ready: sentence-transformers/all-MiniLM-L6-v2 (dimension 384)
+23:38:24 INFO    suka.rag.hybrid              loading cross-encoder reranker cross-encoder/ms-marco-MiniLM-L-6-v2
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 1803.93it/s]
+23:38:32 INFO    suka.rag.hybrid              retrieval: dense=50 bm25=50 fused=76 reranked=50 returned=5
+23:38:32 INFO    suka.rag.evaluation            OK   What is the minimum attendance requirement for a course? -> Attendance and Absence Policy > Article 2: The Attendance Requirement [1] 2.3 Attendance is reco
+23:38:34 INFO    suka.rag.hybrid              retrieval: dense=50 bm25=50 fused=82 reranked=50 returned=5
+23:38:34 INFO    suka.rag.evaluation            OK   How many credit hours are required to complete a bachelor's degr -> 6.2 The 30 credit hours of the Preparatory Year are not counted toward the 132 credit hours requ
+23:38:35 INFO    suka.rag.hybrid              retrieval: dense=50 bm25=50 fused=71 reranked=50 returned=5
+23:38:35 INFO    suka.rag.evaluation            OK   How many credit hours is SWE 321 Software Architecture and Desig -> Software Engineering Core Course Descriptions > Course descriptions > SWE 321 Software Architect
+23:38:37 INFO    suka.rag.hybrid              retrieval: dense=50 bm25=50 fused=68 reranked=50 returned=5
+23:38:37 INFO    suka.rag.evaluation            OK   What cumulative GPA is required to qualify for a merit scholarsh -> A merit scholarship requires a cumulative GPA of 3.50 or above and a full time load of at least 
+23:38:39 INFO    suka.rag.hybrid              retrieval: dense=50 bm25=50 fused=81 reranked=50 returned=5
+23:38:39 INFO    suka.rag.evaluation            OK   What is the deadline for withdrawing from a course? -> What is the deadline to withdraw from a course? [1] A course withdrawn by that deadline is recor
+23:38:41 INFO    suka.rag.hybrid              retrieval: dense=50 bm25=50 fused=78 reranked=50 returned=5
+23:38:41 INFO    suka.rag.evaluation            OK   What secondary school average is required for undergraduate admi -> 3.1 An application is considered only if the applicant meets all three minimum thresholds below.
+23:38:42 INFO    suka.rag.hybrid              retrieval: dense=50 bm25=50 fused=78 reranked=50 returned=5
+23:38:42 INFO    suka.rag.evaluation            OK   How much is the library overdue fine per day? -> An overdue fine of SAR 2 per item per day accrues, capped at SAR 200 per item. [1] 3.1 An overdu
+23:38:44 INFO    suka.rag.hybrid              retrieval: dense=50 bm25=50 fused=90 reranked=50 returned=5
+23:38:44 INFO    suka.rag.evaluation            OK   How many credit hours does the MSc programme require? -> 3.1 The MSc requires the successful completion of 42 credit hours, distributed as follows. | Com
+23:38:45 INFO    suka.rag.hybrid              retrieval: dense=50 bm25=50 fused=81 reranked=50 returned=5
+23:38:45 INFO    suka.rag.evaluation            OK   What happens after three consecutive academic warnings? -> 6.1 A student who receives 3 consecutive academic warnings is dismissed from the College. [1] Ac
+23:38:47 INFO    suka.rag.hybrid              retrieval: dense=50 bm25=50 fused=84 reranked=50 returned=5
+23:38:47 INFO    suka.rag.evaluation            OK   What is the maximum number of credit hours that can be transferr -> 3.1 The following limits apply. | Item | Limit | Minimum cumulative GPA at previous institution 
+23:38:48 INFO    suka.rag.hybrid              retrieval: dense=50 bm25=50 fused=71 reranked=50 returned=5
+23:38:48 INFO    suka.rag.evaluation            OK   What is the weight of the final examination in the course grade? -> 2.1 The final mark in every undergraduate course is composed as follows. | Component | Weight | 
+23:38:50 INFO    suka.rag.hybrid              retrieval: dense=50 bm25=50 fused=71 reranked=50 returned=5
+23:38:50 INFO    suka.rag.evaluation            OK   What minimum cumulative GPA is needed to graduate? -> 7.1 A cumulative GPA of 2.00 is the minimum for the award of the degree. [1] Undergraduate Acade
+23:38:50 INFO    suka.rag.evaluation          RAG evaluation: accuracy 100% (12/12), citations 100%, expected-document recall 100%
+23:38:50 INFO    suka.lineage                 lineage COMPLETE job=rag.evaluate run=a487b579-f2a6-43b4-b187-ed46783070ca metrics={'questions': 12, 'accuracy': 1.0, 'citation_rate': 1.0, 'doc_recall': 1.0}
+RAG evaluation: accuracy 100% (12/12), citations 100%, expected-document recall 100%
+
+  [ok  ] What is the minimum attendance requirement for a course?
+         Attendance and Absence Policy > Article 2: The Attendance Requirement [1] 2.3 Attendance is recorded by the course instructor at each session in the S
+         cited: CCS-REG-002, STU-HBK-001, CCS-GRD-001 (expected CCS-REG-002)
+  [ok  ] How many credit hours are required to complete a bachelor's degree?
+         6.2 The 30 credit hours of the Preparatory Year are not counted toward the 132 credit hours required for the bachelor's degree and are recorded on a s
+         cited: CCS-GRD-001, ADM-ADM-001, CCS-REG-001 (expected CCS-GRD-001)
+  [ok  ] How many credit hours is SWE 321 Software Architecture and Design?
+         Software Engineering Core Course Descriptions > Course descriptions > SWE 321 Software Architecture and Design [3] Credit hours: 3 | Prerequisites: SW
+         cited: DSA-PLN-001, SWE-CRS-001 (expected SWE-CRS-001)
+  [ok  ] What cumulative GPA is required to qualify for a merit scholarship?
+         A merit scholarship requires a cumulative GPA of 3.50 or above and a full time load of at least 12 credit hours. [1] 2.1 The merit scholarship is awar
+         cited: STU-FAQ-001, SCH-SCH-001 (expected SCH-SCH-001)
+  [ok  ] What is the deadline for withdrawing from a course?
+         What is the deadline to withdraw from a course? [1] A course withdrawn by that deadline is recorded as W. [1] Withdrawing from every registered course
+         cited: REG-FAQ-001, CCS-REG-001 (expected CCS-REG-001)
+  [ok  ] What secondary school average is required for undergraduate admission?
+         3.1 An application is considered only if the applicant meets all three minimum thresholds below. Falling | below any one threshold makes the applicati
+         cited: ADM-ADM-001, ADM-ADM-002 (expected ADM-ADM-001)
+  [ok  ] How much is the library overdue fine per day?
+         An overdue fine of SAR 2 per item per day accrues, capped at SAR 200 per item. [1] 3.1 An overdue fine of SAR 2 per item per day accrues from the day 
+         cited: STU-FAQ-001, LIB-REG-001 (expected LIB-REG-001)
+  [ok  ] How many credit hours does the MSc programme require?
+         3.1 The MSc requires the successful completion of 42 credit hours, distributed as follows. | Component | Credit hours | Taught courses | 30 | Thesis |
+         cited: GRS-REG-001, GRS-PLN-001 (expected GRS-REG-001)
+  [ok  ] What happens after three consecutive academic warnings?
+         6.1 A student who receives 3 consecutive academic warnings is dismissed from the College. [1] Academic Advising and Probation Policy > Article 6: Acad
+         cited: CCS-REG-003, STU-HSG-001 (expected CCS-REG-003)
+  [ok  ] What is the maximum number of credit hours that can be transferred?
+         3.1 The following limits apply. | Item | Limit | Minimum cumulative GPA at previous institution | 2.50 | Maximum credit hours transferable | 40 | Mini
+         cited: ADM-ADM-002, REG-FAQ-001 (expected ADM-ADM-002)
+  [ok  ] What is the weight of the final examination in the course grade?
+         2.1 The final mark in every undergraduate course is composed as follows. | Component | Weight | Coursework | 30% | Midterm examination | 30% | Final e
+         cited: CCS-EXM-001 (expected CCS-EXM-001)
+  [ok  ] What minimum cumulative GPA is needed to graduate?
+         7.1 A cumulative GPA of 2.00 is the minimum for the award of the degree. [1] Undergraduate Academic Regulations > Article 7: Minimum Graduation GPA [1
+         cited: CCS-REG-001, CCS-GRD-001, GRS-REG-001 (expected CCS-GRD-001)
+
+Wrote /mnt/d/Claude-Code/Data-Engineer/evidence/rag_evaluation.json
+
+--- Silver after the update batch ---
+TABLE                             ROWS  VERSION
+------------------------------------------------
+bronze.documents                    27        1
+quarantine.documents                12        0
+silver.documents                    24        1
+silver.document_chunks             282        1
+gold.department_summary              9        1
+gold.doc_type_summary                9        1
+gold.corpus_kpis                    14        1
+gold.ingestion_quality               2        1
+
+Vector store: {'collection': 'suka_document_chunks', 'vectors': 282}
+BM25 index:   present
+Lineage:      /mnt/d/Claude-Code/Data-Engineer/data/lineage/events.jsonl (present)
+Delta transaction log for silver (2 entries, newest first)
+ VER  OPERATION            TIMESTAMP                  METRICS
+--------------------------------------------------------------------------------------------------------------
+   1  MERGE                1785962240011              {'num_output_rows': 24, 'num_target_rows_deleted': 0, 'num_target_rows_inserted': 2, 'num_target_rows_updated': 3}
+   0  WRITE                1785962124206              {}
