@@ -42,12 +42,13 @@
     {
       "question": "How many credit hours is SWE 321 Software Architecture and Design?",
       "answered": true,
-      "answer": "Software Engineering Core Course Descriptions > Course descriptions > SWE 321 Software Architecture and Design [3] Credit hours: 3 | Prerequisites: SWE 321, 100 credit hours completed The first half of the capstone sequence. [2] Major electives are chosen from an approved list that currently includes CSC 361 Computer Networks, CSC 380 based advanced topics, SWE 211 Introduction to Software Engineering, SWE 321 Software Architecture and Design, CYS 241 Fundamentals of Cybersecurity and CYS 341 Cryptography. [1] SWE 498 requires at least 100 completed credit hours, and a student following [1]",
+      "answer": "Software Engineering Core Course Descriptions > Course descriptions > SWE 321 Software Architecture and Design [4] Major electives are chosen from an approved list that includes DSA 201 Introduction to Data Science, DSA 311 Machine Learning, DSA 331 Big Data Engineering, CSC 329 Distributed Systems, SWE 321 Software Architecture and Design and SWE 455 DevOps and Continuous Delivery, each of 3 credit hours, so [2] Credit hours: 3 | Prerequisites: SWE 321, 100 credit hours completed The first half of the capstone sequence. [3] SWE 498 requires at least 100 completed credit hours, and a student following [1]",
       "correct": true,
       "cited": true,
       "expected_doc_id": "SWE-CRS-001",
       "cited_doc_ids": [
         "DSA-PLN-001",
+        "CYS-PLN-001",
         "SWE-CRS-001"
       ],
       "retrieved_expected_doc": true,
@@ -132,12 +133,13 @@
     {
       "question": "What happens after three consecutive academic warnings?",
       "answered": true,
-      "answer": "6.1 A student who receives 3 consecutive academic warnings is dismissed from the College. [1] Academic Advising and Probation Policy > Article 6: Academic Dismissal [1] 3.4 Warnings are counted consecutively, and a semester in which the student is not registered does not break the sequence. [2] Academic Advising and Probation Policy > Article 3: Academic Warning [2]",
+      "answer": "6.1 A student who receives 3 consecutive academic warnings is dismissed from the College. [1] 9.1 A housing place is withdrawn where the resident ceases to be registered, is suspended or dismissed, fails to pay the fee, sublets or transfers the room, commits a serious residence offence, or receives three written warnings in one academic year. [5] Academic Advising and Probation Policy > Article 6: Academic Dismissal [1] Academic Advising and Probation Policy > Article 3: Academic Warning [2]",
       "correct": true,
       "cited": true,
       "expected_doc_id": "CCS-REG-003",
       "cited_doc_ids": [
-        "CCS-REG-003"
+        "CCS-REG-003",
+        "STU-HSG-001"
       ],
       "retrieved_expected_doc": true,
       "cited_expected_doc": true,

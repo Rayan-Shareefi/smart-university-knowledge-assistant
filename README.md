@@ -10,30 +10,32 @@ and cite, the source regulations**.
 
 ## Run it
 
-**Windows** — double-click `RUN.cmd`, or from a terminal in this folder:
+Open a terminal in this folder and type one command.
+
+**Windows:**
 
 ```
 RUN.cmd
 ```
 
-**Linux or macOS**:
+**Linux or macOS:**
 
 ```bash
 ./RUN.sh
 ```
 
-One command. It installs every prerequisite into your home folder, starts the
-Kafka broker, runs the whole pipeline and answers a question to prove it
-worked. No Docker, no administrator rights, nothing installed system-wide, no
-manual configuration. Details, and why Windows needs WSL, are in
-[Running it](#running-it--start-here).
+That installs every prerequisite into your home folder, starts the Kafka
+broker, runs the whole pipeline and answers a question to prove it worked. No
+Docker, no administrator rights, nothing installed system-wide, no manual
+configuration. Run it again any time; each step skips what is already there.
 
-> Use `RUN.cmd`, not `RUN.ps1`. Windows sets PowerShell's execution policy to
-> Restricted by default, so `.\RUN.ps1` fails with *"running scripts is
-> disabled on this system"* on a machine that has never been configured for
-> PowerShell scripting. `RUN.cmd` is a batch file, which that policy does not
-> apply to, and it launches the same script with a bypass scoped to the single
-> invocation. Nothing about your machine's configuration is changed.
+Then ask it anything:
+
+```
+RUN.cmd --ask "How many credit hours is SWE 321?"
+```
+
+Details, and why Windows needs WSL, are in [Running it](#running-it--start-here).
 
 Prefer not to run anything? Everything a real run produced is already committed:
 [`notebooks/01_pipeline_walkthrough.ipynb`](notebooks/01_pipeline_walkthrough.ipynb)
@@ -196,8 +198,7 @@ is given up.
 
 ## Running it — start here
 
-**On Windows**, double-click `RUN.cmd`, or run it from a terminal in this
-folder:
+**On Windows**, from a terminal in this folder:
 
 ```
 RUN.cmd
@@ -209,6 +210,16 @@ RUN.cmd
 ./RUN.sh
 ```
 
+There are three launcher files and no more: `RUN.cmd` is the Windows entry
+point, `RUN.sh` is the implementation it calls inside WSL and the entry point
+on Linux and macOS, and `suka.cmd` is a Windows shortcut to the `suka` command
+below. `RUN.cmd` is a batch file rather than a PowerShell script because
+Windows sets PowerShell's execution policy to Restricted by default, which
+refuses to run `.ps1` files at all.
+
+Double-clicking `RUN.cmd` works, but the window closes when the run ends and
+takes the output with it, so a terminal is better.
+
 That is the whole thing. One command installs every prerequisite into your home
 folder, starts the Kafka broker, runs the complete pipeline, and then answers a
 question to prove it worked. It is safe to run again: each step detects what is
@@ -217,7 +228,7 @@ already there and skips it.
 Then ask it anything:
 
 ```powershell
-RUN.cmd -Ask "How many credit hours is SWE 321?"
+RUN.cmd --ask "How many credit hours is SWE 321?"
 ```
 
 ```
@@ -231,11 +242,11 @@ Sources:
   [1] SWE-CRS-001 v2.1 | Software Engineering Core Course Descriptions
 ```
 
-To see the Airflow DAG, which is the orchestration deliverable, add `-Airflow`
+To see the Airflow DAG, which is the orchestration deliverable, add `--airflow`
 and open <http://localhost:8080> (username `suka`, password `suka`):
 
-```powershell
-RUN.cmd -Airflow
+```
+RUN.cmd --airflow
 ```
 
 ### What it needs, and what it does not
@@ -260,7 +271,7 @@ Not a preference, a hard requirement of the stack the capstone specifies:
 
 Docker would not avoid this: on Windows, Docker Desktop itself runs on WSL2, so
 it would mean the same dependency plus a large extra install. WSL is a built-in
-Windows feature, and `RUN.ps1` tells you the exact command if it is missing.
+Windows feature, and `RUN.cmd` tells you the exact command if it is missing.
 
 Only the broker and Airflow need it. The rest of the pipeline is ordinary
 Python.
@@ -282,7 +293,7 @@ Python.
 
 ## Manual setup — what `RUN` does for you
 
-`RUN.ps1` / `RUN.sh` performs every step below automatically. They are written
+`RUN.cmd` / `RUN.sh` performs every step below automatically. They are written
 out here so the pipeline is not a black box, and so individual steps can be
 re-run on their own.
 
@@ -494,6 +505,9 @@ Headline numbers from that run:
 
 ```
 .
+├── RUN.cmd                     start here on Windows
+├── RUN.sh                      start here on Linux / macOS; RUN.cmd calls this
+├── suka.cmd                    Windows shortcut to the suka command
 ├── corpus/
 │   ├── CANONICAL_FACTS.md      ground truth the corpus is checked against
 │   ├── source/                 22 authored documents (front matter + Markdown)

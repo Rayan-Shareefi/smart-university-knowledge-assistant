@@ -64,5 +64,65 @@ rag.build_chunks                       COMPLETE    0.32    1    1  -            
 lakehouse.build_gold                   COMPLETE    1.28    4    4  -            START->COMPLETE
 rag.build_indexes                      COMPLETE   21.00    1    2  -            START->COMPLETE
 quality.gate_silver                    COMPLETE    1.41    1    1  13 ok/0 bad  START->COMPLETE
+quality.gate_silver                    COMPLETE    1.18    1    1  13 ok/0 bad  START->COMPLETE
+quality.demo_gate_silver_duplicated_doc_id FAIL        1.21    1    1  12 ok/1 bad  START->FAIL
+    error: QualityGateFailed: demo_gate_silver_duplicated_doc_id failed 1/13 expectations on _demo/silver_g
+demo.deliberate_failure.220810         FAIL        0.01    0    0  -            START->FAIL
+    error: ValueError: deliberate failure to demonstrate the FAIL lineage event
+ingest.produce                         COMPLETE    1.15    1    1  -            START->COMPLETE
+ingest.consume_validate                COMPLETE    8.70    1    3  -            START->COMPLETE
+quality.gate_bronze                    COMPLETE    2.32    1    1  12 ok/0 bad  START->COMPLETE
+lakehouse.build_silver                 COMPLETE    0.42    1    1  -            START->COMPLETE
+quality.gate_silver                    COMPLETE    1.31    1    1  13 ok/0 bad  START->COMPLETE
+rag.build_chunks                       COMPLETE    0.30    1    1  -            START->COMPLETE
+quality.gate_chunks                    COMPLETE    1.22    1    1  10 ok/0 bad  START->COMPLETE
+lakehouse.build_gold                   COMPLETE    1.37    4    4  -            START->COMPLETE
+quality.gate_gold                      COMPLETE    4.15    4    4  26 ok/0 bad  START->COMPLETE
+quality.gate_gold_department_summary   COMPLETE    1.01    1    1  7 ok/0 bad   START->COMPLETE
+quality.gate_gold_doc_type_summary     COMPLETE    1.09    1    1  8 ok/0 bad   START->COMPLETE
+quality.gate_gold_corpus_kpis          COMPLETE    0.99    1    1  5 ok/0 bad   START->COMPLETE
+quality.gate_gold_ingestion_quality    COMPLETE    1.00    1    1  6 ok/0 bad   START->COMPLETE
+rag.build_indexes                      COMPLETE   15.09    1    2  -            START->COMPLETE
+rag.evaluate                           COMPLETE   18.00    2    1  -            START->COMPLETE
+quality.gate_silver                    COMPLETE    1.17    1    1  13 ok/0 bad  START->COMPLETE
+quality.demo_gate_silver_duplicated_doc_id FAIL        1.15    1    1  12 ok/1 bad  START->FAIL
+    error: QualityGateFailed: demo_gate_silver_duplicated_doc_id failed 1/13 expectations on _demo/silver_g
+demo.deliberate_failure.225809         FAIL        0.01    0    0  -            START->FAIL
+    error: ValueError: deliberate failure to demonstrate the FAIL lineage event
+quality.gate_silver                    COMPLETE    1.34    1    1  13 ok/0 bad  START->COMPLETE
+quality.demo_gate_silver_duplicated_doc_id FAIL        1.24    1    1  12 ok/1 bad  START->FAIL
+    error: QualityGateFailed: demo_gate_silver_duplicated_doc_id failed 1/13 expectations on _demo/silver_g
+demo.deliberate_failure.231300         FAIL        0.01    0    0  -            START->FAIL
+    error: ValueError: deliberate failure to demonstrate the FAIL lineage event
+ingest.produce                         COMPLETE    1.04    1    1  -            START->COMPLETE
+ingest.consume_validate                COMPLETE    8.76    1    3  -            START->COMPLETE
+quality.gate_bronze                    COMPLETE    1.36    1    1  12 ok/0 bad  START->COMPLETE
+lakehouse.build_silver                 COMPLETE    0.43    1    1  -            START->COMPLETE
+quality.gate_silver                    COMPLETE    1.40    1    1  13 ok/0 bad  START->COMPLETE
+rag.build_chunks                       COMPLETE    0.32    1    1  -            START->COMPLETE
+quality.gate_chunks                    COMPLETE    1.19    1    1  10 ok/0 bad  START->COMPLETE
+lakehouse.build_gold                   COMPLETE    1.36    4    4  -            START->COMPLETE
+quality.gate_gold                      COMPLETE    3.97    4    4  26 ok/0 bad  START->COMPLETE
+quality.gate_gold_department_summary   COMPLETE    1.00    1    1  7 ok/0 bad   START->COMPLETE
+quality.gate_gold_doc_type_summary     COMPLETE    1.06    1    1  8 ok/0 bad   START->COMPLETE
+quality.gate_gold_corpus_kpis          COMPLETE    0.90    1    1  5 ok/0 bad   START->COMPLETE
+quality.gate_gold_ingestion_quality    COMPLETE    0.94    1    1  6 ok/0 bad   START->COMPLETE
+rag.build_indexes                      COMPLETE   13.43    1    2  -            START->COMPLETE
+rag.evaluate                           COMPLETE   14.35    2    1  -            START->COMPLETE
+ingest.consume_validate                COMPLETE    8.82    1    3  -            START->COMPLETE
+ingest.produce                         COMPLETE   -0.40    1    1  -            START->COMPLETE
+quality.gate_bronze                    COMPLETE    1.42    1    1  12 ok/0 bad  START->COMPLETE
+lakehouse.build_silver                 COMPLETE    0.44    1    1  -            START->COMPLETE
+quality.gate_silver                    COMPLETE    1.42    1    1  13 ok/0 bad  START->COMPLETE
+rag.build_chunks                       COMPLETE    0.33    1    1  -            START->COMPLETE
+quality.gate_chunks                    COMPLETE    1.22    1    1  10 ok/0 bad  START->COMPLETE
+lakehouse.build_gold                   COMPLETE    1.45    4    4  -            START->COMPLETE
+quality.gate_gold                      COMPLETE    4.20    4    4  26 ok/0 bad  START->COMPLETE
+quality.gate_gold_department_summary   COMPLETE    1.07    1    1  7 ok/0 bad   START->COMPLETE
+quality.gate_gold_doc_type_summary     COMPLETE    1.12    1    1  8 ok/0 bad   START->COMPLETE
+quality.gate_gold_corpus_kpis          COMPLETE    0.92    1    1  5 ok/0 bad   START->COMPLETE
+quality.gate_gold_ingestion_quality    COMPLETE    1.03    1    1  6 ok/0 bad   START->COMPLETE
+rag.build_indexes                      COMPLETE   13.47    1    2  -            START->COMPLETE
+rag.evaluate                           COMPLETE   14.42    2    1  -            START->COMPLETE
 --------------------------------------------------------------------------------------------------------
-59 stage runs: 56 COMPLETE, 3 FAIL, 0 unfinished
+113 stage runs: 104 COMPLETE, 9 FAIL, 0 unfinished

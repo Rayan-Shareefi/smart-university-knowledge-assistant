@@ -2,17 +2,20 @@
 # =============================================================================
 #  Smart University Knowledge Assistant  -  one command to run everything.
 #
-#      ./RUN.sh                 full setup, then run the pipeline
-#      ./RUN.sh --setup-only    install the prerequisites and stop
-#      ./RUN.sh --ask "..."     just ask a question
-#      ./RUN.sh --airflow       also start the Airflow web interface
-#      ./RUN.sh --evidence      regenerate all evidence from a clean slate
+#  Type RUN.cmd on Windows, or ./RUN.sh on Linux and macOS:
+#
+#      RUN                    full setup, then run the pipeline
+#      RUN --setup-only       install the prerequisites and stop
+#      RUN --ask "..."        just ask a question
+#      RUN --airflow          also start the Airflow web interface
+#      RUN --evidence         regenerate all the evidence from a clean slate
 #
 #  Installs everything into your home directory. No Docker, no sudo, nothing
 #  system-wide. Safe to run more than once: every step skips what is already
 #  in place.
 #
-#  On Windows, use RUN.ps1 instead; it calls this from inside WSL.
+#  RUN.cmd on Windows calls this same script inside WSL, so there is only one
+#  implementation to keep correct.
 # =============================================================================
 set -uo pipefail
 
@@ -24,17 +27,28 @@ WITH_AIRFLOW=0
 WITH_EVIDENCE=0
 QUESTION=""
 
+# Both spellings are accepted. RUN.cmd forwards arguments verbatim, and someone
+# on Windows will reasonably type the PowerShell-style `-Ask` this project used
+# to document.
 while [ $# -gt 0 ]; do
   case "$1" in
-    --setup-only) SETUP_ONLY=1; shift ;;
-    --airflow)    WITH_AIRFLOW=1; shift ;;
-    --evidence)   WITH_EVIDENCE=1; shift ;;
-    --ask)        QUESTION="${2:-}"; shift 2 ;;
+    --setup-only|-SetupOnly|-setuponly) SETUP_ONLY=1; shift ;;
+    --airflow|-Airflow|-airflow)        WITH_AIRFLOW=1; shift ;;
+    --evidence|-Evidence|-evidence)     WITH_EVIDENCE=1; shift ;;
+    --ask|-Ask|-ask)
+      if [ $# -lt 2 ]; then
+        echo "$1 needs a question, for example: $1 \"how many credit hours is SWE 321?\"" >&2
+        exit 1
+      fi
+      QUESTION="$2"; shift 2 ;;
     # Print the header comment block, stopping at the first line that is not a
     # comment. A fixed line range drifts the moment the header is edited, and
     # it was already printing `set -uo pipefail` as if it were help text.
-    -h|--help)    awk 'NR>1 { if (!/^#/) exit; sub(/^# ?/, ""); print }' "$0"; exit 0 ;;
-    *)            echo "unknown option: $1"; exit 1 ;;
+    -h|--help|-Help)  awk 'NR>1 { if (!/^#/) exit; sub(/^# ?/, ""); print }' "$0"; exit 0 ;;
+    *)
+      echo "unknown option: $1" >&2
+      echo "try: $(basename "$0") --help" >&2
+      exit 1 ;;
   esac
 done
 
@@ -53,7 +67,7 @@ printf '  SDAIA Academy - Modern Data Engineering for AI Systems\n'
 step "1. Checking prerequisites"
 
 if [ "$(uname -s)" != "Linux" ] && [ "$(uname -s)" != "Darwin" ]; then
-  fail "unsupported platform: $(uname -s). On Windows run RUN.ps1 instead."
+  fail "unsupported platform: $(uname -s). On Windows run RUN.cmd instead."
   exit 1
 fi
 ok "platform: $(uname -s) $(uname -m)"
@@ -145,7 +159,22 @@ fi
 
 # ------------------------------------------------------------------ done
 step "Done"
-cat <<'EOF'
+if [ -n "${SUKA_LAUNCHED_FROM_WINDOWS:-}" ]; then
+  cat <<'EOF'
+  Ask it anything:
+      RUN --ask "How many credit hours is SWE 321?"
+
+  See what is in the lakehouse:
+      suka status
+
+  Run the Airflow DAG (the orchestration deliverable):
+      RUN --airflow
+
+  Regenerate all the evidence from a clean slate:
+      RUN --evidence
+EOF
+else
+  cat <<'EOF'
   Ask it anything:
       ./RUN.sh --ask "How many credit hours is SWE 321?"
 
@@ -157,6 +186,9 @@ cat <<'EOF'
 
   Regenerate all the evidence from a clean slate:
       ./RUN.sh --evidence
+EOF
+fi
+cat <<'EOF'
 
   Everything already produced by a real run is in the evidence/ folder, and
   notebooks/01_pipeline_walkthrough.ipynb is an executed notebook with all of

@@ -9,7 +9,7 @@ Operating the pipeline day to day, and what to do when something breaks.
 One command does everything below:
 
 ```
-RUN.cmd            # Windows - use the .cmd, not the .ps1
+RUN.cmd            # Windows
 ```
 
 ```bash
@@ -97,30 +97,21 @@ export AIRFLOW_HOME SUKA_REPO_ROOT SUKA_PYTHON="$SUKA_PY"
 
 ## Troubleshooting
 
-### `RUN.ps1 cannot be loaded because running scripts is disabled on this system`
+### `cannot be loaded because running scripts is disabled on this system`
 
 Windows ships with PowerShell's execution policy set to Restricted, which
-blocks every `.ps1` file on a machine that has never been configured for
+refuses to run any `.ps1` file on a machine that has never been configured for
 PowerShell scripting. It is the default, not something anyone changed.
 
-Use the batch wrapper, which the policy does not apply to:
+This is why the project ships no PowerShell launchers at all. Use:
 
 ```
 RUN.cmd
 ```
 
-`RUN.cmd` launches the same script with a bypass scoped to that one
-invocation, so nothing about the machine's configuration changes. The same
-applies to `suka.cmd` in place of `suka.ps1`.
-
-A one-off from an already-open PowerShell window also works:
-
-```
-powershell -ExecutionPolicy Bypass -File .\RUN.ps1
-```
-
-but note that the bypass covers only that single command, so the next
-`.\RUN.ps1 ...` will be blocked again. `RUN.cmd` is the durable answer.
+A `.cmd` file is a batch script, which the execution policy does not apply to.
+Nothing about the machine's configuration needs changing. `suka.cmd` works the
+same way.
 
 ### `NoBrokersAvailable`, or `produce` hangs
 
