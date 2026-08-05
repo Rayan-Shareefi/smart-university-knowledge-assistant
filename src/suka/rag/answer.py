@@ -21,8 +21,10 @@ graduation requirement is worse than one that admits it does not know.
 from __future__ import annotations
 
 import logging
+import math
 import os
 import re
+from collections import Counter
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -131,33 +133,106 @@ def _build_citations(chunks: list[RetrievedChunk]) -> list[Citation]:
 
 
 # --------------------------------------------------------------------------- extractive
-def _extractive_answer(question: str, chunks: list[RetrievedChunk], *, max_sentences: int = 4) -> str:
-    """Select the sentences from the retrieved chunks that best answer the question."""
-    query_tokens = _tokens(question)
-    scored: list[tuple[float, int, str]] = []
+MAX_STATEMENT_CHARS = 300
 
+
+def _statements(text: str) -> list[str]:
+    """Break chunk text into quotable statements.
+
+    Splitting on sentence boundaries alone is not enough here. Much of the
+    corpus is tabular, and a table extracted from a PDF arrives as one cell per
+    line with no terminating punctuation, so the whole table would come back as
+    a single unreadable "sentence". Blocks whose lines are mostly short are
+    therefore treated as tables and emitted as pipe-joined row groups, which is
+    both readable and short enough to quote.
+    """
+    out: list[str] = []
+
+    for block in re.split(r"\n\s*\n", text):
+        lines = [ln.strip() for ln in block.split("\n") if ln.strip()]
+        if not lines:
+            continue
+
+        short_ratio = sum(len(ln) < 60 for ln in lines) / len(lines)
+        if len(lines) > 2 and short_ratio > 0.6:
+            # Group up to the statement cap rather than something smaller. A
+            # tight budget cuts between a row's label and its value, so the
+            # answer ends "...| Final examination" with the 40% in the next
+            # group, which reads as though the figure were missing.
+            buffer: list[str] = []
+            for line in lines:
+                buffer.append(line)
+                if sum(len(x) + 3 for x in buffer) >= MAX_STATEMENT_CHARS:
+                    out.append(" | ".join(buffer))
+                    buffer = []
+            if buffer:
+                out.append(" | ".join(buffer))
+            continue
+
+        joined = " ".join(lines)
+        for sentence in SENTENCE_SPLIT_RE.split(joined):
+            sentence = sentence.strip()
+            while len(sentence) > MAX_STATEMENT_CHARS:
+                cut = sentence.rfind(" ", 0, MAX_STATEMENT_CHARS) or MAX_STATEMENT_CHARS
+                out.append(sentence[:cut].rstrip())
+                sentence = sentence[cut:].lstrip()
+            if sentence:
+                out.append(sentence)
+
+    return [s for s in out if len(s) > 25]
+
+
+def _extractive_answer(question: str, chunks: list[RetrievedChunk], *, max_sentences: int = 4) -> str:
+    """Select the statements from the retrieved chunks that best answer the question."""
+    query_tokens = _tokens(question)
+
+    candidates: list[tuple[int, int, str]] = []      # (chunk rank, position, statement)
     for rank, chunk in enumerate(chunks):
-        sentences = [s.strip() for s in SENTENCE_SPLIT_RE.split(chunk.text) if len(s.strip()) > 30]
-        for position, sentence in enumerate(sentences):
-            overlap = len(query_tokens & _tokens(sentence))
-            if overlap == 0:
-                continue
-            # Weight by query-term overlap, then prefer sentences from
-            # better-ranked chunks and from earlier in the chunk, where
-            # regulations state the rule before elaborating on exceptions.
-            score = overlap / (1 + 0.35 * rank + 0.08 * position)
-            # A sentence carrying a number is usually the one that actually
-            # answers a question about a threshold, a fee or a credit count.
-            if re.search(r"\d", sentence):
-                score *= 1.4
-            scored.append((score, rank + 1, sentence))
+        for position, statement in enumerate(_statements(chunk.text)):
+            candidates.append((rank, position, statement))
+
+    if not candidates:
+        return REFUSAL
+
+    # Weight query terms by how rare they are across the retrieved statements.
+    # Counting raw overlap treats "credit", "hours" and "321" as equally
+    # informative, so a study-plan row listing many courses outscores the one
+    # statement that actually describes SWE 321. Inverse document frequency
+    # puts the weight on the token that identifies what was asked about.
+    document_freq: Counter[str] = Counter()
+    for _, _, statement in candidates:
+        document_freq.update(_tokens(statement))
+    total = len(candidates)
+
+    def term_weight(token: str) -> float:
+        return math.log(1 + total / (1 + document_freq.get(token, 0)))
+
+    scored: list[tuple[float, int, str]] = []
+    for rank, position, statement in candidates:
+        statement_tokens = _tokens(statement)
+        matched = query_tokens & statement_tokens
+        if not matched:
+            continue
+        score = sum(term_weight(t) for t in matched)
+        # Normalise by statement length. Without this a long sentence that
+        # merely name-drops many courses beats the short one that actually
+        # defines the course asked about, purely because more of the query
+        # happens to appear somewhere in it.
+        score /= math.sqrt(max(len(statement_tokens), 1))
+        # Prefer statements from better-ranked chunks, and from earlier in a
+        # chunk, where regulations state the rule before its exceptions.
+        score /= 1 + 0.25 * rank + 0.08 * position
+        # A statement carrying a number usually is the one that answers a
+        # question about a threshold, a fee or a credit count.
+        if re.search(r"\d", statement):
+            score *= 1.4
+        scored.append((score, rank + 1, statement))
 
     if not scored:
         # Nothing overlapped lexically; fall back to the opening of the
         # best-reranked chunk rather than returning nothing at all.
-        best = chunks[0]
-        opening = SENTENCE_SPLIT_RE.split(best.text)[:2]
-        return " ".join(s.strip() for s in opening) + " [1]"
+        opening = _statements(chunks[0].text)[:2]
+        return " ".join(opening) + " [1]" if opening else REFUSAL
 
     scored.sort(key=lambda t: t[0], reverse=True)
 

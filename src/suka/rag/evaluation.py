@@ -46,7 +46,7 @@ GOLD_QUESTIONS: tuple[EvalQuestion, ...] = (
     ),
     EvalQuestion(
         "How many credit hours is SWE 321 Software Architecture and Design?",
-        ("3",), "SWE-CRS-001",
+        ("credit hours: 3", "3 credit hours", "swe 321 | 3"), "SWE-CRS-001",
     ),
     EvalQuestion(
         "What cumulative GPA is required to qualify for a merit scholarship?",
