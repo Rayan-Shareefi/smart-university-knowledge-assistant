@@ -112,6 +112,7 @@ pandas==2.3.3
 pandocfilters==1.5.1
 parso==0.8.7
 pexpect==4.9.0
+pillow==12.3.0
 platformdirs==4.11.0
 pluggy==1.6.0
 prometheus-client==0.26.0
@@ -143,6 +144,7 @@ pyzmq==27.1.0
 rank-bm25==0.2.2
 referencing==0.37.0
 regex==2026.7.19
+reportlab==4.5.1
 requests==2.34.2
 requests-oauthlib==2.0.0
 rfc3339-validator==0.1.4

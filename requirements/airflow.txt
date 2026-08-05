@@ -14,5 +14,14 @@
 # scripts/setup_python_envs.sh does this for you.
 # =============================================================================
 
+# No version is pinned here on purpose. scripts/setup_python_envs.sh resolves
+# the newest Apache Airflow 2.x at install time and installs it against the
+# matching constraints file, because the constraints URL is version-specific
+# and a stale pin here would point at constraints that no longer exist.
+# The version an install actually resolved to is recorded in airflow.lock.txt;
+# every run captured under evidence/ used apache-airflow 2.11.2.
+#
+# Airflow 3 is deliberately not used: the DAG uses the 2.x `schedule_interval`
+# spelling taught in the course, which Airflow 3 renamed to `schedule`.
 apache-airflow
 python-dotenv
