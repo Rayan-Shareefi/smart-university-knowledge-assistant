@@ -264,6 +264,21 @@ def cmd_demo(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_inject_fault(args: argparse.Namespace) -> int:
+    """Corrupt the lakehouse on purpose, so a gate failure can be evidenced."""
+    from . import demos
+
+    result = demos.inject_duplicate_silver_row()
+    print(
+        f"Injected a duplicate '{result['doc_id']}' into Silver: "
+        f"{result['rows_before']} rows -> {result['rows_after']} rows for "
+        f"{result['distinct_doc_ids']} distinct doc_ids (Delta version {result['delta_version']})."
+    )
+    print("The Silver quality gate will now fail, halting any downstream stage.")
+    _emit(result, as_json=args.json)
+    return 0
+
+
 def cmd_lineage_report(args: argparse.Namespace) -> int:
     from .lineage_report import build_report
 
@@ -350,32 +365,49 @@ def cmd_history(args: argparse.Namespace) -> int:
     return 0
 
 
+def pipeline_steps(args: argparse.Namespace) -> list[tuple[str, Any, argparse.Namespace]]:
+    """The ordered stages of a full pipeline run, each with its own arguments.
+
+    Each stage gets a Namespace built for it. Passing the pipeline's own
+    Namespace through would mean `produce` reading `args.batch`, which exists
+    only on the `produce` subparser, and failing with AttributeError.
+    `tests/test_cli.py` checks every stage here against its real subparser.
+    """
+
+    def stage_args(**overrides: Any) -> argparse.Namespace:
+        return argparse.Namespace(json=args.json, **overrides)
+
+    return [
+        # A fresh clone has corpus/ but not the rendered documents under data/,
+        # which is git-ignored because it is generated. Rendering first makes
+        # `pipeline` work on a clone with no other setup.
+        ("build-corpus", cmd_build_corpus, stage_args(no_clean=False)),
+        ("produce", cmd_produce, stage_args(batch="initial", no_invalid=False)),
+        ("consume", cmd_consume, stage_args()),
+        ("gate:bronze", cmd_gate, stage_args(name="bronze")),
+        ("silver", cmd_silver, stage_args()),
+        ("gate:silver", cmd_gate, stage_args(name="silver")),
+        ("chunk", cmd_chunk, stage_args()),
+        ("gate:chunks", cmd_gate, stage_args(name="chunks")),
+        ("gold", cmd_gold, stage_args()),
+        ("gate:gold", cmd_gate, stage_args(name="gold")),
+        ("index", cmd_index, stage_args()),
+        ("evaluate", cmd_evaluate, stage_args(no_fail=False)),
+        ("lineage-report", cmd_lineage_report, stage_args()),
+    ]
+
+
 def cmd_pipeline(args: argparse.Namespace) -> int:
     """Run every stage in order. Airflow does this as a DAG; this is the manual path."""
     from .quality.gate import QualityGateFailed
 
-    steps: list[tuple[str, Any]] = [
-        ("produce", cmd_produce),
-        ("consume", cmd_consume),
-        ("gate:bronze", lambda a: cmd_gate(argparse.Namespace(name="bronze", json=False))),
-        ("silver", cmd_silver),
-        ("gate:silver", lambda a: cmd_gate(argparse.Namespace(name="silver", json=False))),
-        ("chunk", cmd_chunk),
-        ("gate:chunks", lambda a: cmd_gate(argparse.Namespace(name="chunks", json=False))),
-        ("gold", cmd_gold),
-        ("gate:gold", lambda a: cmd_gate(argparse.Namespace(name="gold", json=False))),
-        ("index", cmd_index),
-        ("evaluate", cmd_evaluate),
-        ("lineage-report", cmd_lineage_report),
-    ]
-
-    for name, func in steps:
+    for name, func, step in pipeline_steps(args):
         print()
         print("=" * 78)
         print(f"STAGE: {name}")
         print("=" * 78)
         try:
-            code = func(args)
+            code = func(step)
         except QualityGateFailed as exc:
             print(f"\nPipeline halted at {name}: {exc}", file=sys.stderr)
             return 1
@@ -465,6 +497,13 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("evidence", help="write Markdown snapshots of the lakehouse")
     p.set_defaults(func=cmd_evidence)
+
+    p = sub.add_parser(
+        "inject-fault",
+        help="deliberately corrupt Silver so a gate failure can be demonstrated",
+    )
+    p.add_argument("kind", nargs="?", default="duplicate-doc-id", choices=["duplicate-doc-id"])
+    p.set_defaults(func=cmd_inject_fault)
 
     p = sub.add_parser("demo", help="prove the failure paths behave correctly")
     p.add_argument(
