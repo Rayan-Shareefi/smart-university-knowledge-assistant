@@ -298,6 +298,45 @@ def demo_lineage_failure(settings: Settings | None = None) -> list[DemoResult]:
     )]
 
 
+# --------------------------------------------------------------------------- fault injection
+def inject_duplicate_silver_row(settings: Settings | None = None) -> dict[str, Any]:
+    """Append a duplicate `doc_id` to Silver, so the next gate run fails.
+
+    This exists to evidence the orchestration requirement: that a failed
+    quality gate halts the DAG *before downstream stages run*. Proving that
+    needs an Airflow run in which a gate genuinely fails, and a healthy
+    pipeline never produces one.
+
+    The corruption is real data, not a mocked gate result. It is also the exact
+    failure the Silver gate exists to catch: a MERGE that appended instead of
+    upserting would leave precisely this. Re-running `suka silver` does not
+    repair it, because MERGE updates matched rows rather than deduplicating
+    the target, which is why the fault survives into the gate that catches it.
+    """
+    settings = settings or get_settings()
+    path = settings.paths.silver_documents
+    if not delta_io.table_exists(path):
+        raise FileNotFoundError("Silver table does not exist; run the pipeline first")
+
+    silver = delta_io.read_pandas(path)
+    duplicate = silver.head(1).copy()
+    doc_id = str(duplicate.iloc[0]["doc_id"])
+
+    write_deltalake(str(path), delta_io.to_arrow(duplicate, SILVER_DOCUMENTS), mode="append")
+
+    after = delta_io.read_pandas(path)
+    result = {
+        "injected": "duplicate_doc_id",
+        "doc_id": doc_id,
+        "rows_before": len(silver),
+        "rows_after": len(after),
+        "distinct_doc_ids": int(after["doc_id"].nunique()),
+        "delta_version": delta_io.current_version(path),
+    }
+    log.warning("FAULT INJECTED: duplicated %s in Silver -> %s", doc_id, result)
+    return result
+
+
 # --------------------------------------------------------------------------- driver
 DEMOS = {
     "schema-enforcement": demo_schema_enforcement,
