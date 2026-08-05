@@ -7,7 +7,13 @@ secrets/
 credentials.json
 
 # ---------------------------------------------------------------- course material (not ours to redistribute)
-Docs/
+# The SDAIA slide decks and the rubric PDF live here locally. They are course
+# material, so they stay out of the published repository.
+#
+# This must NOT be named `Docs/`: Git honours core.ignorecase, which is true by
+# default on Windows and macOS, so `Docs/` also matches the project's own
+# `docs/` directory and would silently exclude the architecture documentation.
+course-material/
 
 # ---------------------------------------------------------------- generated pipeline artefacts
 # Everything under data/ is produced by the pipeline: the rendered corpus, the
