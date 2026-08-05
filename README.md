@@ -297,6 +297,29 @@ suka status                  # row counts and Delta versions for every table
 suka history silver          # the Delta transaction log
 ```
 
+### Proving the MERGE
+
+Ingesting the update batch (three revised documents and two the pipeline has
+never seen) drives both branches of the upsert at once:
+
+```bash
+suka produce --batch update --no-invalid && suka consume && suka silver
+```
+
+```
+Consumed 5 messages: 5 accepted into Bronze (v1), 0 quarantined.
+Silver: 27 Bronze rows deduplicated to 24, table now holds 24 documents (Delta version 1).
+  MERGE inserted 2 and updated 3 rows (24 source rows evaluated).
+```
+
+Bronze grew because it is append-only; Silver did not, because the merge
+updated in place. The three revised documents now have `revision_count = 2`
+while keeping their original `first_seen_at`.
+
+Re-running over an **unchanged** corpus reports `MERGE inserted 0 and updated 0
+rows` and creates no new Delta version at all, because the merge is guarded by
+a content hash.
+
 ---
 
 ## Repository layout
