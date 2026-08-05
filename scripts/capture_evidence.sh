@@ -60,6 +60,39 @@ fi
 grep -oE "Marking task as (SUCCESS|FAILED)\. dag_id=[^,]*, task_id=[^,]*" "$LOGS/02_airflow_dag_run.log" \
   | sed -E 's/Marking task as (\w+)\..*task_id=(.*)/  \1  \2/' | sort -u -k2
 
+# ------------------------------------------------------------------ 2b. idempotent re-run
+step "2b. Re-running the identical batch: the MERGE must be a no-op"
+echo "  Bronze is append-only so it grows. Silver must not change at all:"
+echo "  nothing inserted, nothing updated, and no new Delta version."
+{
+  echo "### Silver Delta history BEFORE the repeat run"
+  suka history silver --limit 3
+  echo
+  echo "### Row counts BEFORE"
+  suka status
+  echo
+  echo "### Publishing and consuming the identical corpus a second time"
+  suka produce --no-invalid
+  suka consume
+  suka silver
+  echo
+  echo "### Silver Delta history AFTER the repeat run"
+  suka history silver --limit 3
+  echo
+  echo "### Row counts AFTER"
+  suka status
+} > "$LOGS/02b_idempotent_rerun.log" 2>&1
+
+grep -oE "MERGE inserted [0-9]+ and updated [0-9]+ rows \([0-9]+ source rows evaluated\)" \
+  "$LOGS/02b_idempotent_rerun.log" | tail -1 | sed 's/^/    Silver: /'
+grep -oE "appended [0-9]+ rows to documents -> version [0-9]+" \
+  "$LOGS/02b_idempotent_rerun.log" | tail -1 | sed 's/^/    Bronze: /'
+if grep -qE "MERGE inserted 0 and updated 0 rows" "$LOGS/02b_idempotent_rerun.log"; then
+  echo "    -> unchanged content produced no Silver write, as designed"
+else
+  echo "    WARNING: the repeat run changed Silver; the change predicate is not suppressing no-ops"
+fi
+
 # ------------------------------------------------------------------ 3. MERGE
 step "3. Ingesting the update batch to drive the Silver MERGE"
 {
