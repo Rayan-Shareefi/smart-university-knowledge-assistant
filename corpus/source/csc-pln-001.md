@@ -129,7 +129,7 @@ The eight semester subtotals are 16, 17, 17, 17, 17, 18, 15 and 15. Their sum is
 
 ## Notes on progression
 
-The graduation project sequence for all departments of the college is SWE 498 Graduation Project I and SWE 499 Graduation Project II, each worth 3 credit hours, giving 6 credit hours in total. Computer Science students are supervised by Computer Science staff although the course codes are administered by the Department of Software Engineering. SWE 498 requires at least 100 completed credit hours; a student following CSC-PLN-001 v2.0 reaches exactly 100 credit hours at the end of Semester 6.
+The graduation project sequence for all departments of the college is SWE 498 Graduation Project I and SWE 499 Graduation Project II, each worth 3 credit hours, giving 6 credit hours in total. Computer Science students are supervised by Computer Science staff although the course codes are administered by the Department of Software Engineering. SWE 498 requires at least 100 completed credit hours; a student following CSC-PLN-001 v2.0 reaches 102 credit hours at the end of Semester 6 and so meets the threshold.
 
 Major electives are chosen from an approved list that currently includes DSA 311 Machine Learning, DSA 321 Deep Learning, DSA 331 Big Data Engineering, DSA 341 Natural Language Processing, CYS 331 Network Security, CYS 341 Cryptography, CYS 351 Digital Forensics and SWE 321 Software Architecture and Design. Every course on that list carries 3 credit hours, so four electives supply the required 12 credit hours. The free elective is any 3 credit hour course taken outside the Department of Computer Science.
 

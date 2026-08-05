@@ -129,7 +129,7 @@ The eight semester subtotals are 16, 17, 17, 17, 17, 18, 15 and 15. Their sum is
 
 ## Notes on progression
 
-The college wide graduation project sequence is SWE 498 Graduation Project I and SWE 499 Graduation Project II, each worth 3 credit hours, giving 6 credit hours in total. Data Science and Artificial Intelligence students are supervised by departmental staff even though the codes sit with the Department of Software Engineering. SWE 498 requires at least 100 completed credit hours, and a student following DSA-PLN-001 v1.4 reaches exactly 100 credit hours at the end of Semester 6.
+The college wide graduation project sequence is SWE 498 Graduation Project I and SWE 499 Graduation Project II, each worth 3 credit hours, giving 6 credit hours in total. Data Science and Artificial Intelligence students are supervised by departmental staff even though the codes sit with the Department of Software Engineering. SWE 498 requires at least 100 completed credit hours, and a student following DSA-PLN-001 v1.4 reaches 102 credit hours at the end of Semester 6, clearing the threshold.
 
 Major electives are chosen from an approved list that currently includes CSC 361 Computer Networks, CSC 380 based advanced topics, SWE 211 Introduction to Software Engineering, SWE 321 Software Architecture and Design, CYS 241 Fundamentals of Cybersecurity and CYS 341 Cryptography. Each listed course carries 3 credit hours, so four electives supply the required 12 credit hours. The free elective is any 3 credit hour course taken outside the department.
 

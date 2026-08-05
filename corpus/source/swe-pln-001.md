@@ -129,7 +129,7 @@ The eight semester subtotals are 16, 17, 17, 17, 17, 18, 15 and 15. Their sum is
 
 ## Notes on progression
 
-SWE 498 Graduation Project I carries 3 credit hours and requires at least 100 completed credit hours. A student following SWE-PLN-001 v2.1 without failure completes exactly 100 credit hours by the end of Semester 6, so registration in Semester 7 is permitted. SWE 499 Graduation Project II also carries 3 credit hours and requires SWE 498, giving a graduation project sequence worth 6 credit hours in total.
+SWE 498 Graduation Project I carries 3 credit hours and requires at least 100 completed credit hours. A student following SWE-PLN-001 v2.1 without failure completes 102 credit hours by the end of Semester 6, which clears the 100 credit hour threshold, so registration in Semester 7 is permitted. SWE 499 Graduation Project II also carries 3 credit hours and requires SWE 498, giving a graduation project sequence worth 6 credit hours in total.
 
 The four major electives are selected from an approved list maintained by the department. The list currently includes DSA 201 Introduction to Data Science, DSA 311 Machine Learning, DSA 351 Data Visualization, CYS 331 Network Security, CYS 341 Cryptography and CYS 361 Secure Software Development. Each of these courses carries 3 credit hours. The free elective may be any 3 credit hour course offered outside the Department of Software Engineering.
 

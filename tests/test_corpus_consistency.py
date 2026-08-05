@@ -137,6 +137,79 @@ def test_canonical_facts_file_exists_and_is_referenced():
     assert "132" in text and "75%" in text and "2.00" in text
 
 
+# --------------------------------------------------------------------------- study-plan arithmetic
+SUBTOTAL_RE = re.compile(r"\|\s*\**Semester subtotal\**\s*\|\s*\**(\d+)\**\s*\|")
+
+
+def _semester_subtotals(body: str) -> list[int]:
+    """Credit-hour subtotal stated at the end of each semester table."""
+    return [int(m) for m in SUBTOTAL_RE.findall(body)]
+
+
+def _undergraduate_plans(sources):
+    """Bachelor's study plans only.
+
+    The MSc plan is also a `study_plan`, but it runs four semesters to 42
+    credit hours, so the 132-over-eight-semesters rule does not apply to it.
+    """
+    return [
+        d for d in sources
+        if d.meta["doc_type"] == "study_plan"
+        and d.meta["department"] != "Deanship of Graduate Studies"
+    ]
+
+
+def test_undergraduate_study_plans_sum_to_132(sources):
+    """The eight semester subtotals must add up to the 132 the corpus promises.
+
+    A study plan whose arithmetic does not close is not a cosmetic problem: it
+    is the document a student is told to trust, and the RAG stage quotes it
+    verbatim.
+    """
+    plans = _undergraduate_plans(sources)
+    assert len(plans) >= 3, "expected the SWE, CSC and DSA study plans"
+
+    for plan in plans:
+        subtotals = _semester_subtotals(plan.body)
+        assert len(subtotals) == 8, (
+            f"{plan.path.name}: found {len(subtotals)} semester subtotals, expected 8"
+        )
+        assert sum(subtotals) == 132, (
+            f"{plan.path.name}: subtotals {subtotals} sum to {sum(subtotals)}, not 132"
+        )
+
+
+def test_study_plan_prose_matches_its_own_arithmetic(sources):
+    """A plan claiming a credit count at Semester 6 must match its own tables.
+
+    All three plans originally claimed a student "reaches exactly 100 credit
+    hours at the end of Semester 6" while their own subtotals summed to 102.
+    Nothing caught it, because the claim is prose and the evidence is a table.
+    """
+    claim = re.compile(
+        r"(?:reaches|completes) (\d+) credit hours (?:at|by) the end of Semester 6"
+    )
+    checked = 0
+
+    for plan in _undergraduate_plans(sources):
+        match = claim.search(plan.body)
+        if not match:
+            continue
+        checked += 1
+        stated = int(match.group(1))
+        actual = sum(_semester_subtotals(plan.body)[:6])
+        assert stated == actual, (
+            f"{plan.path.name} claims {stated} credit hours by Semester 6, "
+            f"but its own subtotals sum to {actual}"
+        )
+        assert actual >= 100, (
+            f"{plan.path.name}: {actual} credit hours does not meet the 100 hour "
+            "prerequisite for SWE 498"
+        )
+
+    assert checked >= 3, f"only {checked} study plans stated a Semester 6 credit count"
+
+
 # --------------------------------------------------------------------------- update batch
 @pytest.mark.skipif(not UPDATE_DIR.exists(), reason="update batch not present")
 def test_update_batch_is_valid_and_exercises_both_merge_branches():
