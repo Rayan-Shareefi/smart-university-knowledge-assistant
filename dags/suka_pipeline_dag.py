@@ -186,7 +186,18 @@ with DAG(
         trigger_rule="all_done",
     )
 
-    end = EmptyOperator(task_id="end", trigger_rule="all_done")
+    # `end` keeps the default all_success rule and depends on the last real
+    # stage as well as on the report.
+    #
+    # This matters more than it looks. With `end` set to all_done and chained
+    # only after `lineage_report`, it succeeded no matter what, and since it was
+    # the DAG's only leaf the whole run was recorded as `state=success` even
+    # when a quality gate had failed and half the pipeline never ran. A DAG that
+    # reports success while a gate is failing is worse than no gate at all: no
+    # alert fires and nobody looks. Depending on `evaluate_rag` directly means a
+    # failure anywhere upstream leaves `end` in `upstream_failed`, and the DAG
+    # run is correctly recorded as failed.
+    end = EmptyOperator(task_id="end")
 
     (
         begin
@@ -201,6 +212,9 @@ with DAG(
         >> gate_gold
         >> build_indexes
         >> evaluate_rag
-        >> lineage_report
-        >> end
     )
+
+    # The report branches off with all_done, so it is still produced for a
+    # failed run, which is exactly when it needs to exist.
+    evaluate_rag >> lineage_report
+    [evaluate_rag, lineage_report] >> end
