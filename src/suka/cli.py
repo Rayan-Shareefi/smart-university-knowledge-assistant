@@ -222,6 +222,37 @@ def cmd_ask(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_demo(args: argparse.Namespace) -> int:
+    """Prove the failure paths: schema enforcement, gate halting, FAIL lineage."""
+    from . import demos
+
+    settings = get_settings()
+    if args.which == "all":
+        results = demos.run_all(settings)
+    else:
+        results = demos.DEMOS[args.which](settings)
+
+    print()
+    print(f"{'DEMO':<44} {'CORRECT':<8} DETAIL")
+    print("-" * 118)
+    for r in results:
+        print(f"{r.name:<44} {'yes' if r.passed else 'NO':<8} {r.detail[:64]}")
+        for key, value in r.evidence.items():
+            print(f"{'':<53}   {key}: {str(value)[:96]}")
+
+    settings.paths.evidence.mkdir(parents=True, exist_ok=True)
+    out = settings.paths.evidence / "failure_path_demos.json"
+    out.write_text(json.dumps([r.as_dict() for r in results], indent=2, default=str), encoding="utf-8")
+    print(f"\nWrote {out}")
+
+    failed = [r.name for r in results if not r.passed]
+    if failed:
+        print(f"\nERROR: these safeguards did not behave correctly: {failed}", file=sys.stderr)
+        return 1
+    print("\nAll failure paths behaved correctly.")
+    return 0
+
+
 def cmd_lineage_report(args: argparse.Namespace) -> int:
     from .lineage_report import build_report
 
@@ -420,6 +451,15 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--top-n", type=int, default=None, help="how many chunks to ground the answer in")
     p.add_argument("--explain", action="store_true", help="show the retrieval trace")
     p.set_defaults(func=cmd_ask)
+
+    p = sub.add_parser("demo", help="prove the failure paths behave correctly")
+    p.add_argument(
+        "which",
+        nargs="?",
+        default="all",
+        choices=["all", "schema-enforcement", "gate-failure", "lineage-failure"],
+    )
+    p.set_defaults(func=cmd_demo)
 
     p = sub.add_parser("lineage-report", help="summarise the emitted OpenLineage events")
     p.set_defaults(func=cmd_lineage_report)
