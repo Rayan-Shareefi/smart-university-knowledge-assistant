@@ -117,6 +117,21 @@ else
   echo "    WARNING: gate_silver did not fail; the corruption may not have survived"
 fi
 
+# Everything downstream of the gate must be absent from the task markers: not
+# failed, not skipped, simply never run.
+for t in build_chunks gate_chunks build_gold gate_gold build_indexes evaluate_rag; do
+  if grep -qE "Marking task as [A-Z_]+\. dag_id=[^,]*, task_id=$t\b" "$LOGS/08_airflow_gate_failure.log"; then
+    echo "    WARNING: $t ran even though the gate failed"
+  else
+    echo "    -> $t never ran"
+  fi
+done
+
+# And the run itself must be recorded as failed, not quietly reported as green.
+echo -n "    DAG run state: "
+grep -oE "DagRun Finished:.*state=[a-z]+" "$LOGS/08_airflow_gate_failure.log" \
+  | tail -1 | grep -oE "state=[a-z]+" || echo "(not found)"
+
 # Rebuild the lakehouse so the snapshots below describe a healthy pipeline in
 # exactly the state steps 2 and 3 produced. Replaying both batches matters: a
 # shortcut that re-ingested only the initial batch, or skipped the injected

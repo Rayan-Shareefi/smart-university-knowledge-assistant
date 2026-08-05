@@ -30,7 +30,10 @@ while [ $# -gt 0 ]; do
     --airflow)    WITH_AIRFLOW=1; shift ;;
     --evidence)   WITH_EVIDENCE=1; shift ;;
     --ask)        QUESTION="${2:-}"; shift 2 ;;
-    -h|--help)    sed -n '2,17p' "$0" | sed 's/^# \?//'; exit 0 ;;
+    # Print the header comment block, stopping at the first line that is not a
+    # comment. A fixed line range drifts the moment the header is edited, and
+    # it was already printing `set -uo pipefail` as if it were help text.
+    -h|--help)    awk 'NR>1 { if (!/^#/) exit; sub(/^# ?/, ""); print }' "$0"; exit 0 ;;
     *)            echo "unknown option: $1"; exit 1 ;;
   esac
 done

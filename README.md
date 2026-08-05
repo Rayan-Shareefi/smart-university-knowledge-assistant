@@ -8,6 +8,27 @@ and cite, the source regulations**.
 > SDAIA Academy, delivered via Learning Space | 5-day capstone | Trainer: Mohammed Albeladi
 > Reference: [github.com/SDAIAAcademy](https://github.com/SDAIAAcademy)
 
+## Run it
+
+```powershell
+.\RUN.ps1
+```
+
+```bash
+./RUN.sh
+```
+
+One command. It installs every prerequisite into your home folder, starts the
+Kafka broker, runs the whole pipeline and answers a question to prove it
+worked. No Docker, no administrator rights, nothing installed system-wide, no
+manual configuration. Details, and why Windows needs WSL, are in
+[Running it](#running-it--start-here).
+
+Prefer not to run anything? Everything a real run produced is already committed:
+[`notebooks/01_pipeline_walkthrough.ipynb`](notebooks/01_pipeline_walkthrough.ipynb)
+is an executed notebook with all output captured, and [`evidence/`](evidence/)
+holds the logs, the lakehouse snapshots and the Airflow runs.
+
 ---
 
 ## The problem
