@@ -36,8 +36,16 @@ log "installing pipeline requirements ..."
 VIRTUAL_ENV="$SUKA_VENV" uv pip install -r "$SUKA_REPO_ROOT/requirements/pipeline.txt" \
   || { log "ERROR: pipeline requirements install failed"; exit 1; }
 
-log "freezing pipeline lock file ..."
-VIRTUAL_ENV="$SUKA_VENV" uv pip freeze > "$SUKA_REPO_ROOT/requirements/pipeline.lock.txt"
+# The lock file is version-controlled evidence of what a real install resolved
+# to. Overwriting it on every setup means anyone who follows the documented
+# steps immediately has a dirty working tree. Refresh it deliberately instead:
+#   REFRESH_LOCKS=1 bash scripts/setup_python_envs.sh
+if [ "${REFRESH_LOCKS:-0}" = "1" ]; then
+  log "refreshing pipeline lock file ..."
+  VIRTUAL_ENV="$SUKA_VENV" uv pip freeze > "$SUKA_REPO_ROOT/requirements/pipeline.lock.txt"
+else
+  log "leaving requirements/pipeline.lock.txt untouched (REFRESH_LOCKS=1 to update)"
+fi
 
 # ------------------------------------------------------------------ airflow env
 # Resolve the newest Airflow 2.x. The DAG uses the 2.x `schedule_interval`
@@ -59,8 +67,10 @@ VIRTUAL_ENV="$SUKA_VENV_AIRFLOW" uv pip install \
   "apache-airflow==${AIRFLOW_VER}" python-dotenv --constraint "$CONSTRAINTS" \
   || { log "ERROR: airflow install failed"; exit 1; }
 
-log "freezing airflow lock file ..."
-VIRTUAL_ENV="$SUKA_VENV_AIRFLOW" uv pip freeze > "$SUKA_REPO_ROOT/requirements/airflow.lock.txt"
+if [ "${REFRESH_LOCKS:-0}" = "1" ]; then
+  log "refreshing airflow lock file ..."
+  VIRTUAL_ENV="$SUKA_VENV_AIRFLOW" uv pip freeze > "$SUKA_REPO_ROOT/requirements/airflow.lock.txt"
+fi
 
 # ------------------------------------------------------------------ summary
 echo "----- PYTHON ENVIRONMENTS -----"

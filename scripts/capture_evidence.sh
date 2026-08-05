@@ -37,10 +37,26 @@ suka build-corpus 2>&1 | tee "$LOGS/01_build_corpus.log" | tail -3
 # ------------------------------------------------------------------ 2. full DAG
 step "2. Running the full pipeline as an Airflow DAG"
 export AIRFLOW_HOME SUKA_REPO_ROOT SUKA_PYTHON="$SUKA_PY"
+
+# Initialise the Airflow metadata database if it is not there. Without this the
+# DAG run fails instantly with "You need to initialize the database", and -
+# because the output is redirected to a log - the failure is easy to miss and
+# every later step silently runs against a pipeline that never executed.
+if [ ! -f "$AIRFLOW_HOME/airflow.db" ] || [ ! -f "$AIRFLOW_HOME/airflow.cfg" ]; then
+  echo "  Airflow is not initialised yet; doing that first."
+  bash "$HERE/airflow_init.sh" > "$LOGS/02a_airflow_init.log" 2>&1 \
+    || { echo "  ERROR: airflow init failed, see $LOGS/02a_airflow_init.log"; exit 1; }
+fi
+
 "$SUKA_VENV_AIRFLOW/bin/airflow" dags test suka_document_pipeline 2026-08-05 \
   > "$LOGS/02_airflow_dag_run.log" 2>&1
 DAG_EXIT=$?
 echo "airflow dags test exit code: $DAG_EXIT"
+
+if grep -q "You need to initialize the database" "$LOGS/02_airflow_dag_run.log" 2>/dev/null; then
+  echo "  ERROR: Airflow database is not usable; the DAG did not run."
+  exit 1
+fi
 grep -oE "Marking task as (SUCCESS|FAILED)\. dag_id=[^,]*, task_id=[^,]*" "$LOGS/02_airflow_dag_run.log" \
   | sed -E 's/Marking task as (\w+)\..*task_id=(.*)/  \1  \2/' | sort -u -k2
 
@@ -74,6 +90,52 @@ step "3. Ingesting the update batch to drive the Silver MERGE"
 # ------------------------------------------------------------------ 4. failure paths
 step "4. Proving the failure paths"
 suka demo 2>&1 | tee "$LOGS/04_failure_paths.log" | grep -E "^[a-z_]+ +(yes|NO)|All failure paths|ERROR"
+
+# ------------------------------------------------------------------ 4b. a DAG that halts
+step "4b. Proving a failed gate halts the Airflow DAG"
+echo "  Corrupting Silver with a duplicate doc_id, then running the DAG again."
+echo "  The Silver gate must fail and every downstream task must stay unrun."
+{
+  suka inject-fault duplicate-doc-id
+  echo
+  "$SUKA_VENV_AIRFLOW/bin/airflow" dags test suka_document_pipeline 2026-08-06
+} > "$LOGS/08_airflow_gate_failure.log" 2>&1
+
+echo "  Task outcomes from that run:"
+if ! grep -qE "Marking task as (SUCCESS|FAILED|UPSTREAM_FAILED)" "$LOGS/08_airflow_gate_failure.log"; then
+  echo "    ERROR: the DAG did not run at all. Last lines of the log:"
+  tail -5 "$LOGS/08_airflow_gate_failure.log" | sed 's/^/      /'
+  exit 1
+fi
+grep -oE "Marking task as (SUCCESS|FAILED|UPSTREAM_FAILED)\. dag_id=[^,]*, task_id=[^,]*" \
+  "$LOGS/08_airflow_gate_failure.log" \
+  | sed -E 's/Marking task as (\w+)\..*task_id=(.*)/    \1  \2/' | sort -u -k2
+
+if grep -qE "Marking task as FAILED.*task_id=gate_silver" "$LOGS/08_airflow_gate_failure.log"; then
+  echo "    -> gate_silver FAILED, as intended"
+else
+  echo "    WARNING: gate_silver did not fail; the corruption may not have survived"
+fi
+
+# Rebuild the lakehouse so the snapshots below describe a healthy pipeline in
+# exactly the state steps 2 and 3 produced. Replaying both batches matters: a
+# shortcut that re-ingested only the initial batch, or skipped the injected
+# malformed records, would leave the snapshots contradicting the logs - an
+# empty quarantine table next to a log reporting twelve rejections.
+echo "  Rebuilding the lakehouse to the state steps 2 and 3 left it in ..."
+{
+  suka reset
+  suka pipeline                                   # initial batch, invalid records included
+  suka produce --batch update --no-invalid        # 3 revisions + 2 new documents
+  suka consume
+  suka silver
+  suka chunk
+  suka gold
+  suka index
+} > "$LOGS/09_rebuild_after_fault.log" 2>&1
+
+suka gate silver 2>&1 | grep -E "^\[PASS|^\[FAIL" | sed 's/^/    after rebuild: /'
+suka status 2>&1 | grep -E "silver.documents|quarantine.documents" | sed 's/^/    /'
 
 # ------------------------------------------------------------------ 5. tests
 step "5. Test suite"
