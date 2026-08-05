@@ -32,9 +32,9 @@ render_as: pdf
 
 2.2 Coursework comprises assignments, laboratory work, quizzes, and project deliverables. Its distribution is stated in the syllabus issued in week 1 and may not change after week 3.
 
-2.3 The midterm examination is held between weeks 7 and 9. A course may substitute two midterm examinations of 15% each where the syllabus says so.
+2.3 The midterm is held between weeks 7 and 9. A course may substitute two midterms of 15% each where the syllabus says so.
 
-2.4 The final examination is held in the examination period following week 15 and covers the whole course unless the syllabus states otherwise.
+2.4 The final examination is held in the period following week 15 and covers the whole course unless the syllabus states otherwise.
 
 ## Article 3: Scheduling and Conflicts
 
@@ -58,7 +58,7 @@ render_as: pdf
 
 5.1 Each examination hall is staffed by at least one invigilator per 25 candidates, with a minimum of two invigilators per hall.
 
-5.2 Invigilators verify identity against the university identity card, record attendance and seat numbers on the hall register, and may move a candidate to another seat without giving reasons.
+5.2 Invigilators verify identity against the identity card, record attendance and seat numbers, and may move a candidate to another seat without giving reasons.
 
 5.3 A suspected irregularity is recorded on Form EX-08 when observed. The candidate normally completes the paper, the material is confiscated, and the report reaches the Disciplinary Committee within 24 hours.
 

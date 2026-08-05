@@ -39,16 +39,16 @@ render_as: pdf
 
 ## Article 4: Graduated Sanctions
 
-4.1 The Disciplinary Committee selects a sanction according to the seriousness of the offence, the degree of premeditation, and any previous record.
+4.1 The Committee selects a sanction according to the seriousness of the offence, the degree of premeditation, and any previous record.
 
 | Level | Circumstances | Sanction |
 |---|---|---|
 | 1 | Poor referencing, no intent to deceive | Written warning for one year |
-| 2 | First plagiarism or collusion in coursework | Zero on the component, written warning |
+| 2 | First plagiarism or collusion in coursework | Zero on the component, warning |
 | 3 | Repeat of level 2, or a major deliverable | Grade F in the course |
-| 4 | Examination misconduct, falsified document | Grade F and suspension for one semester |
-| 5 | Contract cheating or impersonation | Suspension for two semesters, semester grades annulled |
-| 6 | Repeated level 5, or serious harm | Permanent dismissal from the University |
+| 4 | Examination misconduct, falsified document | Grade F, suspension one semester |
+| 5 | Contract cheating or impersonation | Suspension two semesters, grades annulled |
+| 6 | Repeated level 5, or serious harm | Permanent dismissal |
 
 4.2 A sanction at level 3 or above is recorded permanently in the student file.
 
@@ -62,7 +62,7 @@ render_as: pdf
 
 5.3 The student is notified in writing of the allegation, the evidence, and the hearing date not less than 5 working days before the hearing.
 
-5.4 The student may inspect the file, submit a written statement, and be accompanied by one member of the University community who may advise but not speak for the student.
+5.4 The student may inspect the file, submit a written statement, and be accompanied by one member of the University who may advise but not speak for the student.
 
 ## Article 6: The Hearing
 
@@ -84,7 +84,7 @@ render_as: pdf
 
 ## Article 8: Effect on Scholarships and Awards
 
-8.1 Any disciplinary sanction disqualifies the student from merit scholarships and need-based aid, and terminates any award held from the start of the following semester.
+8.1 Any sanction disqualifies the student from merit scholarships and need-based aid, and terminates any award held from the following semester.
 
 8.2 A sanctioned student is excluded from the Dean's List for that semester, as stated in the Academic Advising and Probation Policy (CCS-REG-003), and from the annual excellence award.
 

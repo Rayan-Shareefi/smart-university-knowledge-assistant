@@ -23,11 +23,11 @@ render_as: pdf
 
 2.1 The academic year has two regular semesters, Fall and Spring, of 15 teaching weeks each, followed by a final examination period, plus an optional voluntary Summer session of 8 weeks.
 
-2.2 Students admitted through the Preparatory Year complete one year of 30 credit hours, which are not counted toward the bachelor's degree.
+2.2 The Preparatory Year is one year of 30 credit hours, not counted toward the degree.
 
 ## Article 3: Credit Hour Requirements
 
-3.1 The bachelor's degree requires the successful completion of 132 credit hours distributed as follows.
+3.1 The degree requires 132 credit hours distributed as follows.
 
 | Component | Credit hours |
 |---|---|
@@ -38,27 +38,25 @@ render_as: pdf
 | Free elective | 3 |
 | **Total** | **132** |
 
-3.2 Every CCIS course carries 3 credit hours unless otherwise stated. CSC 111 Programming I and CSC 113 Programming II each carry 4 credit hours, and ISL 100 Islamic Culture carries 2.
+3.2 Every CCIS course carries 3 credit hours unless stated otherwise: CSC 111 Programming I and CSC 113 Programming II each carry 4, and ISL 100 Islamic Culture carries 2.
 
 ## Article 4: Duration of Study
 
-4.1 The minimum duration is 8 semesters and the maximum is 7 academic years, that is 14 regular semesters. Summer sessions are not counted against this limit.
-
-4.2 A student who reaches the limit without completing the degree is deregistered, subject to one extension of a single semester granted by the College Council.
+4.1 The minimum duration is 8 semesters and the maximum is 7 academic years, that is 14 regular semesters, excluding Summer sessions. A student who reaches the limit without graduating is deregistered.
 
 ## Article 5: Semester Load
 
 5.1 The normal semester load is 12 to 18 credit hours.
 
-5.2 A student whose cumulative GPA is 3.50 or above may register up to 21 credit hours in a regular semester, with the written approval of the academic advisor and the Vice Dean for Academic Affairs.
+5.2 A student whose cumulative GPA is 3.50 or above may register up to 21 credit hours in a regular semester, with written approval from the academic advisor and the Vice Dean for Academic Affairs.
 
-5.3 The maximum semester load for a student on the Dean's List is confirmed at 21 credit hours. The Dean's List records a semester GPA of 3.50 or above earned over at least 15 credit hours with no grade below C.
+5.3 The maximum semester load for a student on the Dean's List is confirmed at 21 credit hours. The Dean's List records a semester GPA of 3.50 or above over at least 15 credit hours with no grade below C.
 
-5.4 A load below 12 credit hours places the student in part-time status and requires College Council approval on Form AR-11. A student under academic warning is capped at 12 credit hours under CCS-REG-003, and the Summer maximum is 9 credit hours.
+5.4 A load below 12 credit hours is part-time status and requires College Council approval. A student under academic warning is capped at 12 credit hours under CCS-REG-003; the Summer maximum is 9.
 
 ## Article 6: Grading Scale
 
-6.1 Course marks are converted to letter grades and grade points on a 4.00 scale.
+6.1 Course marks convert to letter grades and grade points on a 4.00 scale.
 
 | Grade | Percentage | Points |
 |---|---|---|
@@ -83,17 +81,15 @@ render_as: pdf
 
 6.3 A mark of DN carries 0.00 grade points and counts as F in the semester and cumulative GPA. Marks of W and IP are excluded from GPA calculation, and IC is governed by CCS-EXM-001.
 
-6.4 The GPA is credit-weighted grade points divided by the credit hours attempted, to two decimal places.
-
 ## Article 7: Minimum Graduation GPA
 
-7.1 A minimum cumulative GPA of 2.00 is required for the award of the bachelor's degree. A cumulative GPA below 2.00 at the end of a semester triggers an academic warning under CCS-REG-003.
+7.1 A cumulative GPA of 2.00 is the minimum for the award of the degree. A cumulative GPA below 2.00 at the end of a semester triggers an academic warning under CCS-REG-003.
 
 ## Article 8: Registration, Add and Drop, Withdrawal
 
-8.1 The add and drop period covers the first 2 weeks of the semester, and courses dropped in it leave no record on the transcript.
+8.1 The add and drop period covers the first 2 weeks of the semester; courses dropped in it leave no transcript record.
 
-8.2 A student may withdraw from an individual course up to the end of week 12, the mark recorded being W, which does not affect the GPA. No withdrawal is permitted after that point.
+8.2 A student may withdraw from a course up to the end of week 12, the mark being W, which does not affect the GPA. No withdrawal is permitted afterwards.
 
 ## Article 9: Repeating Courses
 
@@ -101,15 +97,15 @@ render_as: pdf
 
 9.2 All attempts remain visible on the transcript with their original grades, and a mark of W is not counted as an attempt.
 
-9.3 A student who has not passed a required course after the third attempt must petition the College Council to change major, or be deregistered.
+9.3 A student who has not passed a required course after the third attempt must petition the College Council to change major.
 
 ## Article 10: Use of Generative Artificial Intelligence Tools
 
 10.1 A generative artificial intelligence tool is any system that produces text, source code, images, or data in response to a prompt.
 
-10.2 Every deliverable submitted for credit carries a declaration on Form AR-27 naming each tool used and the parts of the work to which it contributed. A nil declaration is required where no tool was used.
+10.2 Every deliverable submitted for credit carries a declaration on Form AR-27 naming each tool used and the parts it contributed to. A nil declaration is required where no tool was used.
 
-10.3 Subject to that declaration, such tools are permitted in drafting work: explaining concepts, suggesting an outline, improving the language of a draft the student has written, and reviewing the student's own code.
+10.3 Subject to that declaration, such tools are permitted in drafting work: explaining concepts, suggesting an outline, and improving the language of a draft the student wrote.
 
 10.4 They are prohibited where they would generate the whole or a substantial part of an assessed deliverable, including code submitted for grading, project reports, graduation project chapters, and take-home assessments. Use in an invigilated examination is prohibited absolutely.
 
@@ -121,4 +117,4 @@ render_as: pdf
 
 ## Revision history
 
-Version v3.0 supersedes version v2.1 of 1 September 2024. It adds Article 10 on generative artificial intelligence tools, covering declaration, permitted drafting use, prohibited use in assessed deliverables, and undeclared use as misconduct under STU-CND-001. New clause 5.3 confirms the Dean's List maximum load at 21 credit hours. The former Article 10 is renumbered as Article 11, and all other provisions are carried forward unchanged.
+Version v3.0 supersedes v2.1 of 1 September 2024. It adds Article 10 on generative artificial intelligence tools: declaration, permitted drafting use, prohibited use in assessed deliverables, and undeclared use as misconduct under STU-CND-001. New clause 5.3 confirms the Dean's List maximum load at 21 credit hours. The former Article 10 becomes Article 11; all other provisions are carried forward unchanged.

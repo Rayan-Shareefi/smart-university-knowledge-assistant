@@ -125,18 +125,18 @@ Document SWE-PLN-001, version v2.2, is the approved study plan for the Bachelor 
 
 ## Subtotal verification
 
-The eight semester subtotals are 16, 17, 17, 17, 17, 18, 15 and 15. Their sum is exactly 132 credit hours, which matches the breakdown table above. SWE 471 occupies the major elective slot formerly labelled Major Elective III, so the major elective block remains 12 credit hours and no other block changes.
+The eight semester subtotals are 16, 17, 17, 17, 17, 18, 15 and 15. Their sum is exactly 132 credit hours, which matches the breakdown table above. SWE 471 occupies the slot formerly labelled Major Elective III, so the elective block remains 12 credit hours.
 
 ## Notes on progression
 
-SWE 498 Graduation Project I carries 3 credit hours and requires at least 100 completed credit hours. A student following SWE-PLN-001 v2.2 without failure has completed 102 credit hours at the end of Semester 6, so registration in Semester 7 is permitted. SWE 499 Graduation Project II also carries 3 credit hours and requires SWE 498, giving a graduation project sequence worth 6 credit hours in total.
+SWE 498 Graduation Project I carries 3 credit hours and requires 100 completed credit hours. A student following SWE-PLN-001 v2.2 without failure has 102 at the end of Semester 6, so Semester 7 registration is permitted. SWE 499 requires SWE 498, also carries 3 credit hours, and completes a 6 credit hour sequence.
 
-SWE 471 Machine Learning for Software Engineering carries 3 credit hours and treats defect prediction, effort estimation, code and log analysis, and the testing and deployment of learned components inside a software product. Its prerequisites are SWE 381 Software Testing, taken in Semester 6, and DSA 311 Machine Learning, which remains on the approved elective list and is normally taken as Major Elective I in Semester 6. A student who has not completed DSA 311 substitutes another approved elective in Semester 8.
+SWE 471 Machine Learning for Software Engineering carries 3 credit hours and covers defect prediction, effort estimation, and the testing of learned components. Its prerequisites are SWE 381, taken in Semester 6, and DSA 311 Machine Learning, which remains on the approved elective list and is normally taken as Major Elective I in Semester 6.
 
-The remaining three major electives are selected from an approved list maintained by the department. The list currently includes DSA 201 Introduction to Data Science, DSA 311 Machine Learning, DSA 351 Data Visualization, CYS 331 Network Security, CYS 341 Cryptography and CYS 361 Secure Software Development. Each of these courses carries 3 credit hours. The free elective may be any 3 credit hour course offered outside the Department of Software Engineering.
+The remaining three major electives come from the approved departmental list, which includes DSA 201 Introduction to Data Science, DSA 311 Machine Learning, DSA 351 Data Visualization, CYS 331 Network Security, CYS 341 Cryptography and CYS 361 Secure Software Development, each of 3 credit hours. The free elective is any 3 credit hour course offered outside the Department of Software Engineering.
 
-The normal semester load is 12 to 18 credit hours. Students with a cumulative GPA of 3.50 or higher may request up to 21 credit hours. Semester 6 of this plan carries 18 credit hours, which is the upper bound of the normal load, so students under academic warning should move one elective to the summer session or to Semester 7.
+The normal semester load is 12 to 18 credit hours, and a student with a cumulative GPA of 3.50 or higher may request up to 21. Semester 6 sits at the 18 hour ceiling.
 
 ## Revision history
 
-Version v2.2 supersedes version v2.1 of 1 September 2024. The single substantive change is the replacement of the Semester 8 major elective placeholder Major Elective III with the new course SWE 471 Machine Learning for Software Engineering, 3 credit hours, prerequisites SWE 381 and DSA 311. The credit hour breakdown, the eight semester subtotals, and the total of 132 credit hours are unchanged.
+Version v2.2 supersedes v2.1 of 1 September 2024. The single change is the replacement of the Semester 8 placeholder Major Elective III with SWE 471 Machine Learning for Software Engineering, 3 credit hours, prerequisites SWE 381 and DSA 311. The breakdown, the eight subtotals, and the total of 132 credit hours are unchanged.

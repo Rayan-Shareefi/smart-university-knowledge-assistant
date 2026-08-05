@@ -52,7 +52,7 @@ render_as: pdf
 
 4.2 A student may register SWE 498 only after completing at least 100 credit hours.
 
-4.3 Projects are carried out by teams of 2 to 4 students. A team of one is permitted only by written approval of the Head of Department.
+4.3 Projects are carried out by teams of 2 to 4 students. Team composition is approved in writing by the Head of Department.
 
 4.4 Each team is supervised by a member of academic staff and submits a topic proposal on Form GP-01 by the end of week 3 of the SWE 498 semester.
 
