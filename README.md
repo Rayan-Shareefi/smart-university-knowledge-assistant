@@ -10,9 +10,13 @@ and cite, the source regulations**.
 
 ## Run it
 
-```powershell
-.\RUN.ps1
+**Windows** — double-click `RUN.cmd`, or from a terminal in this folder:
+
 ```
+RUN.cmd
+```
+
+**Linux or macOS**:
 
 ```bash
 ./RUN.sh
@@ -23,6 +27,13 @@ Kafka broker, runs the whole pipeline and answers a question to prove it
 worked. No Docker, no administrator rights, nothing installed system-wide, no
 manual configuration. Details, and why Windows needs WSL, are in
 [Running it](#running-it--start-here).
+
+> Use `RUN.cmd`, not `RUN.ps1`. Windows sets PowerShell's execution policy to
+> Restricted by default, so `.\RUN.ps1` fails with *"running scripts is
+> disabled on this system"* on a machine that has never been configured for
+> PowerShell scripting. `RUN.cmd` is a batch file, which that policy does not
+> apply to, and it launches the same script with a bypass scoped to the single
+> invocation. Nothing about your machine's configuration is changed.
 
 Prefer not to run anything? Everything a real run produced is already committed:
 [`notebooks/01_pipeline_walkthrough.ipynb`](notebooks/01_pipeline_walkthrough.ipynb)
@@ -185,10 +196,11 @@ is given up.
 
 ## Running it — start here
 
-**On Windows**, open PowerShell in this folder and run:
+**On Windows**, double-click `RUN.cmd`, or run it from a terminal in this
+folder:
 
-```powershell
-.\RUN.ps1
+```
+RUN.cmd
 ```
 
 **On Linux or macOS**:
@@ -205,7 +217,7 @@ already there and skips it.
 Then ask it anything:
 
 ```powershell
-.\RUN.ps1 -Ask "How many credit hours is SWE 321?"
+RUN.cmd -Ask "How many credit hours is SWE 321?"
 ```
 
 ```
@@ -223,7 +235,7 @@ To see the Airflow DAG, which is the orchestration deliverable, add `-Airflow`
 and open <http://localhost:8080> (username `suka`, password `suka`):
 
 ```powershell
-.\RUN.ps1 -Airflow
+RUN.cmd -Airflow
 ```
 
 ### What it needs, and what it does not
@@ -364,10 +376,10 @@ Or all of it in one go:
 ./scripts/suka pipeline
 ```
 
-**From Windows PowerShell**, `suka.ps1` forwards the same commands into WSL:
+**From Windows**, `suka.cmd` forwards the same commands into WSL:
 
-```powershell
-.\suka.ps1 pipeline
+```
+suka.cmd pipeline
 ```
 
 ### Ask it something
@@ -563,7 +575,7 @@ writes it.
 | **Delivered via** | Learning Space |
 | **Format** | 5-day capstone |
 | **Trainer** | Mohammed Albeladi |
-| **Cohort / session dates** | `<!-- FILL IN: e.g. 3 - 7 August 2026 -->` |
+| **Cohort / session dates** | 2 - 6 August 2026 |
 
 > **Before submitting:** replace the cohort/session dates above with the real
 > dates of your session. The rubric requires the program name **and** the

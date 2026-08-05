@@ -228,19 +228,22 @@ if ($Airflow) {
 Write-Step "Done"
 Write-Host @"
   Ask it anything:
-      .\RUN.ps1 -Ask "How many credit hours is SWE 321?"
+      RUN.cmd -Ask "How many credit hours is SWE 321?"
 
   See what is in the lakehouse:
-      .\suka.ps1 status
+      suka.cmd status
 
   Run the Airflow DAG (the orchestration deliverable):
-      .\RUN.ps1 -Airflow
+      RUN.cmd -Airflow
 
   Regenerate all the evidence from a clean slate:
-      .\RUN.ps1 -Evidence
+      RUN.cmd -Evidence
 
   Everything already produced by a real run is in the evidence\ folder,
   and notebooks\01_pipeline_walkthrough.ipynb is an executed notebook
   with all of its output captured.
 "@ -ForegroundColor White
+Write-Host ""
+Write-Host "  Use RUN.cmd rather than RUN.ps1: Windows blocks .ps1 files by" -ForegroundColor DarkGray
+Write-Host "  default, and the .cmd wrapper works regardless." -ForegroundColor DarkGray
 Write-Host ""
