@@ -1,0 +1,65 @@
+# ---------------------------------------------------------------- secrets
+.env
+.env.local
+*.pem
+*.key
+secrets/
+credentials.json
+
+# ---------------------------------------------------------------- course material (not ours to redistribute)
+Docs/
+
+# ---------------------------------------------------------------- generated pipeline artefacts
+data/lakehouse/
+data/quarantine/
+data/lineage/
+data/vectorstore/
+data/checkpoints/
+data/raw_documents/**/*.extracted.json
+
+# ---------------------------------------------------------------- runtime state
+airflow_home/
+!airflow_home/.gitkeep
+kafka_data/
+logs/
+*.log
+*.pid
+
+# ---------------------------------------------------------------- great expectations local state
+gx/uncommitted/
+great_expectations/uncommitted/
+
+# ---------------------------------------------------------------- python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.uv/
+.python-version
+
+# ---------------------------------------------------------------- tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+
+# ---------------------------------------------------------------- models (large, re-downloadable)
+models/
+.cache/
+*.onnx
+*.safetensors
+
+# ---------------------------------------------------------------- editors / os
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,15 @@
+# The pipeline is authored on Windows but executed under WSL/Linux, so the
+# repository normalises everything to LF. A CRLF shebang makes a shell script
+# fail with "bad interpreter", and CRLF in a .properties file ends up inside
+# Kafka's parsed values.
+* text=auto eol=lf
+
+*.sh            text eol=lf
+*.bash          text eol=lf
+*.properties    text eol=lf
+
+# Binary corpus assets - never touch.
+*.pdf           binary
+*.docx          binary
+*.png           binary
+*.pkl           binary

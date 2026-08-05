@@ -1,0 +1,18 @@
+# =============================================================================
+# SUKA orchestration runtime.
+#
+# Apache Airflow lives in its own virtual environment. The DAG shells out to
+# the pipeline environment (see requirements/pipeline.txt), so this environment
+# stays deliberately thin - it never needs torch, chromadb or deltalake.
+#
+# MUST be installed with the official Airflow constraints file, otherwise the
+# transitive dependency set is unresolvable:
+#
+#   uv pip install "apache-airflow==<ver>" \
+#     --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-<ver>/constraints-3.12.txt"
+#
+# scripts/setup_python_envs.sh does this for you.
+# =============================================================================
+
+apache-airflow
+python-dotenv
