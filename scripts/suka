@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# =============================================================================
+# The SUKA command.
+#
+#   ./scripts/suka ask "What is the minimum attendance requirement?"
+#   ./scripts/suka status
+#   ./scripts/suka pipeline
+#   ./scripts/suka --help
+#
+# Sources the project environment and runs the CLI out of the pipeline virtual
+# environment, so there is nothing to activate and nothing to remember.
+# =============================================================================
+set -uo pipefail
+
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck disable=SC1091
+source "$HERE/env.sh"
+
+if [ ! -x "$SUKA_PY" ]; then
+  echo "The pipeline environment is missing at $SUKA_PY" >&2
+  echo "Run these first:" >&2
+  echo "  bash scripts/setup_toolchain.sh" >&2
+  echo "  bash scripts/setup_python_envs.sh" >&2
+  exit 1
+fi
+
+# Stages that talk to Kafka need a broker. Fail with an instruction rather than
+# a connection timeout eighty seconds later.
+case "${1:-}" in
+  produce|consume|pipeline)
+    if ! (exec 3<>/dev/tcp/localhost/9092) 2>/dev/null; then
+      echo "No Kafka broker on localhost:9092." >&2
+      echo "Start it with:  bash scripts/kafka_start.sh" >&2
+      exit 1
+    fi
+    ;;
+esac
+
+exec "$SUKA_PY" -m suka.cli "$@"

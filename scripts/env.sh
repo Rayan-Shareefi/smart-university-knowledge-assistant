@@ -37,6 +37,19 @@ export SUKA_DATA_ROOT="${SUKA_DATA_ROOT:-$SUKA_REPO_ROOT/data}"
 # Hugging Face model cache - keep off the Windows mount for speed.
 export HF_HOME="${HF_HOME:-$HOME/.cache/huggingface}"
 
+# Quieten the model libraries. They write progress bars and an unauthenticated
+# -requests notice to stderr on every load, which buries the pipeline's own
+# output and, when the CLI is driven from Windows PowerShell, is enough for it
+# to report a successful run as a failure.
+export HF_HUB_DISABLE_PROGRESS_BARS="${HF_HUB_DISABLE_PROGRESS_BARS:-1}"
+export HF_HUB_DISABLE_TELEMETRY="${HF_HUB_DISABLE_TELEMETRY:-1}"
+# Read by huggingface_hub at import. Setting the level on the Python logger is
+# not enough: the library configures its own child loggers explicitly, so a
+# level set on the parent is bypassed.
+export HF_HUB_VERBOSITY="${HF_HUB_VERBOSITY:-error}"
+export TRANSFORMERS_VERBOSITY="${TRANSFORMERS_VERBOSITY:-error}"
+export TOKENIZERS_PARALLELISM="${TOKENIZERS_PARALLELISM:-false}"
+
 # Load .env if present (does not override anything already exported).
 if [ -f "$SUKA_REPO_ROOT/.env" ]; then
   set -a
