@@ -276,6 +276,13 @@ class LineageEmitter:
                         stackTrace=traceback.format_exc(limit=20),
                     ),
                 },
+                # Whatever the stage managed to record before it failed goes on
+                # the FAIL event too. A quality gate calls set_quality() and
+                # *then* raises, so omitting these here meant the one event a
+                # reader actually needs - the failing one - carried no
+                # expectation results at all.
+                output_schemas=handle._output_schemas,
+                output_quality=handle._output_quality,
             )
             log.error("lineage FAIL   job=%s run=%s error=%s", job_name, run_id, exc)
             raise
