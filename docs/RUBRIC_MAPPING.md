@@ -14,11 +14,11 @@ works. Every claim here is reproducible with
 
 | Requirement | Implementation | Evidence |
 |---|---|---|
-| Real Kafka producer | [`ingestion/producer.py`](../src/suka/ingestion/producer.py) — `kafka-python` 2.3.2 against Apache Kafka 4.1.2 in KRaft mode, `acks=all`, `enable_idempotence=True`, keyed by `doc_id` | `evidence/logs/01_*`, `03_*` |
-| Real Kafka consumer | [`ingestion/consumer.py`](../src/suka/ingestion/consumer.py) — manual offset commit after the Delta write, `isolation_level=read_committed` | `evidence/logs/03_*` |
+| Real Kafka producer | [`ingestion/producer.py`](../src/suka/ingestion/producer.py) — `kafka-python` 2.3.2 against Apache Kafka 4.1.2 in KRaft mode, `acks=all`, `enable_idempotence=True`, keyed by `doc_id` | `evidence/logs/02_airflow_dag_run.log`, `evidence/logs/03_merge_update_batch.log` |
+| Real Kafka consumer | [`ingestion/consumer.py`](../src/suka/ingestion/consumer.py) — manual offset commit after the Delta write, `isolation_level=read_committed` | `evidence/logs/03_merge_update_batch.log` |
 | Schema validation at the boundary | [`contracts.py`](../src/suka/contracts.py) — Pydantic v2 `DocumentEnvelope` with `strict=True` and `extra="forbid"`, plus two model validators (checksum integrity, date ordering) | `tests/test_contracts.py` (24 tests) |
 | Quarantine zone | `quarantine.documents` Delta table | `evidence/quarantine.md` |
-| Dead-letter topic | `suka.documents.dlq` — rejects published there *as well as* to the table | `evidence/logs/03_*` |
+| Dead-letter topic | `suka.documents.dlq` — rejects published there *as well as* to the table | `evidence/logs/03_merge_update_batch.log` |
 | **Rejection reason recorded** | `rejection_reason`, `error_fields`, `error_count`, and `error_details` (JSON per-error detail), plus the original payload | `evidence/quarantine.md` |
 
 ### Beyond the minimum
@@ -128,7 +128,7 @@ boundary are brought back together.
 | Requirement | Implementation | Evidence |
 |---|---|---|
 | Chunking | [`rag/chunking.py`](../src/suka/rag/chunking.py) — section-aware, heading-pathed, overlapping | `silver.document_chunks` Delta table |
-| Embeddings | [`rag/embeddings.py`](../src/suka/rag/embeddings.py) — `all-MiniLM-L6-v2`, 384-dim, L2-normalised | `evidence/logs/03_*` |
+| Embeddings | [`rag/embeddings.py`](../src/suka/rag/embeddings.py) — `all-MiniLM-L6-v2`, 384-dim, L2-normalised | `evidence/logs/03_merge_update_batch.log` |
 | Vector store | [`rag/vector_store.py`](../src/suka/rag/vector_store.py) — **ChromaDB** persistent client, cosine space | `suka status` |
 | **Hybrid search** | Dense (Chroma) + **BM25** (`rank-bm25`) in [`rag/lexical.py`](../src/suka/rag/lexical.py) | `suka ask --explain` |
 | **Reciprocal Rank Fusion** | [`rag/hybrid.py`](../src/suka/rag/hybrid.py), `k=60` | `tests/test_rag_components.py` pins the formula |
@@ -184,7 +184,7 @@ answer.
 | Real Airflow | `apache-airflow` 2.11.2 | `evidence/logs/02_airflow_dag_run.log` |
 | Every stage wired | [`dags/suka_pipeline_dag.py`](../dags/suka_pipeline_dag.py) — 14 tasks | DAG run log shows all 14 marked SUCCESS |
 | Correct dependencies | Strict linear chain with gates interleaved between the stages they guard | DAG graph |
-| **A failed gate halts the pipeline** | Gates exit non-zero → task fails → default `all_success` trigger rule leaves downstream tasks `upstream_failed` | `evidence/failure_path_demos.json` |
+| **A failed gate halts the pipeline** | Gates exit non-zero → task fails → default `all_success` trigger rule leaves downstream tasks `upstream_failed` | `evidence/logs/08_airflow_gate_failure.log` — a real DAG run where the Silver gate fails |
 
 ```
 begin → produce_to_kafka → consume_and_validate → gate_bronze
@@ -210,9 +210,9 @@ of the CLI as a non-zero exit code, and Airflow does the rest.
 
 | Requirement | Implementation | Evidence |
 |---|---|---|
-| Real Great Expectations | `great-expectations` 1.19.1, fluent API | `evidence/logs/03_*` |
+| Real Great Expectations | `great-expectations` 1.19.1, fluent API | `evidence/logs/03_merge_update_batch.log` |
 | Checks that **actually gate** | [`quality/gate.py`](../src/suka/quality/gate.py) raises `QualityGateFailed` | `evidence/failure_path_demos.json` |
-| Suites per layer | [`quality/expectations.py`](../src/suka/quality/expectations.py) — 12 Bronze, 13 Silver, 10 chunk, 13 Gold expectations | gate output |
+| Suites per layer | [`quality/expectations.py`](../src/suka/quality/expectations.py) — 12 Bronze, 13 Silver, 10 chunk, and 26 Gold expectations covering all four Gold tables (7 department, 8 doc-type, 5 KPI, 6 ingestion-quality) | gate output |
 | Real OpenLineage | `openlineage-python` 1.52.0 | `data/lineage/events.jsonl` |
 | **START / COMPLETE / FAIL per stage** | [`lineage.py`](../src/suka/lineage.py) context manager | `evidence/lineage_report.txt` |
 
@@ -229,12 +229,26 @@ of Silver with duplicate `doc_id` values and shows the gate catching it:
 QualityGateFailed raised → Airflow task fails → downstream tasks unrun
 ```
 
+### The DAG genuinely halts
+
+`evidence/logs/08_airflow_gate_failure.log` is a real Airflow run against a
+Silver table deliberately corrupted with a duplicate `doc_id`, injected by
+`suka inject-fault duplicate-doc-id`. That appends a real duplicate row; it does
+not mock a gate result. The run shows `gate_silver` FAILED and every task after
+it left `upstream_failed`, unrun: the chunk table was never rebuilt, the vector
+store was never re-indexed, and the assistant could not have begun answering
+from the corrupted table.
+
+That is Airflow's default `all_success` trigger rule doing the work, not logic
+of ours.
+
 ### Lineage carries the quality results
 
 Gate results are attached to the OpenLineage event as a
-`dataQualityAssertions` facet **before** the raise, so the facet is present on
-the FAIL event too. A gate that only reported its findings when it passed would
-be useless for debugging the run that broke.
+`dataQualityAssertions` facet **before** the raise, and the FAIL emit sends the
+same schema and quality facets the COMPLETE emit does. A gate that only
+reported its findings when it passed would be useless for debugging the run
+that actually broke.
 
 Output datasets also carry a `schema` facet listing their columns and types.
 

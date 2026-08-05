@@ -51,8 +51,8 @@ If the corpus does not contain the answer, it says so rather than guessing.
 ```mermaid
 graph TB
     subgraph SRC["Source documents"]
-        PDF["PDF<br/>10 documents"]
-        DOCX["DOCX<br/>8 documents"]
+        PDF["PDF<br/>11 documents"]
+        DOCX["DOCX<br/>7 documents"]
         MD["Markdown<br/>4 documents"]
     end
 
@@ -162,36 +162,75 @@ is given up.
 
 ---
 
-## Quick start
+## Running it — start here
 
-Three commands to install everything, then one to run the whole pipeline:
+**On Windows**, open PowerShell in this folder and run:
+
+```powershell
+.\RUN.ps1
+```
+
+**On Linux or macOS**:
 
 ```bash
-bash scripts/setup_toolchain.sh      # uv, a JDK and Kafka, all under $HOME
-bash scripts/setup_python_envs.sh    # the two virtual environments
-bash scripts/kafka_start.sh          # broker + topics
-./scripts/suka pipeline              # ingest -> lakehouse -> RAG, every gate on the way
+./RUN.sh
 ```
 
-Then ask it something:
+That is the whole thing. One command installs every prerequisite into your home
+folder, starts the Kafka broker, runs the complete pipeline, and then answers a
+question to prove it worked. It is safe to run again: each step detects what is
+already there and skips it.
 
-```bash
-./scripts/suka ask "What is the minimum attendance requirement?"
+Then ask it anything:
+
+```powershell
+.\RUN.ps1 -Ask "How many credit hours is SWE 321?"
 ```
 
 ```
-Q: What is the minimum attendance requirement?
+Q: How many credit hours is SWE 321?
 
-4.1 A student whose attendance in a course falls below 75% without an accepted
-excuse is barred from sitting the final examination of that course. [1]
+Software Engineering Core Course Descriptions > Course descriptions >
+SWE 321 Software Architecture and Design [1]
+Credit hours: 3 | Prerequisites: SWE 312, SWE 226 [1]
 
 Sources:
-  [1] CCS-REG-002 v1.4 | Attendance and Absence Policy |
-      Attendance and Absence Policy > Article 4: Denial of Entry to the Final Examination
+  [1] SWE-CRS-001 v2.1 | Software Engineering Core Course Descriptions
 ```
 
-The first run downloads about 180 MB of models; later runs use the cache. The
-sections below cover the same ground in detail.
+To see the Airflow DAG, which is the orchestration deliverable, add `-Airflow`
+and open <http://localhost:8080> (username `suka`, password `suka`):
+
+```powershell
+.\RUN.ps1 -Airflow
+```
+
+### What it needs, and what it does not
+
+| | |
+|---|---|
+| **Needs** | Windows with WSL, or any Linux/macOS machine. About 4 GB of disk. Internet for the first run. |
+| **Does not need** | Docker. Administrator or `sudo` rights. Anything installed system-wide. Any manual configuration. |
+
+Everything is installed under your home directory and can be removed by
+deleting three folders (`~/.venvs`, `~/opt`, `~/.suka`).
+
+### Why this needs WSL on Windows
+
+Not a preference, a hard requirement of the stack the capstone specifies:
+
+- **Apache Airflow does not run on Windows.** It imports POSIX-only modules
+  (`pwd`, `fcntl`). The Airflow project does not support Windows, and
+  deliverable 4 requires a real Airflow DAG.
+- **The Apache Kafka broker is not supported on Windows** either. Deliverable 1
+  requires a real broker, not a queue standing in for one.
+
+Docker would not avoid this: on Windows, Docker Desktop itself runs on WSL2, so
+it would mean the same dependency plus a large extra install. WSL is a built-in
+Windows feature, and `RUN.ps1` tells you the exact command if it is missing.
+
+Only the broker and Airflow need it. The rest of the pipeline is ordinary
+Python.
 
 ---
 
@@ -208,7 +247,11 @@ sections below cover the same ground in detail.
 
 ---
 
-## Setup
+## Manual setup — what `RUN` does for you
+
+`RUN.ps1` / `RUN.sh` performs every step below automatically. They are written
+out here so the pipeline is not a black box, and so individual steps can be
+re-run on their own.
 
 ```bash
 git clone <your-fork-url> suka
@@ -248,7 +291,7 @@ address, move the data root, or switch answer generation to a hosted LLM.
 
 ---
 
-## Running it
+## Running individual stages
 
 ### Option A: the whole pipeline through Airflow (what the rubric grades)
 
@@ -264,6 +307,12 @@ To run the DAG start to finish without the scheduler:
 
 ```bash
 source scripts/env.sh
+# The DAG reads SUKA_PYTHON to locate the pipeline environment. env.sh exports
+# that path as SUKA_PY, so it has to be handed across under the name the DAG
+# looks for; without it the DAG falls back to a default that is only correct
+# by coincidence.
+export AIRFLOW_HOME SUKA_REPO_ROOT
+export SUKA_PYTHON="$SUKA_PY"
 "$SUKA_VENV_AIRFLOW/bin/airflow" dags test suka_document_pipeline 2026-08-05
 ```
 
@@ -327,7 +376,7 @@ A successful run produces:
 
 | Stage | Expected |
 |---|---|
-| `build-corpus` | 22 documents rendered: 10 PDF, 8 DOCX, 4 Markdown |
+| `build-corpus` | 22 documents rendered: 11 PDF, 7 DOCX, 4 Markdown |
 | `produce` | 34 messages: 22 valid, 11 contract violations, 1 malformed JSON |
 | `consume` | 22 accepted into Bronze, 12 quarantined, ~35% rejection rate, all 10 corruption types caught |
 | `gate bronze` | PASS, 12/12 expectations |
@@ -387,7 +436,9 @@ the lakehouse first so the numbers are reproducible.
 | [`evidence/lineage_report.txt`](evidence/lineage_report.txt) | Every OpenLineage stage run with its terminal state and assertion counts |
 | [`evidence/rag_evaluation.json`](evidence/rag_evaluation.json) | Per-question retrieval and grounding results |
 | [`evidence/failure_path_demos.json`](evidence/failure_path_demos.json) | Proof that each safeguard actually fires |
-| [`evidence/logs/`](evidence/logs/) | Raw stdout, including the full Airflow DAG run |
+| [`evidence/logs/02_airflow_dag_run.log`](evidence/logs/) | A full Airflow DAG run: all 14 tasks SUCCESS |
+| [`evidence/logs/08_airflow_gate_failure.log`](evidence/logs/) | A DAG run against deliberately corrupted Silver: `gate_silver` FAILED and every downstream task `upstream_failed`, unrun |
+| [`evidence/logs/`](evidence/logs/) | Raw stdout from every stage |
 
 Headline numbers from that run:
 
@@ -467,13 +518,34 @@ The corpus is deliberately *internally consistent*:
 truth every document is written against. Without it there would be nothing to
 evaluate retrieval against, because no answer could be called correct.
 
+`tests/test_corpus_consistency.py` enforces it, including the arithmetic: the
+eight semester subtotals of every undergraduate study plan must sum to exactly
+132, and any prose claim about a credit total must match the plan's own tables.
+That check found a real error, where all three plans claimed a student "reaches
+exactly 100 credit hours at the end of Semester 6" while their own subtotals
+summed to 102.
+
+Entries such as `XXX 3xx | Major Elective I` in the study plans are not
+placeholders. That is the ordinary catalogue notation for "any 300-level course
+from the department's approved elective list", the same way a real study plan
+writes it.
+
 ---
 
 ## Training program attribution
 
-This project was completed under **Modern Data Engineering for AI Systems**, a
-five-day capstone delivered by **SDAIA Academy** via Learning Space, trained by
-**Mohammed Albeladi**.
+| | |
+|---|---|
+| **Program** | Modern Data Engineering for AI Systems |
+| **Academy** | SDAIA Academy |
+| **Delivered via** | Learning Space |
+| **Format** | 5-day capstone |
+| **Trainer** | Mohammed Albeladi |
+| **Cohort / session dates** | `<!-- FILL IN: e.g. 3 - 7 August 2026 -->` |
+
+> **Before submitting:** replace the cohort/session dates above with the real
+> dates of your session. The rubric requires the program name **and** the
+> cohort dates, so leaving the placeholder costs marks.
 
 SDAIA Academy on GitHub: **<https://github.com/SDAIAAcademy>**
 

@@ -321,10 +321,15 @@ exception becomes a failed task, and the default `all_success` trigger rule
 leaves every downstream task in `upstream_failed`, unrun. No custom
 orchestration logic is involved.
 
-Results are attached to the lineage event **before** the raise, so the
-`dataQualityAssertions` facet is present on the FAIL event too. A gate that
-only reported its findings when it passed would be useless for debugging the
-run that actually broke.
+Results are attached to the lineage event **before** the raise, and the FAIL
+emit sends the same schema and `dataQualityAssertions` facets the COMPLETE emit
+does. A gate that only reported its findings when it passed would be useless
+for debugging the run that actually broke.
+
+This was wrong at first, and the project's own evidence exposed it: the FAIL
+branch was emitting only the error facet, so `lineage_report.txt` showed
+expectation counts for every gate that passed and a bare `-` for the one that
+failed. The exact case the design argued for was the case with no data.
 
 Suites are passed as **factories** rather than instances, because from Great
 Expectations 1.x, `suite.add_expectation()` reaches for the active project's

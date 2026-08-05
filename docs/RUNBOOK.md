@@ -6,6 +6,18 @@ Operating the pipeline day to day, and what to do when something breaks.
 
 ## Starting from nothing
 
+One command does everything below:
+
+```powershell
+.\RUN.ps1          # Windows
+```
+
+```bash
+./RUN.sh           # Linux / macOS
+```
+
+The individual steps, if you want them separately:
+
 ```bash
 bash scripts/setup_toolchain.sh      # uv, Temurin JDK, Apache Kafka - all under $HOME
 bash scripts/setup_python_envs.sh    # ~/.venvs/suka and ~/.venvs/suka-airflow
@@ -45,6 +57,7 @@ bash scripts/capture_evidence.sh
 | `suka lineage-report` | Replay the OpenLineage events into a run table and a Mermaid graph |
 | `suka demo` | Prove the failure paths still behave correctly |
 | `suka evidence` | Write Markdown snapshots of the lakehouse |
+| `suka inject-fault duplicate-doc-id` | Deliberately corrupt Silver, so the next gate run fails. Used to evidence that a failed gate halts the DAG. Repair with `suka reset` and a fresh pipeline run. |
 | `suka reset` | Delete the lakehouse, vector store and GE state (keeps lineage) |
 | `suka reset --all` | The above, and the lineage events file |
 
