@@ -10,20 +10,23 @@ credentials.json
 Docs/
 
 # ---------------------------------------------------------------- generated pipeline artefacts
-data/lakehouse/
-data/quarantine/
-data/lineage/
-data/vectorstore/
-data/checkpoints/
-data/raw_documents/**/*.extracted.json
+# Everything under data/ is produced by the pipeline: the rendered corpus, the
+# Delta tables, the vector store, the Great Expectations project and the
+# lineage log. The version-controlled source of truth is corpus/, and
+# `suka build-corpus` regenerates data/raw_documents/ from it.
+/data/
 
 # ---------------------------------------------------------------- runtime state
 airflow_home/
-!airflow_home/.gitkeep
 kafka_data/
-logs/
+/logs/
 *.log
 *.pid
+
+# The captured output of real runs IS a deliverable, so it survives the
+# blanket *.log rule above.
+!evidence/logs/
+!evidence/logs/*.log
 
 # ---------------------------------------------------------------- great expectations local state
 gx/uncommitted/
