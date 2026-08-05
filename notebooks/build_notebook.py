@@ -418,14 +418,20 @@ else:
              "lineage_report", "end"]
     for task in order:
         state = outcomes.get(task, "(never ran)")
-        mark = {"SUCCESS": "  ok  ", "FAILED": " FAIL ", "UPSTREAM_FAILED": " halted"}.get(state, "  --  ")
+        mark = {"SUCCESS": "  ok  ", "FAILED": " FAIL "}.get(state, "  --  ")
         print(f"  [{mark}] {task:<24} {state}")
 
-    halted = sum(1 for s in outcomes.values() if s == "UPSTREAM_FAILED")
+    # `airflow dags test` does not write a marker for a task it never reached,
+    # so absence from the log - not an UPSTREAM_FAILED state - is the signal.
+    never_ran = [t for t in order if t not in outcomes]
+    state = re.search(r"DagRun Finished:.*?(state=\\w+)", log_path.read_text(errors="replace"))
     print()
-    print(f"{halted} task(s) left unrun because the Silver gate failed.")
+    print(f"{len(never_ran)} tasks never ran: {', '.join(never_ran)}")
+    print(f"DAG run recorded as: {state.group(1) if state else 'unknown'}")
+    print()
     print("The vector store was never rebuilt, so the assistant could not have")
-    print("started answering from the corrupted table.")
+    print("started answering from the corrupted table. And the run is recorded")
+    print("as failed rather than quietly reported green.")
 """),
 
     md("""
