@@ -4,10 +4,18 @@ A RAG stage that returns *something* for every query proves nothing. These
 questions have known answers, taken from `corpus/CANONICAL_FACTS.md`, so each
 run can be checked on three things that actually matter:
 
-    answer accuracy   does the reply contain the correct value
-    citation presence does it cite a source at all
-    retrieval recall  is the document that genuinely holds the answer among
-                      the sources it cited
+    answer accuracy    does the reply contain the correct value
+    citation presence  does it cite a source at all
+    retrieval recall   is the document that genuinely holds the answer among
+                       the chunks that were retrieved
+    citation recall    is it among the documents the answer actually *cited* -
+                       a strictly harder bar, since a cited document is one the
+                       answer text drew a sentence from
+
+Both recalls are reported because they fail differently. Retrieval recall
+falling means the retriever missed the document. Citation recall falling while
+retrieval recall holds means the document was found but a worse passage was
+quoted, which is a ranking problem, not a retrieval one.
 
 The stage fails when accuracy drops below `MIN_ACCURACY`, which makes it a gate
 rather than a demo: a change that quietly breaks retrieval stops the pipeline.
@@ -97,6 +105,7 @@ class QuestionResult:
     expected_doc_id: str
     cited_doc_ids: list[str] = field(default_factory=list)
     retrieved_expected_doc: bool = False
+    cited_expected_doc: bool = False
     top_rerank_score: float | None = None
 
     def as_dict(self) -> dict[str, Any]:
@@ -109,6 +118,7 @@ class QuestionResult:
             "expected_doc_id": self.expected_doc_id,
             "cited_doc_ids": self.cited_doc_ids,
             "retrieved_expected_doc": self.retrieved_expected_doc,
+            "cited_expected_doc": self.cited_expected_doc,
             "top_rerank_score": self.top_rerank_score,
         }
 
@@ -131,7 +141,13 @@ class EvalReport:
 
     @property
     def doc_recall(self) -> float:
+        """Was the document holding the answer among the retrieved chunks?"""
         return round(sum(r.retrieved_expected_doc for r in self.results) / max(self.total, 1), 3)
+
+    @property
+    def citation_recall(self) -> float:
+        """Was it among the documents the answer actually cited? Stricter."""
+        return round(sum(r.cited_expected_doc for r in self.results) / max(self.total, 1), 3)
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -139,6 +155,7 @@ class EvalReport:
             "answer_accuracy": self.accuracy,
             "citation_rate": self.citation_rate,
             "expected_doc_recall": self.doc_recall,
+            "expected_doc_citation_recall": self.citation_recall,
             "min_accuracy_required": MIN_ACCURACY,
             "passed": self.accuracy >= MIN_ACCURACY,
             "results": [r.as_dict() for r in self.results],
@@ -149,7 +166,8 @@ class EvalReport:
             f"RAG evaluation: accuracy {self.accuracy:.0%} "
             f"({sum(r.correct for r in self.results)}/{self.total}), "
             f"citations {self.citation_rate:.0%}, "
-            f"expected-document recall {self.doc_recall:.0%}"
+            f"retrieval recall {self.doc_recall:.0%}, "
+            f"citation recall {self.citation_recall:.0%}"
         )
 
 
@@ -190,6 +208,7 @@ def evaluate(
                     expected_doc_id=gold.expected_doc_id,
                     cited_doc_ids=answer.cited_doc_ids,
                     retrieved_expected_doc=retrieved_expected,
+                    cited_expected_doc=gold.expected_doc_id in answer.cited_doc_ids,
                     top_rerank_score=(
                         round(answer.contexts[0].rerank_score, 3)
                         if answer.contexts and answer.contexts[0].rerank_score is not None
@@ -210,6 +229,7 @@ def evaluate(
             accuracy=report.accuracy,
             citation_rate=report.citation_rate,
             doc_recall=report.doc_recall,
+            citation_recall=report.citation_recall,
         )
         log.info(report.summary_line())
 
