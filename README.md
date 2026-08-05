@@ -403,9 +403,9 @@ A successful run produces:
 | `gate bronze` | PASS, 12/12 expectations |
 | `silver` | 22 documents, one row per `doc_id` |
 | `gate silver` | PASS, 13/13 expectations |
-| `chunk` | ~248 chunks, mean ~11 per document |
+| `chunk` | 249 chunks, mean 11.3 per document |
 | `gold` | 9 departments, 9 document types, 14 KPIs, 1 ingestion batch |
-| `index` | 248 vectors of dimension 384, plus a 248-document BM25 index |
+| `index` | 249 vectors of dimension 384, plus a 249-document BM25 index |
 | `evaluate` | **100% answer accuracy, 100% citation rate, 100% expected-document recall** over 12 questions |
 
 Check the state of everything at any time:
@@ -470,10 +470,11 @@ Headline numbers from that run:
   unchanged corpus inserted 0 and updated 0 and created no new Delta version
 - **100%** answer accuracy, citation rate and expected-document recall across
   12 gold-standard questions
-- **All 14 Airflow tasks** SUCCESS
-- **52 OpenLineage events** over 26 stage runs: 24 COMPLETE, 2 FAIL (the two
-  deliberate failure demonstrations)
-- **69 tests** passing
+- **All 14 Airflow tasks** SUCCESS on a healthy run (`state=success`)
+- **A second DAG run against deliberately corrupted Silver**: `gate_silver`
+  FAILED, the six downstream stages **never ran at all**, and the run was
+  recorded `state=failed`
+- **76 tests** passing
 
 ---
 

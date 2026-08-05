@@ -1,0 +1,435 @@
+00:49:01 WARNING suka.demos                   FAULT INJECTED: duplicated CYS-PLN-001 in Silver -> {'injected': 'duplicate_doc_id', 'doc_id': 'CYS-PLN-001', 'rows_before': 24, 'rows_after': 25, 'distinct_doc_ids': 24, 'delta_version': 2}
+Injected a duplicate 'CYS-PLN-001' into Silver: 24 rows -> 25 rows for 24 distinct doc_ids (Delta version 2).
+The Silver quality gate will now fail, halting any downstream stage.
+
+/home/sbrsh/.venvs/suka-airflow/lib/python3.12/site-packages/airflow/metrics/base_stats_logger.py:22 RemovedInAirflow3Warning: Timer and timing metrics publish in seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the timer and timing metrics in milliseconds.
+/home/sbrsh/.venvs/suka-airflow/lib/python3.12/site-packages/airflow/triggers/base.py:27 RemovedInAirflow3Warning: Timer and timing metrics publish in seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the timer and timing metrics in milliseconds.
+/home/sbrsh/.venvs/suka-airflow/lib/python3.12/site-packages/airflow/cli/commands/dag_command.py:48 UserWarning: Could not import graphviz. Rendering graph to the graphical format will not be possible.
+[2026-08-06T00:49:03.811+0300] {plugins.py:37} INFO - setup plugin alembic.autogenerate.schemas
+[2026-08-06T00:49:03.813+0300] {plugins.py:37} INFO - setup plugin alembic.autogenerate.tables
+[2026-08-06T00:49:03.814+0300] {plugins.py:37} INFO - setup plugin alembic.autogenerate.types
+[2026-08-06T00:49:03.814+0300] {plugins.py:37} INFO - setup plugin alembic.autogenerate.constraints
+[2026-08-06T00:49:03.815+0300] {plugins.py:37} INFO - setup plugin alembic.autogenerate.defaults
+[2026-08-06T00:49:03.816+0300] {plugins.py:37} INFO - setup plugin alembic.autogenerate.comments
+[2026-08-06T00:49:03.944+0300] {dagbag.py:588} INFO - Filling up the DagBag from /mnt/d/Claude-Code/Data-Engineer/dags
+[2026-08-06T00:49:04.054+0300] {dag.py:4435} INFO - dagrun id: suka_document_pipeline
+[2026-08-06T00:49:04.098+0300] {dag.py:4451} INFO - created dagrun <DagRun suka_document_pipeline @ 2026-08-06 00:00:00+00:00: manual__2026-08-06T00:00:00+00:00, state:running, queued_at: None. externally triggered: False>
+[2026-08-06T00:49:04.129+0300] {dag.py:4396} INFO - [DAG TEST] starting task_id=begin map_index=-1
+[2026-08-06T00:49:04.130+0300] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: suka_document_pipeline.begin manual__2026-08-06T00:00:00+00:00 [scheduled]>
+[2026-08-06 00:49:04,262] {taskinstance.py:3158} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='suka' AIRFLOW_CTX_DAG_ID='suka_document_pipeline' AIRFLOW_CTX_TASK_ID='begin' AIRFLOW_CTX_EXECUTION_DATE='2026-08-06T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-08-06T00:00:00+00:00'
+[2026-08-06T00:49:04.262+0300] {taskinstance.py:3158} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='suka' AIRFLOW_CTX_DAG_ID='suka_document_pipeline' AIRFLOW_CTX_TASK_ID='begin' AIRFLOW_CTX_EXECUTION_DATE='2026-08-06T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-08-06T00:00:00+00:00'
+[2026-08-06T00:49:04.266+0300] {taskinstance.py:740} INFO - ::endgroup::
+[2026-08-06T00:49:04.300+0300] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2026-08-06T00:49:04.301+0300] {taskinstance.py:361} INFO - Marking task as SUCCESS. dag_id=suka_document_pipeline, task_id=begin, run_id=manual__2026-08-06T00:00:00+00:00, execution_date=20260806T000000, start_date=, end_date=20260805T214904
+[2026-08-06T00:49:04.329+0300] {dag.py:4410} INFO - [DAG TEST] end task task_id=begin map_index=-1
+[2026-08-06T00:49:04.353+0300] {dag.py:4396} INFO - [DAG TEST] starting task_id=produce_to_kafka map_index=-1
+[2026-08-06T00:49:04.354+0300] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: suka_document_pipeline.produce_to_kafka manual__2026-08-06T00:00:00+00:00 [scheduled]>
+[2026-08-06 00:49:04,394] {taskinstance.py:3158} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='suka' AIRFLOW_CTX_DAG_ID='suka_document_pipeline' AIRFLOW_CTX_TASK_ID='produce_to_kafka' AIRFLOW_CTX_EXECUTION_DATE='2026-08-06T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-08-06T00:00:00+00:00'
+[2026-08-06T00:49:04.394+0300] {taskinstance.py:3158} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='suka' AIRFLOW_CTX_DAG_ID='suka_document_pipeline' AIRFLOW_CTX_TASK_ID='produce_to_kafka' AIRFLOW_CTX_EXECUTION_DATE='2026-08-06T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-08-06T00:00:00+00:00'
+[2026-08-06T00:49:04.395+0300] {taskinstance.py:740} INFO - ::endgroup::
+[2026-08-06 00:49:04,396] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-08-06T00:49:04.396+0300] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-08-06 00:49:04,398] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /mnt/d/Claude-Code/Data-Engineer && PYTHONPATH=/mnt/d/Claude-Code/Data-Engineer/src SUKA_PIPELINE_RUN_ID="manual__2026-08-06T00:00:00+00:00" /home/sbrsh/.venvs/suka/bin/python -m suka.cli produce']
+[2026-08-06T00:49:04.398+0300] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /mnt/d/Claude-Code/Data-Engineer && PYTHONPATH=/mnt/d/Claude-Code/Data-Engineer/src SUKA_PIPELINE_RUN_ID="manual__2026-08-06T00:00:00+00:00" /home/sbrsh/.venvs/suka/bin/python -m suka.cli produce']
+[2026-08-06 00:49:04,408] {subprocess.py:99} INFO - Output:
+[2026-08-06T00:49:04.408+0300] {subprocess.py:99} INFO - Output:
+[2026-08-06 00:49:05,283] {subprocess.py:106} INFO - 00:49:05 INFO    openlineage.client.client    OpenLineageClient will use `file` transport
+[2026-08-06T00:49:05.283+0300] {subprocess.py:106} INFO - 00:49:05 INFO    openlineage.client.client    OpenLineageClient will use `file` transport
+[2026-08-06 00:49:05,370] {subprocess.py:106} INFO - 00:49:05 INFO    suka.lineage                 lineage START  job=ingest.produce run=a15b234d-fe52-4b01-bc39-8ac46a8910f7
+[2026-08-06T00:49:05.370+0300] {subprocess.py:106} INFO - 00:49:05 INFO    suka.lineage                 lineage START  job=ingest.produce run=a15b234d-fe52-4b01-bc39-8ac46a8910f7
+[2026-08-06 00:49:06,364] {subprocess.py:106} INFO - 00:49:06 INFO    suka.lineage                 lineage COMPLETE job=ingest.produce run=a15b234d-fe52-4b01-bc39-8ac46a8910f7 metrics={'batch_id': 'batch-20260805T214905Z-825b8e', 'valid_sent': 22, 'invalid_sent': 11, 'malformed_json_sent': 1}
+[2026-08-06T00:49:06.364+0300] {subprocess.py:106} INFO - 00:49:06 INFO    suka.lineage                 lineage COMPLETE job=ingest.produce run=a15b234d-fe52-4b01-bc39-8ac46a8910f7 metrics={'batch_id': 'batch-20260805T214905Z-825b8e', 'valid_sent': 22, 'invalid_sent': 11, 'malformed_json_sent': 1}
+[2026-08-06 00:49:06,366] {subprocess.py:106} INFO - 00:49:06 INFO    suka.ingestion.producer      produced 34 messages to suka.documents.raw (22 valid, 11 invalid, 1 malformed JSON)
+[2026-08-06T00:49:06.366+0300] {subprocess.py:106} INFO - 00:49:06 INFO    suka.ingestion.producer      produced 34 messages to suka.documents.raw (22 valid, 11 invalid, 1 malformed JSON)
+[2026-08-06 00:49:06,369] {subprocess.py:106} INFO - Published 34 messages to suka.documents.raw: 22 valid, 11 contract violations, 1 malformed JSON.
+[2026-08-06T00:49:06.369+0300] {subprocess.py:106} INFO - Published 34 messages to suka.documents.raw: 22 valid, 11 contract violations, 1 malformed JSON.
+[2026-08-06 00:49:06,370] {subprocess.py:106} INFO - Corruptions injected: checksum_mismatch, content_too_short, doc_id_pattern, malformed_json, missing_required_field, page_count_out_of_range, page_count_wrong_type, review_date_before_effective, unexpected_extra_field, unknown_doc_type, version_pattern
+[2026-08-06T00:49:06.370+0300] {subprocess.py:106} INFO - Corruptions injected: checksum_mismatch, content_too_short, doc_id_pattern, malformed_json, missing_required_field, page_count_out_of_range, page_count_wrong_type, review_date_before_effective, unexpected_extra_field, unknown_doc_type, version_pattern
+[2026-08-06 00:49:06,484] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-08-06T00:49:06.484+0300] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-08-06T00:49:06.507+0300] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2026-08-06T00:49:06.508+0300] {taskinstance.py:361} INFO - Marking task as SUCCESS. dag_id=suka_document_pipeline, task_id=produce_to_kafka, run_id=manual__2026-08-06T00:00:00+00:00, execution_date=20260806T000000, start_date=, end_date=20260805T214906
+[2026-08-06T00:49:06.534+0300] {dag.py:4410} INFO - [DAG TEST] end task task_id=produce_to_kafka map_index=-1
+[2026-08-06T00:49:06.558+0300] {dag.py:4396} INFO - [DAG TEST] starting task_id=consume_and_validate map_index=-1
+[2026-08-06T00:49:06.559+0300] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: suka_document_pipeline.consume_and_validate manual__2026-08-06T00:00:00+00:00 [scheduled]>
+[2026-08-06 00:49:06,597] {taskinstance.py:3158} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='suka' AIRFLOW_CTX_DAG_ID='suka_document_pipeline' AIRFLOW_CTX_TASK_ID='consume_and_validate' AIRFLOW_CTX_EXECUTION_DATE='2026-08-06T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-08-06T00:00:00+00:00'
+[2026-08-06T00:49:06.597+0300] {taskinstance.py:3158} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='suka' AIRFLOW_CTX_DAG_ID='suka_document_pipeline' AIRFLOW_CTX_TASK_ID='consume_and_validate' AIRFLOW_CTX_EXECUTION_DATE='2026-08-06T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-08-06T00:00:00+00:00'
+[2026-08-06T00:49:06.600+0300] {taskinstance.py:740} INFO - ::endgroup::
+[2026-08-06 00:49:06,601] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-08-06T00:49:06.601+0300] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-08-06 00:49:06,603] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /mnt/d/Claude-Code/Data-Engineer && PYTHONPATH=/mnt/d/Claude-Code/Data-Engineer/src SUKA_PIPELINE_RUN_ID="manual__2026-08-06T00:00:00+00:00" /home/sbrsh/.venvs/suka/bin/python -m suka.cli consume']
+[2026-08-06T00:49:06.603+0300] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /mnt/d/Claude-Code/Data-Engineer && PYTHONPATH=/mnt/d/Claude-Code/Data-Engineer/src SUKA_PIPELINE_RUN_ID="manual__2026-08-06T00:00:00+00:00" /home/sbrsh/.venvs/suka/bin/python -m suka.cli consume']
+[2026-08-06 00:49:06,613] {subprocess.py:99} INFO - Output:
+[2026-08-06T00:49:06.613+0300] {subprocess.py:99} INFO - Output:
+[2026-08-06 00:49:07,916] {subprocess.py:106} INFO - 00:49:07 INFO    openlineage.client.client    OpenLineageClient will use `file` transport
+[2026-08-06T00:49:07.916+0300] {subprocess.py:106} INFO - 00:49:07 INFO    openlineage.client.client    OpenLineageClient will use `file` transport
+[2026-08-06 00:49:07,946] {subprocess.py:106} INFO - 00:49:07 INFO    suka.lineage                 lineage START  job=ingest.consume_validate run=56c030ec-22b1-464e-9639-8f57dfd8b5c3
+[2026-08-06T00:49:07.946+0300] {subprocess.py:106} INFO - 00:49:07 INFO    suka.lineage                 lineage START  job=ingest.consume_validate run=56c030ec-22b1-464e-9639-8f57dfd8b5c3
+[2026-08-06 00:49:08,190] {subprocess.py:106} INFO - 00:49:08 WARNING suka.ingestion.consumer      REJECTED suka.documents.raw:0 offset=14 stage=schema_validation reason=doc_id: String should match pattern '^[A-Z]{2,4}-[A-Z]{2,6}-\d{3}$'
+[2026-08-06T00:49:08.190+0300] {subprocess.py:106} INFO - 00:49:08 WARNING suka.ingestion.consumer      REJECTED suka.documents.raw:0 offset=14 stage=schema_validation reason=doc_id: String should match pattern '^[A-Z]{2,4}-[A-Z]{2,6}-\d{3}$'
+[2026-08-06 00:49:08,192] {subprocess.py:106} INFO - 00:49:08 WARNING suka.ingestion.consumer      REJECTED suka.documents.raw:0 offset=18 stage=schema_validation reason=<root>: Value error, content_sha256 mismatch: declared d4a493b2624a... but content hashes to 5d6970079154...
+[2026-08-06T00:49:08.192+0300] {subprocess.py:106} INFO - 00:49:08 WARNING suka.ingestion.consumer      REJECTED suka.documents.raw:0 offset=18 stage=schema_validation reason=<root>: Value error, content_sha256 mismatch: declared d4a493b2624a... but content hashes to 5d6970079154...
+[2026-08-06 00:49:08,194] {subprocess.py:106} INFO - 00:49:08 WARNING suka.ingestion.consumer      REJECTED suka.documents.raw:0 offset=20 stage=schema_validation reason=classification: Extra inputs are not permitted
+[2026-08-06T00:49:08.194+0300] {subprocess.py:106} INFO - 00:49:08 WARNING suka.ingestion.consumer      REJECTED suka.documents.raw:0 offset=20 stage=schema_validation reason=classification: Extra inputs are not permitted
+[2026-08-06 00:49:08,196] {subprocess.py:106} INFO - 00:49:08 WARNING suka.ingestion.consumer      REJECTED suka.documents.raw:0 offset=22 stage=schema_validation reason=version: String should match pattern '^v\d+\.\d+$'
+[2026-08-06T00:49:08.196+0300] {subprocess.py:106} INFO - 00:49:08 WARNING suka.ingestion.consumer      REJECTED suka.documents.raw:0 offset=22 stage=schema_validation reason=version: String should match pattern '^v\d+\.\d+$'
+[2026-08-06 00:49:08,199] {subprocess.py:106} INFO - 00:49:08 WARNING suka.ingestion.consumer      REJECTED suka.documents.raw:1 offset=15 stage=schema_validation reason=page_count: Input should be a valid integer
+[2026-08-06T00:49:08.199+0300] {subprocess.py:106} INFO - 00:49:08 WARNING suka.ingestion.consumer      REJECTED suka.documents.raw:1 offset=15 stage=schema_validation reason=page_count: Input should be a valid integer
+[2026-08-06 00:49:08,201] {subprocess.py:106} INFO - 00:49:08 WARNING suka.ingestion.consumer      REJECTED suka.documents.raw:1 offset=18 stage=schema_validation reason=page_count: Input should be greater than or equal to 1
+[2026-08-06T00:49:08.201+0300] {subprocess.py:106} INFO - 00:49:08 WARNING suka.ingestion.consumer      REJECTED suka.documents.raw:1 offset=18 stage=schema_validation reason=page_count: Input should be greater than or equal to 1
+[2026-08-06 00:49:08,205] {subprocess.py:106} INFO - 00:49:08 WARNING suka.ingestion.consumer      REJECTED suka.documents.raw:1 offset=23 stage=schema_validation reason=content: String should have at least 120 characters
+[2026-08-06T00:49:08.205+0300] {subprocess.py:106} INFO - 00:49:08 WARNING suka.ingestion.consumer      REJECTED suka.documents.raw:1 offset=23 stage=schema_validation reason=content: String should have at least 120 characters
+[2026-08-06 00:49:08,207] {subprocess.py:106} INFO - 00:49:08 WARNING suka.ingestion.consumer      REJECTED suka.documents.raw:1 offset=24 stage=json_decode reason=payload is not valid JSON: 1 validation error for DocumentEnvelope
+[2026-08-06T00:49:08.207+0300] {subprocess.py:106} INFO - 00:49:08 WARNING suka.ingestion.consumer      REJECTED suka.documents.raw:1 offset=24 stage=json_decode reason=payload is not valid JSON: 1 validation error for DocumentEnvelope
+[2026-08-06 00:49:08,209] {subprocess.py:106} INFO -   Invalid JSON: EOF while parsing a string at line 1 column 52 [type=json_invalid, input_valu
+[2026-08-06T00:49:08.209+0300] {subprocess.py:106} INFO -   Invalid JSON: EOF while parsing a string at line 1 column 52 [type=json_invalid, input_valu
+[2026-08-06 00:49:08,211] {subprocess.py:106} INFO - 00:49:08 WARNING suka.ingestion.consumer      REJECTED suka.documents.raw:2 offset=14 stage=schema_validation reason=doc_type: Input should be 'academic_regulation', 'admission_policy', 'study_plan', 'course_description', 'student_handbook', 'scholarship_policy', 'exam_regulat
+[2026-08-06T00:49:08.211+0300] {subprocess.py:106} INFO - 00:49:08 WARNING suka.ingestion.consumer      REJECTED suka.documents.raw:2 offset=14 stage=schema_validation reason=doc_type: Input should be 'academic_regulation', 'admission_policy', 'study_plan', 'course_description', 'student_handbook', 'scholarship_policy', 'exam_regulat
+[2026-08-06 00:49:08,213] {subprocess.py:106} INFO - 00:49:08 WARNING suka.ingestion.consumer      REJECTED suka.documents.raw:2 offset=17 stage=schema_validation reason=department: Field required
+[2026-08-06T00:49:08.213+0300] {subprocess.py:106} INFO - 00:49:08 WARNING suka.ingestion.consumer      REJECTED suka.documents.raw:2 offset=17 stage=schema_validation reason=department: Field required
+[2026-08-06 00:49:08,215] {subprocess.py:106} INFO - 00:49:08 WARNING suka.ingestion.consumer      REJECTED suka.documents.raw:2 offset=20 stage=schema_validation reason=<root>: Value error, review_date 2019-01-01 must be later than effective_date 2024-09-01
+[2026-08-06T00:49:08.215+0300] {subprocess.py:106} INFO - 00:49:08 WARNING suka.ingestion.consumer      REJECTED suka.documents.raw:2 offset=20 stage=schema_validation reason=<root>: Value error, review_date 2019-01-01 must be later than effective_date 2024-09-01
+[2026-08-06 00:49:08,217] {subprocess.py:106} INFO - 00:49:08 WARNING suka.ingestion.consumer      REJECTED suka.documents.raw:2 offset=23 stage=schema_validation reason=doc_id: String should match pattern '^[A-Z]{2,4}-[A-Z]{2,6}-\d{3}$'
+[2026-08-06T00:49:08.217+0300] {subprocess.py:106} INFO - 00:49:08 WARNING suka.ingestion.consumer      REJECTED suka.documents.raw:2 offset=23 stage=schema_validation reason=doc_id: String should match pattern '^[A-Z]{2,4}-[A-Z]{2,6}-\d{3}$'
+[2026-08-06 00:49:16,485] {subprocess.py:106} INFO - 00:49:16 INFO    suka.lakehouse.delta_io      appended 22 rows to documents -> version 2
+[2026-08-06T00:49:16.485+0300] {subprocess.py:106} INFO - 00:49:16 INFO    suka.lakehouse.delta_io      appended 22 rows to documents -> version 2
+[2026-08-06 00:49:16,718] {subprocess.py:106} INFO - 00:49:16 INFO    suka.lakehouse.delta_io      appended 12 rows to documents -> version 1
+[2026-08-06T00:49:16.718+0300] {subprocess.py:106} INFO - 00:49:16 INFO    suka.lakehouse.delta_io      appended 12 rows to documents -> version 1
+[2026-08-06 00:49:16,738] {subprocess.py:106} INFO - 00:49:16 INFO    suka.lineage                 lineage COMPLETE job=ingest.consume_validate run=56c030ec-22b1-464e-9639-8f57dfd8b5c3 metrics={'consumed': 34, 'accepted': 22, 'rejected': 12}
+[2026-08-06T00:49:16.738+0300] {subprocess.py:106} INFO - 00:49:16 INFO    suka.lineage                 lineage COMPLETE job=ingest.consume_validate run=56c030ec-22b1-464e-9639-8f57dfd8b5c3 metrics={'consumed': 34, 'accepted': 22, 'rejected': 12}
+[2026-08-06 00:49:16,740] {subprocess.py:106} INFO - 00:49:16 INFO    suka.ingestion.consumer      consumed 34 messages: 22 accepted -> Bronze v2, 12 rejected -> quarantine v1 (35.3% rejected)
+[2026-08-06T00:49:16.740+0300] {subprocess.py:106} INFO - 00:49:16 INFO    suka.ingestion.consumer      consumed 34 messages: 22 accepted -> Bronze v2, 12 rejected -> quarantine v1 (35.3% rejected)
+[2026-08-06 00:49:16,741] {subprocess.py:106} INFO - Consumed 34 messages: 22 accepted into Bronze (v2), 12 quarantined (v1), rejection rate 35.29%.
+[2026-08-06T00:49:16.741+0300] {subprocess.py:106} INFO - Consumed 34 messages: 22 accepted into Bronze (v2), 12 quarantined (v1), rejection rate 35.29%.
+[2026-08-06 00:49:16,742] {subprocess.py:106} INFO - Contract violations caught, by injected corruption:
+[2026-08-06T00:49:16.742+0300] {subprocess.py:106} INFO - Contract violations caught, by injected corruption:
+[2026-08-06 00:49:16,744] {subprocess.py:106} INFO -   checksum_mismatch                1
+[2026-08-06T00:49:16.744+0300] {subprocess.py:106} INFO -   checksum_mismatch                1
+[2026-08-06 00:49:16,745] {subprocess.py:106} INFO -   content_too_short                1
+[2026-08-06T00:49:16.745+0300] {subprocess.py:106} INFO -   content_too_short                1
+[2026-08-06 00:49:16,746] {subprocess.py:106} INFO -   doc_id_pattern                   2
+[2026-08-06T00:49:16.746+0300] {subprocess.py:106} INFO -   doc_id_pattern                   2
+[2026-08-06 00:49:16,748] {subprocess.py:106} INFO -   malformed_json                   1
+[2026-08-06T00:49:16.748+0300] {subprocess.py:106} INFO -   malformed_json                   1
+[2026-08-06 00:49:16,749] {subprocess.py:106} INFO -   missing_required_field           1
+[2026-08-06T00:49:16.749+0300] {subprocess.py:106} INFO -   missing_required_field           1
+[2026-08-06 00:49:16,751] {subprocess.py:106} INFO -   page_count_out_of_range          1
+[2026-08-06T00:49:16.751+0300] {subprocess.py:106} INFO -   page_count_out_of_range          1
+[2026-08-06 00:49:16,752] {subprocess.py:106} INFO -   page_count_wrong_type            1
+[2026-08-06T00:49:16.752+0300] {subprocess.py:106} INFO -   page_count_wrong_type            1
+[2026-08-06 00:49:16,753] {subprocess.py:106} INFO -   review_date_before_effective     1
+[2026-08-06T00:49:16.753+0300] {subprocess.py:106} INFO -   review_date_before_effective     1
+[2026-08-06 00:49:16,754] {subprocess.py:106} INFO -   unexpected_extra_field           1
+[2026-08-06T00:49:16.754+0300] {subprocess.py:106} INFO -   unexpected_extra_field           1
+[2026-08-06 00:49:16,756] {subprocess.py:106} INFO -   unknown_doc_type                 1
+[2026-08-06T00:49:16.756+0300] {subprocess.py:106} INFO -   unknown_doc_type                 1
+[2026-08-06 00:49:16,757] {subprocess.py:106} INFO -   version_pattern                  1
+[2026-08-06T00:49:16.757+0300] {subprocess.py:106} INFO -   version_pattern                  1
+[2026-08-06 00:49:16,888] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-08-06T00:49:16.888+0300] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-08-06T00:49:16.908+0300] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2026-08-06T00:49:16.909+0300] {taskinstance.py:361} INFO - Marking task as SUCCESS. dag_id=suka_document_pipeline, task_id=consume_and_validate, run_id=manual__2026-08-06T00:00:00+00:00, execution_date=20260806T000000, start_date=, end_date=20260805T214916
+[2026-08-06T00:49:16.935+0300] {dag.py:4410} INFO - [DAG TEST] end task task_id=consume_and_validate map_index=-1
+[2026-08-06T00:49:16.958+0300] {dag.py:4396} INFO - [DAG TEST] starting task_id=gate_bronze map_index=-1
+[2026-08-06T00:49:16.959+0300] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: suka_document_pipeline.gate_bronze manual__2026-08-06T00:00:00+00:00 [scheduled]>
+[2026-08-06 00:49:16,997] {taskinstance.py:3158} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='suka' AIRFLOW_CTX_DAG_ID='suka_document_pipeline' AIRFLOW_CTX_TASK_ID='gate_bronze' AIRFLOW_CTX_EXECUTION_DATE='2026-08-06T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-08-06T00:00:00+00:00'
+[2026-08-06T00:49:16.997+0300] {taskinstance.py:3158} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='suka' AIRFLOW_CTX_DAG_ID='suka_document_pipeline' AIRFLOW_CTX_TASK_ID='gate_bronze' AIRFLOW_CTX_EXECUTION_DATE='2026-08-06T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-08-06T00:00:00+00:00'
+[2026-08-06T00:49:16.999+0300] {taskinstance.py:740} INFO - ::endgroup::
+[2026-08-06 00:49:17,000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-08-06T00:49:17.000+0300] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-08-06 00:49:17,002] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /mnt/d/Claude-Code/Data-Engineer && PYTHONPATH=/mnt/d/Claude-Code/Data-Engineer/src SUKA_PIPELINE_RUN_ID="manual__2026-08-06T00:00:00+00:00" /home/sbrsh/.venvs/suka/bin/python -m suka.cli gate bronze']
+[2026-08-06T00:49:17.002+0300] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /mnt/d/Claude-Code/Data-Engineer && PYTHONPATH=/mnt/d/Claude-Code/Data-Engineer/src SUKA_PIPELINE_RUN_ID="manual__2026-08-06T00:00:00+00:00" /home/sbrsh/.venvs/suka/bin/python -m suka.cli gate bronze']
+[2026-08-06 00:49:17,011] {subprocess.py:99} INFO - Output:
+[2026-08-06T00:49:17.011+0300] {subprocess.py:99} INFO - Output:
+[2026-08-06 00:49:20,957] {subprocess.py:106} INFO - 00:49:20 INFO    openlineage.client.client    OpenLineageClient will use `file` transport
+[2026-08-06T00:49:20.957+0300] {subprocess.py:106} INFO - 00:49:20 INFO    openlineage.client.client    OpenLineageClient will use `file` transport
+[2026-08-06 00:49:20,972] {subprocess.py:106} INFO - 00:49:20 INFO    suka.lineage                 lineage START  job=quality.gate_bronze run=c773d32c-7779-4b77-af1d-f70089fed5b4
+[2026-08-06T00:49:20.972+0300] {subprocess.py:106} INFO - 00:49:20 INFO    suka.lineage                 lineage START  job=quality.gate_bronze run=c773d32c-7779-4b77-af1d-f70089fed5b4
+[2026-08-06 00:49:22,280] {subprocess.py:106} INFO - Calculating Metrics:   0%|          | 0/73 [00:00<?, ?it/s]Calculating Metrics:   0%|          | 0/73 [00:00<?, ?it/s]Calculating Metrics:   5%|▌         | 4/73 [00:00<00:00, 6423.13it/s]Calculating Metrics:   5%|▌         | 4/73 [00:00<00:00, 4538.06it/s]Calculating Metrics:   8%|▊         | 6/73 [00:00<00:00, 6115.63it/s]Calculating Metrics:   8%|▊         | 6/73 [00:00<00:00, 5007.13it/s]Calculating Metrics:  32%|███▏      | 23/73 [00:00<00:00, 2857.32it/s]Calculating Metrics:  32%|███▏      | 23/73 [00:00<00:00, 2772.34it/s]Calculating Metrics: 100%|██████████| 73/73 [00:00<00:00, 3024.82it/s]Calculating Metrics: 100%|██████████| 73/73 [00:00<00:00, 3003.25it/s]Calculating Metrics: 100%|██████████| 73/73 [00:00<00:00, 2990.08it/s]Calculating Metrics: 100%|██████████| 73/73 [00:00<00:00, 2978.36it/s]
+[2026-08-06T00:49:22.280+0300] {subprocess.py:106} INFO - Calculating Metrics:   0%|          | 0/73 [00:00<?, ?it/s]Calculating Metrics:   0%|          | 0/73 [00:00<?, ?it/s]Calculating Metrics:   5%|▌         | 4/73 [00:00<00:00, 6423.13it/s]Calculating Metrics:   5%|▌         | 4/73 [00:00<00:00, 4538.06it/s]Calculating Metrics:   8%|▊         | 6/73 [00:00<00:00, 6115.63it/s]Calculating Metrics:   8%|▊         | 6/73 [00:00<00:00, 5007.13it/s]Calculating Metrics:  32%|███▏      | 23/73 [00:00<00:00, 2857.32it/s]Calculating Metrics:  32%|███▏      | 23/73 [00:00<00:00, 2772.34it/s]Calculating Metrics: 100%|██████████| 73/73 [00:00<00:00, 3024.82it/s]Calculating Metrics: 100%|██████████| 73/73 [00:00<00:00, 3003.25it/s]Calculating Metrics: 100%|██████████| 73/73 [00:00<00:00, 2990.08it/s]Calculating Metrics: 100%|██████████| 73/73 [00:00<00:00, 2978.36it/s]
+[2026-08-06 00:49:22,341] {subprocess.py:106} INFO - 00:49:22 INFO    suka.quality.gate            [PASS] gate_bronze: 12/12 expectations met on 49 rows of lakehouse/bronze/documents
+[2026-08-06T00:49:22.341+0300] {subprocess.py:106} INFO - 00:49:22 INFO    suka.quality.gate            [PASS] gate_bronze: 12/12 expectations met on 49 rows of lakehouse/bronze/documents
+[2026-08-06 00:49:22,345] {subprocess.py:106} INFO - 00:49:22 INFO    suka.lineage                 lineage COMPLETE job=quality.gate_bronze run=c773d32c-7779-4b77-af1d-f70089fed5b4 metrics={'rows': 49, 'expectations_passed': 12, 'expectations_failed': 0}
+[2026-08-06T00:49:22.345+0300] {subprocess.py:106} INFO - 00:49:22 INFO    suka.lineage                 lineage COMPLETE job=quality.gate_bronze run=c773d32c-7779-4b77-af1d-f70089fed5b4 metrics={'rows': 49, 'expectations_passed': 12, 'expectations_failed': 0}
+[2026-08-06 00:49:22,346] {subprocess.py:106} INFO - [PASS] gate_bronze: 12/12 expectations met on 49 rows of lakehouse/bronze/documents
+[2026-08-06T00:49:22.346+0300] {subprocess.py:106} INFO - [PASS] gate_bronze: 12/12 expectations met on 49 rows of lakehouse/bronze/documents
+[2026-08-06 00:49:22,348] {subprocess.py:106} INFO -   [ok  ] expect_table_row_count_to_be_between           <table>
+[2026-08-06T00:49:22.348+0300] {subprocess.py:106} INFO -   [ok  ] expect_table_row_count_to_be_between           <table>
+[2026-08-06 00:49:22,350] {subprocess.py:106} INFO -   [ok  ] expect_column_values_to_not_be_null            doc_id
+[2026-08-06T00:49:22.350+0300] {subprocess.py:106} INFO -   [ok  ] expect_column_values_to_not_be_null            doc_id
+[2026-08-06 00:49:22,352] {subprocess.py:106} INFO -   [ok  ] expect_column_values_to_match_regex            doc_id
+[2026-08-06T00:49:22.352+0300] {subprocess.py:106} INFO -   [ok  ] expect_column_values_to_match_regex            doc_id
+[2026-08-06 00:49:22,353] {subprocess.py:106} INFO -   [ok  ] expect_column_values_to_match_regex            version
+[2026-08-06T00:49:22.353+0300] {subprocess.py:106} INFO -   [ok  ] expect_column_values_to_match_regex            version
+[2026-08-06 00:49:22,355] {subprocess.py:106} INFO -   [ok  ] expect_column_values_to_match_regex            content_sha256
+[2026-08-06T00:49:22.355+0300] {subprocess.py:106} INFO -   [ok  ] expect_column_values_to_match_regex            content_sha256
+[2026-08-06 00:49:22,356] {subprocess.py:106} INFO -   [ok  ] expect_column_values_to_not_be_null            content
+[2026-08-06T00:49:22.356+0300] {subprocess.py:106} INFO -   [ok  ] expect_column_values_to_not_be_null            content
+[2026-08-06 00:49:22,358] {subprocess.py:106} INFO -   [ok  ] expect_column_values_to_be_between             page_count
+[2026-08-06T00:49:22.358+0300] {subprocess.py:106} INFO -   [ok  ] expect_column_values_to_be_between             page_count
+[2026-08-06 00:49:22,360] {subprocess.py:106} INFO -   [ok  ] expect_column_values_to_be_in_set              doc_type
+[2026-08-06T00:49:22.360+0300] {subprocess.py:106} INFO -   [ok  ] expect_column_values_to_be_in_set              doc_type
+[2026-08-06 00:49:22,361] {subprocess.py:106} INFO -   [ok  ] expect_column_values_to_be_in_set              language
+[2026-08-06T00:49:22.361+0300] {subprocess.py:106} INFO -   [ok  ] expect_column_values_to_be_in_set              language
+[2026-08-06 00:49:22,363] {subprocess.py:106} INFO -   [ok  ] expect_column_values_to_be_in_set              source_format
+[2026-08-06T00:49:22.363+0300] {subprocess.py:106} INFO -   [ok  ] expect_column_values_to_be_in_set              source_format
+[2026-08-06 00:49:22,364] {subprocess.py:106} INFO -   [ok  ] expect_column_values_to_not_be_null            kafka_offset
+[2026-08-06T00:49:22.364+0300] {subprocess.py:106} INFO -   [ok  ] expect_column_values_to_not_be_null            kafka_offset
+[2026-08-06 00:49:22,366] {subprocess.py:106} INFO -   [ok  ] expect_column_values_to_not_be_null            batch_id
+[2026-08-06T00:49:22.366+0300] {subprocess.py:106} INFO -   [ok  ] expect_column_values_to_not_be_null            batch_id
+[2026-08-06 00:49:22,964] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-08-06T00:49:22.964+0300] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-08-06T00:49:22.985+0300] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2026-08-06T00:49:22.986+0300] {taskinstance.py:361} INFO - Marking task as SUCCESS. dag_id=suka_document_pipeline, task_id=gate_bronze, run_id=manual__2026-08-06T00:00:00+00:00, execution_date=20260806T000000, start_date=, end_date=20260805T214922
+[2026-08-06T00:49:23.014+0300] {dag.py:4410} INFO - [DAG TEST] end task task_id=gate_bronze map_index=-1
+[2026-08-06T00:49:23.038+0300] {dag.py:4396} INFO - [DAG TEST] starting task_id=build_silver map_index=-1
+[2026-08-06T00:49:23.039+0300] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: suka_document_pipeline.build_silver manual__2026-08-06T00:00:00+00:00 [scheduled]>
+[2026-08-06 00:49:23,078] {taskinstance.py:3158} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='suka' AIRFLOW_CTX_DAG_ID='suka_document_pipeline' AIRFLOW_CTX_TASK_ID='build_silver' AIRFLOW_CTX_EXECUTION_DATE='2026-08-06T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-08-06T00:00:00+00:00'
+[2026-08-06T00:49:23.078+0300] {taskinstance.py:3158} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='suka' AIRFLOW_CTX_DAG_ID='suka_document_pipeline' AIRFLOW_CTX_TASK_ID='build_silver' AIRFLOW_CTX_EXECUTION_DATE='2026-08-06T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-08-06T00:00:00+00:00'
+[2026-08-06T00:49:23.080+0300] {taskinstance.py:740} INFO - ::endgroup::
+[2026-08-06 00:49:23,081] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-08-06T00:49:23.081+0300] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-08-06 00:49:23,083] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /mnt/d/Claude-Code/Data-Engineer && PYTHONPATH=/mnt/d/Claude-Code/Data-Engineer/src SUKA_PIPELINE_RUN_ID="manual__2026-08-06T00:00:00+00:00" /home/sbrsh/.venvs/suka/bin/python -m suka.cli silver']
+[2026-08-06T00:49:23.083+0300] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /mnt/d/Claude-Code/Data-Engineer && PYTHONPATH=/mnt/d/Claude-Code/Data-Engineer/src SUKA_PIPELINE_RUN_ID="manual__2026-08-06T00:00:00+00:00" /home/sbrsh/.venvs/suka/bin/python -m suka.cli silver']
+[2026-08-06 00:49:23,092] {subprocess.py:99} INFO - Output:
+[2026-08-06T00:49:23.092+0300] {subprocess.py:99} INFO - Output:
+[2026-08-06 00:49:24,268] {subprocess.py:106} INFO - 00:49:24 INFO    openlineage.client.client    OpenLineageClient will use `file` transport
+[2026-08-06T00:49:24.268+0300] {subprocess.py:106} INFO - 00:49:24 INFO    openlineage.client.client    OpenLineageClient will use `file` transport
+[2026-08-06 00:49:24,295] {subprocess.py:106} INFO - 00:49:24 INFO    suka.lineage                 lineage START  job=lakehouse.build_silver run=17a8042c-c471-439d-ac5a-6e80923ebf8d
+[2026-08-06T00:49:24.295+0300] {subprocess.py:106} INFO - 00:49:24 INFO    suka.lineage                 lineage START  job=lakehouse.build_silver run=17a8042c-c471-439d-ac5a-6e80923ebf8d
+[2026-08-06 00:49:24,818] {subprocess.py:106} INFO - 00:49:24 INFO    suka.lakehouse.delta_io      merged documents -> version 3 (inserted=0 updated=3 source_rows=24)
+[2026-08-06T00:49:24.818+0300] {subprocess.py:106} INFO - 00:49:24 INFO    suka.lakehouse.delta_io      merged documents -> version 3 (inserted=0 updated=3 source_rows=24)
+[2026-08-06 00:49:24,822] {subprocess.py:106} INFO - 00:49:24 INFO    suka.lineage                 lineage COMPLETE job=lakehouse.build_silver run=17a8042c-c471-439d-ac5a-6e80923ebf8d metrics={'bronze_rows': 49, 'silver_candidates': 24, 'operation': 'merge', 'version': 3, 'num_source_rows': 24, 'num_target_rows_inserted': 0, 'num_target_rows_updated': 3, 'num_target_rows_deleted': 0, 'num_target_rows_copied': 21, 'num_output_rows': 24, 'num_target_files_scanned': 2, 'num_target_files_skipped_during_scan': 0, 'num_target_files_added': 1, 'num_target_files_removed': 1, 'execution_time_ms': 131, 'scan_time_ms': 46, 'rewrite_time_ms': 0}
+[2026-08-06T00:49:24.822+0300] {subprocess.py:106} INFO - 00:49:24 INFO    suka.lineage                 lineage COMPLETE job=lakehouse.build_silver run=17a8042c-c471-439d-ac5a-6e80923ebf8d metrics={'bronze_rows': 49, 'silver_candidates': 24, 'operation': 'merge', 'version': 3, 'num_source_rows': 24, 'num_target_rows_inserted': 0, 'num_target_rows_updated': 3, 'num_target_rows_deleted': 0, 'num_target_rows_copied': 21, 'num_output_rows': 24, 'num_target_files_scanned': 2, 'num_target_files_skipped_during_scan': 0, 'num_target_files_added': 1, 'num_target_files_removed': 1, 'execution_time_ms': 131, 'scan_time_ms': 46, 'rewrite_time_ms': 0}
+[2026-08-06 00:49:24,960] {subprocess.py:106} INFO - 00:49:24 INFO    suka.lakehouse.silver        silver built: {'bronze_rows': 49, 'deduplicated_to': 24, 'silver_rows': 25, 'operation': 'merge', 'version': 3, 'num_source_rows': 24, 'num_target_rows_inserted': 0, 'num_target_rows_updated': 3, 'num_target_rows_deleted': 0, 'num_target_rows_copied': 21, 'num_output_rows': 24, 'num_target_files_scanned': 2, 'num_target_files_skipped_during_scan': 0, 'num_target_files_added': 1, 'num_target_files_removed': 1, 'execution_time_ms': 131, 'scan_time_ms': 46, 'rewrite_time_ms': 0}
+[2026-08-06T00:49:24.960+0300] {subprocess.py:106} INFO - 00:49:24 INFO    suka.lakehouse.silver        silver built: {'bronze_rows': 49, 'deduplicated_to': 24, 'silver_rows': 25, 'operation': 'merge', 'version': 3, 'num_source_rows': 24, 'num_target_rows_inserted': 0, 'num_target_rows_updated': 3, 'num_target_rows_deleted': 0, 'num_target_rows_copied': 21, 'num_output_rows': 24, 'num_target_files_scanned': 2, 'num_target_files_skipped_during_scan': 0, 'num_target_files_added': 1, 'num_target_files_removed': 1, 'execution_time_ms': 131, 'scan_time_ms': 46, 'rewrite_time_ms': 0}
+[2026-08-06 00:49:24,961] {subprocess.py:106} INFO - Silver: 49 Bronze rows deduplicated to 24, table now holds 25 documents (Delta version 3).
+[2026-08-06T00:49:24.961+0300] {subprocess.py:106} INFO - Silver: 49 Bronze rows deduplicated to 24, table now holds 25 documents (Delta version 3).
+[2026-08-06 00:49:24,963] {subprocess.py:106} INFO -   MERGE inserted 0 and updated 3 rows (24 source rows evaluated).
+[2026-08-06T00:49:24.963+0300] {subprocess.py:106} INFO -   MERGE inserted 0 and updated 3 rows (24 source rows evaluated).
+[2026-08-06 00:49:25,108] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-08-06T00:49:25.108+0300] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-08-06T00:49:25.152+0300] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2026-08-06T00:49:25.153+0300] {taskinstance.py:361} INFO - Marking task as SUCCESS. dag_id=suka_document_pipeline, task_id=build_silver, run_id=manual__2026-08-06T00:00:00+00:00, execution_date=20260806T000000, start_date=, end_date=20260805T214925
+[2026-08-06T00:49:25.180+0300] {dag.py:4410} INFO - [DAG TEST] end task task_id=build_silver map_index=-1
+[2026-08-06T00:49:25.203+0300] {dag.py:4396} INFO - [DAG TEST] starting task_id=gate_silver map_index=-1
+[2026-08-06T00:49:25.204+0300] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: suka_document_pipeline.gate_silver manual__2026-08-06T00:00:00+00:00 [scheduled]>
+[2026-08-06 00:49:25,245] {taskinstance.py:3158} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='suka' AIRFLOW_CTX_DAG_ID='suka_document_pipeline' AIRFLOW_CTX_TASK_ID='gate_silver' AIRFLOW_CTX_EXECUTION_DATE='2026-08-06T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-08-06T00:00:00+00:00'
+[2026-08-06T00:49:25.245+0300] {taskinstance.py:3158} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='suka' AIRFLOW_CTX_DAG_ID='suka_document_pipeline' AIRFLOW_CTX_TASK_ID='gate_silver' AIRFLOW_CTX_EXECUTION_DATE='2026-08-06T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-08-06T00:00:00+00:00'
+[2026-08-06T00:49:25.247+0300] {taskinstance.py:740} INFO - ::endgroup::
+[2026-08-06 00:49:25,249] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-08-06T00:49:25.249+0300] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-08-06 00:49:25,251] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /mnt/d/Claude-Code/Data-Engineer && PYTHONPATH=/mnt/d/Claude-Code/Data-Engineer/src SUKA_PIPELINE_RUN_ID="manual__2026-08-06T00:00:00+00:00" /home/sbrsh/.venvs/suka/bin/python -m suka.cli gate silver']
+[2026-08-06T00:49:25.251+0300] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /mnt/d/Claude-Code/Data-Engineer && PYTHONPATH=/mnt/d/Claude-Code/Data-Engineer/src SUKA_PIPELINE_RUN_ID="manual__2026-08-06T00:00:00+00:00" /home/sbrsh/.venvs/suka/bin/python -m suka.cli gate silver']
+[2026-08-06 00:49:25,260] {subprocess.py:99} INFO - Output:
+[2026-08-06T00:49:25.260+0300] {subprocess.py:99} INFO - Output:
+[2026-08-06 00:49:30,542] {subprocess.py:106} INFO - 00:49:30 INFO    openlineage.client.client    OpenLineageClient will use `file` transport
+[2026-08-06T00:49:30.542+0300] {subprocess.py:106} INFO - 00:49:30 INFO    openlineage.client.client    OpenLineageClient will use `file` transport
+[2026-08-06 00:49:30,558] {subprocess.py:106} INFO - 00:49:30 INFO    suka.lineage                 lineage START  job=quality.gate_silver run=56dbf0b1-56ee-4878-8c88-173aeba5f72a
+[2026-08-06T00:49:30.558+0300] {subprocess.py:106} INFO - 00:49:30 INFO    suka.lineage                 lineage START  job=quality.gate_silver run=56dbf0b1-56ee-4878-8c88-173aeba5f72a
+[2026-08-06 00:49:31,925] {subprocess.py:106} INFO - Calculating Metrics:   0%|          | 0/80 [00:00<?, ?it/s]Calculating Metrics:   0%|          | 0/80 [00:00<?, ?it/s]Calculating Metrics:   5%|▌         | 4/80 [00:00<00:00, 7932.49it/s]Calculating Metrics:   5%|▌         | 4/80 [00:00<00:00, 4894.17it/s]Calculating Metrics:   8%|▊         | 6/80 [00:00<00:00, 6393.76it/s]Calculating Metrics:   8%|▊         | 6/80 [00:00<00:00, 4742.90it/s]Calculating Metrics:  31%|███▏      | 25/80 [00:00<00:00, 3241.35it/s]Calculating Metrics:  31%|███▏      | 25/80 [00:00<00:00, 3132.42it/s]Calculating Metrics: 100%|██████████| 80/80 [00:00<00:00, 3373.12it/s]Calculating Metrics: 100%|██████████| 80/80 [00:00<00:00, 3349.41it/s]Calculating Metrics: 100%|██████████| 80/80 [00:00<00:00, 3339.38it/s]Calculating Metrics: 100%|██████████| 80/80 [00:00<00:00, 3326.57it/s]
+[2026-08-06T00:49:31.925+0300] {subprocess.py:106} INFO - Calculating Metrics:   0%|          | 0/80 [00:00<?, ?it/s]Calculating Metrics:   0%|          | 0/80 [00:00<?, ?it/s]Calculating Metrics:   5%|▌         | 4/80 [00:00<00:00, 7932.49it/s]Calculating Metrics:   5%|▌         | 4/80 [00:00<00:00, 4894.17it/s]Calculating Metrics:   8%|▊         | 6/80 [00:00<00:00, 6393.76it/s]Calculating Metrics:   8%|▊         | 6/80 [00:00<00:00, 4742.90it/s]Calculating Metrics:  31%|███▏      | 25/80 [00:00<00:00, 3241.35it/s]Calculating Metrics:  31%|███▏      | 25/80 [00:00<00:00, 3132.42it/s]Calculating Metrics: 100%|██████████| 80/80 [00:00<00:00, 3373.12it/s]Calculating Metrics: 100%|██████████| 80/80 [00:00<00:00, 3349.41it/s]Calculating Metrics: 100%|██████████| 80/80 [00:00<00:00, 3339.38it/s]Calculating Metrics: 100%|██████████| 80/80 [00:00<00:00, 3326.57it/s]
+[2026-08-06 00:49:31,988] {subprocess.py:106} INFO - 00:49:31 INFO    suka.quality.gate            [FAIL] gate_silver: 12/13 expectations met on 25 rows of lakehouse/silver/documents
+[2026-08-06T00:49:31.988+0300] {subprocess.py:106} INFO - 00:49:31 INFO    suka.quality.gate            [FAIL] gate_silver: 12/13 expectations met on 25 rows of lakehouse/silver/documents
+[2026-08-06 00:49:31,989] {subprocess.py:106} INFO - 00:49:31 ERROR   suka.quality.gate              FAILED expect_column_values_to_be_unique column=doc_id observed=None unexpected=2
+[2026-08-06T00:49:31.989+0300] {subprocess.py:106} INFO - 00:49:31 ERROR   suka.quality.gate              FAILED expect_column_values_to_be_unique column=doc_id observed=None unexpected=2
+[2026-08-06 00:49:32,003] {subprocess.py:106} INFO - 00:49:32 ERROR   suka.lineage                 lineage FAIL   job=quality.gate_silver run=56dbf0b1-56ee-4878-8c88-173aeba5f72a error=gate_silver failed 1/13 expectations on lakehouse/silver/documents: expect_column_values_to_be_unique(doc_id) observed=None
+[2026-08-06T00:49:32.003+0300] {subprocess.py:106} INFO - 00:49:32 ERROR   suka.lineage                 lineage FAIL   job=quality.gate_silver run=56dbf0b1-56ee-4878-8c88-173aeba5f72a error=gate_silver failed 1/13 expectations on lakehouse/silver/documents: expect_column_values_to_be_unique(doc_id) observed=None
+[2026-08-06 00:49:32,005] {subprocess.py:106} INFO - QUALITY GATE FAILED: gate_silver failed 1/13 expectations on lakehouse/silver/documents: expect_column_values_to_be_unique(doc_id) observed=None
+[2026-08-06T00:49:32.005+0300] {subprocess.py:106} INFO - QUALITY GATE FAILED: gate_silver failed 1/13 expectations on lakehouse/silver/documents: expect_column_values_to_be_unique(doc_id) observed=None
+[2026-08-06 00:49:32,604] {subprocess.py:110} INFO - Command exited with return code 1
+[2026-08-06T00:49:32.604+0300] {subprocess.py:110} INFO - Command exited with return code 1
+[2026-08-06 00:49:32,611] {taskinstance.py:3337} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/sbrsh/.venvs/suka-airflow/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 776, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sbrsh/.venvs/suka-airflow/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 742, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sbrsh/.venvs/suka-airflow/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sbrsh/.venvs/suka-airflow/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 425, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sbrsh/.venvs/suka-airflow/lib/python3.12/site-packages/airflow/operators/bash.py", line 276, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2026-08-06T00:49:32.611+0300] {taskinstance.py:3337} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/sbrsh/.venvs/suka-airflow/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 776, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sbrsh/.venvs/suka-airflow/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 742, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sbrsh/.venvs/suka-airflow/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sbrsh/.venvs/suka-airflow/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 425, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sbrsh/.venvs/suka-airflow/lib/python3.12/site-packages/airflow/operators/bash.py", line 276, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2026-08-06T00:49:32.615+0300] {taskinstance.py:1242} INFO - Marking task as FAILED. dag_id=suka_document_pipeline, task_id=gate_silver, run_id=manual__2026-08-06T00:00:00+00:00, execution_date=20260806T000000, start_date=, end_date=20260805T214932
+[2026-08-06T00:49:32.645+0300] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2026-08-06T00:49:32.646+0300] {dag.py:3090} ERROR - Task failed; ti=<TaskInstance: suka_document_pipeline.gate_silver manual__2026-08-06T00:00:00+00:00 [failed]>
+Traceback (most recent call last):
+  File "/home/sbrsh/.venvs/suka-airflow/lib/python3.12/site-packages/airflow/models/dag.py", line 3083, in test
+    _run_task(
+  File "/home/sbrsh/.venvs/suka-airflow/lib/python3.12/site-packages/airflow/models/dag.py", line 4400, in _run_task
+    ti._run_raw_task(session=session, raise_on_defer=inline_trigger, mark_success=mark_success)
+  File "/home/sbrsh/.venvs/suka-airflow/lib/python3.12/site-packages/airflow/utils/session.py", line 94, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sbrsh/.venvs/suka-airflow/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3030, in _run_raw_task
+    return _run_raw_task(
+           ^^^^^^^^^^^^^^
+  File "/home/sbrsh/.venvs/suka-airflow/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 282, in _run_raw_task
+    TaskInstance._execute_task_with_callbacks(
+  File "/home/sbrsh/.venvs/suka-airflow/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3185, in _execute_task_with_callbacks
+    result = self._execute_task(context, task_orig)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sbrsh/.venvs/suka-airflow/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3209, in _execute_task
+    return _execute_task(self, context, task_orig)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sbrsh/.venvs/suka-airflow/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 776, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sbrsh/.venvs/suka-airflow/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 742, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sbrsh/.venvs/suka-airflow/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sbrsh/.venvs/suka-airflow/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 425, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sbrsh/.venvs/suka-airflow/lib/python3.12/site-packages/airflow/operators/bash.py", line 276, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2026-08-06T00:49:32.669+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: suka_document_pipeline.gate_gold manual__2026-08-06T00:00:00+00:00 [None]>, <TaskInstance: suka_document_pipeline.gate_chunks manual__2026-08-06T00:00:00+00:00 [None]>, <TaskInstance: suka_document_pipeline.build_gold manual__2026-08-06T00:00:00+00:00 [None]>, <TaskInstance: suka_document_pipeline.end manual__2026-08-06T00:00:00+00:00 [None]>, <TaskInstance: suka_document_pipeline.lineage_report manual__2026-08-06T00:00:00+00:00 [None]>, <TaskInstance: suka_document_pipeline.build_indexes manual__2026-08-06T00:00:00+00:00 [None]>, <TaskInstance: suka_document_pipeline.evaluate_rag manual__2026-08-06T00:00:00+00:00 [None]>}
+[2026-08-06T00:49:33.694+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: suka_document_pipeline.gate_gold manual__2026-08-06T00:00:00+00:00 [None]>, <TaskInstance: suka_document_pipeline.build_gold manual__2026-08-06T00:00:00+00:00 [None]>, <TaskInstance: suka_document_pipeline.end manual__2026-08-06T00:00:00+00:00 [None]>, <TaskInstance: suka_document_pipeline.lineage_report manual__2026-08-06T00:00:00+00:00 [None]>, <TaskInstance: suka_document_pipeline.build_indexes manual__2026-08-06T00:00:00+00:00 [None]>, <TaskInstance: suka_document_pipeline.evaluate_rag manual__2026-08-06T00:00:00+00:00 [None]>}
+[2026-08-06T00:49:34.717+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: suka_document_pipeline.gate_gold manual__2026-08-06T00:00:00+00:00 [None]>, <TaskInstance: suka_document_pipeline.end manual__2026-08-06T00:00:00+00:00 [None]>, <TaskInstance: suka_document_pipeline.lineage_report manual__2026-08-06T00:00:00+00:00 [None]>, <TaskInstance: suka_document_pipeline.build_indexes manual__2026-08-06T00:00:00+00:00 [None]>, <TaskInstance: suka_document_pipeline.evaluate_rag manual__2026-08-06T00:00:00+00:00 [None]>}
+[2026-08-06T00:49:35.739+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: suka_document_pipeline.end manual__2026-08-06T00:00:00+00:00 [None]>, <TaskInstance: suka_document_pipeline.lineage_report manual__2026-08-06T00:00:00+00:00 [None]>, <TaskInstance: suka_document_pipeline.build_indexes manual__2026-08-06T00:00:00+00:00 [None]>, <TaskInstance: suka_document_pipeline.evaluate_rag manual__2026-08-06T00:00:00+00:00 [None]>}
+[2026-08-06T00:49:36.761+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: suka_document_pipeline.end manual__2026-08-06T00:00:00+00:00 [None]>, <TaskInstance: suka_document_pipeline.lineage_report manual__2026-08-06T00:00:00+00:00 [None]>, <TaskInstance: suka_document_pipeline.evaluate_rag manual__2026-08-06T00:00:00+00:00 [None]>}
+[2026-08-06T00:49:37.783+0300] {dag.py:3061} WARNING - No tasks to run. unrunnable tasks: {<TaskInstance: suka_document_pipeline.end manual__2026-08-06T00:00:00+00:00 [None]>, <TaskInstance: suka_document_pipeline.lineage_report manual__2026-08-06T00:00:00+00:00 [None]>}
+[2026-08-06T00:49:38.809+0300] {dag.py:4396} INFO - [DAG TEST] starting task_id=lineage_report map_index=-1
+[2026-08-06T00:49:38.810+0300] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: suka_document_pipeline.lineage_report manual__2026-08-06T00:00:00+00:00 [scheduled]>
+[2026-08-06 00:49:38,849] {taskinstance.py:3158} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='suka' AIRFLOW_CTX_DAG_ID='suka_document_pipeline' AIRFLOW_CTX_TASK_ID='lineage_report' AIRFLOW_CTX_EXECUTION_DATE='2026-08-06T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-08-06T00:00:00+00:00'
+[2026-08-06T00:49:38.849+0300] {taskinstance.py:3158} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='suka' AIRFLOW_CTX_DAG_ID='suka_document_pipeline' AIRFLOW_CTX_TASK_ID='lineage_report' AIRFLOW_CTX_EXECUTION_DATE='2026-08-06T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-08-06T00:00:00+00:00'
+[2026-08-06T00:49:38.851+0300] {taskinstance.py:740} INFO - ::endgroup::
+[2026-08-06 00:49:38,852] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-08-06T00:49:38.852+0300] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-08-06 00:49:38,854] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /mnt/d/Claude-Code/Data-Engineer && PYTHONPATH=/mnt/d/Claude-Code/Data-Engineer/src SUKA_PIPELINE_RUN_ID="manual__2026-08-06T00:00:00+00:00" /home/sbrsh/.venvs/suka/bin/python -m suka.cli lineage-report']
+[2026-08-06T00:49:38.854+0300] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /mnt/d/Claude-Code/Data-Engineer && PYTHONPATH=/mnt/d/Claude-Code/Data-Engineer/src SUKA_PIPELINE_RUN_ID="manual__2026-08-06T00:00:00+00:00" /home/sbrsh/.venvs/suka/bin/python -m suka.cli lineage-report']
+[2026-08-06 00:49:38,863] {subprocess.py:99} INFO - Output:
+[2026-08-06T00:49:38.863+0300] {subprocess.py:99} INFO - Output:
+[2026-08-06 00:49:39,136] {subprocess.py:106} INFO - OpenLineage run report
+[2026-08-06T00:49:39.136+0300] {subprocess.py:106} INFO - OpenLineage run report
+[2026-08-06 00:49:39,138] {subprocess.py:106} INFO - ========================================================================================================
+[2026-08-06T00:49:39.138+0300] {subprocess.py:106} INFO - ========================================================================================================
+[2026-08-06 00:49:39,140] {subprocess.py:106} INFO - STAGE                                  STATE       SECS   IN  OUT  CHECKS       EVENTS
+[2026-08-06T00:49:39.140+0300] {subprocess.py:106} INFO - STAGE                                  STATE       SECS   IN  OUT  CHECKS       EVENTS
+[2026-08-06 00:49:39,142] {subprocess.py:106} INFO - --------------------------------------------------------------------------------------------------------
+[2026-08-06T00:49:39.142+0300] {subprocess.py:106} INFO - --------------------------------------------------------------------------------------------------------
+[2026-08-06 00:49:39,144] {subprocess.py:106} INFO - ingest.produce                         COMPLETE    1.11    1    1  -            START->COMPLETE
+[2026-08-06T00:49:39.144+0300] {subprocess.py:106} INFO - ingest.produce                         COMPLETE    1.11    1    1  -            START->COMPLETE
+[2026-08-06 00:49:39,147] {subprocess.py:106} INFO - ingest.consume_validate                COMPLETE    9.84    1    3  -            START->COMPLETE
+[2026-08-06T00:49:39.147+0300] {subprocess.py:106} INFO - ingest.consume_validate                COMPLETE    9.84    1    3  -            START->COMPLETE
+[2026-08-06 00:49:39,148] {subprocess.py:106} INFO - quality.gate_bronze                    COMPLETE    1.00    1    1  12 ok/0 bad  START->COMPLETE
+[2026-08-06T00:49:39.148+0300] {subprocess.py:106} INFO - quality.gate_bronze                    COMPLETE    1.00    1    1  12 ok/0 bad  START->COMPLETE
+[2026-08-06 00:49:39,150] {subprocess.py:106} INFO - lakehouse.build_silver                 COMPLETE    0.31    1    1  -            START->COMPLETE
+[2026-08-06T00:49:39.150+0300] {subprocess.py:106} INFO - lakehouse.build_silver                 COMPLETE    0.31    1    1  -            START->COMPLETE
+[2026-08-06 00:49:39,152] {subprocess.py:106} INFO - quality.gate_silver                    COMPLETE    0.96    1    1  13 ok/0 bad  START->COMPLETE
+[2026-08-06T00:49:39.152+0300] {subprocess.py:106} INFO - quality.gate_silver                    COMPLETE    0.96    1    1  13 ok/0 bad  START->COMPLETE
+[2026-08-06 00:49:39,154] {subprocess.py:106} INFO - rag.build_chunks                       COMPLETE    0.28    1    1  -            START->COMPLETE
+[2026-08-06T00:49:39.154+0300] {subprocess.py:106} INFO - rag.build_chunks                       COMPLETE    0.28    1    1  -            START->COMPLETE
+[2026-08-06 00:49:39,155] {subprocess.py:106} INFO - quality.gate_chunks                    COMPLETE    0.91    1    1  10 ok/0 bad  START->COMPLETE
+[2026-08-06T00:49:39.155+0300] {subprocess.py:106} INFO - quality.gate_chunks                    COMPLETE    0.91    1    1  10 ok/0 bad  START->COMPLETE
+[2026-08-06 00:49:39,157] {subprocess.py:106} INFO - lakehouse.build_gold                   COMPLETE    1.24    4    4  -            START->COMPLETE
+[2026-08-06T00:49:39.157+0300] {subprocess.py:106} INFO - lakehouse.build_gold                   COMPLETE    1.24    4    4  -            START->COMPLETE
+[2026-08-06 00:49:39,159] {subprocess.py:106} INFO - quality.gate_gold                      COMPLETE    3.13    4    4  26 ok/0 bad  START->COMPLETE
+[2026-08-06T00:49:39.159+0300] {subprocess.py:106} INFO - quality.gate_gold                      COMPLETE    3.13    4    4  26 ok/0 bad  START->COMPLETE
+[2026-08-06 00:49:39,160] {subprocess.py:106} INFO - quality.gate_gold_department_summary   COMPLETE    0.84    1    1  7 ok/0 bad   START->COMPLETE
+[2026-08-06T00:49:39.160+0300] {subprocess.py:106} INFO - quality.gate_gold_department_summary   COMPLETE    0.84    1    1  7 ok/0 bad   START->COMPLETE
+[2026-08-06 00:49:39,161] {subprocess.py:106} INFO - quality.gate_gold_doc_type_summary     COMPLETE    0.78    1    1  8 ok/0 bad   START->COMPLETE
+[2026-08-06T00:49:39.161+0300] {subprocess.py:106} INFO - quality.gate_gold_doc_type_summary     COMPLETE    0.78    1    1  8 ok/0 bad   START->COMPLETE
+[2026-08-06 00:49:39,163] {subprocess.py:106} INFO - quality.gate_gold_corpus_kpis          COMPLETE    0.71    1    1  5 ok/0 bad   START->COMPLETE
+[2026-08-06T00:49:39.163+0300] {subprocess.py:106} INFO - quality.gate_gold_corpus_kpis          COMPLETE    0.71    1    1  5 ok/0 bad   START->COMPLETE
+[2026-08-06 00:49:39,165] {subprocess.py:106} INFO - quality.gate_gold_ingestion_quality    COMPLETE    0.72    1    1  6 ok/0 bad   START->COMPLETE
+[2026-08-06T00:49:39.165+0300] {subprocess.py:106} INFO - quality.gate_gold_ingestion_quality    COMPLETE    0.72    1    1  6 ok/0 bad   START->COMPLETE
+[2026-08-06 00:49:39,166] {subprocess.py:106} INFO - rag.build_indexes                      COMPLETE   18.79    1    2  -            START->COMPLETE
+[2026-08-06T00:49:39.166+0300] {subprocess.py:106} INFO - rag.build_indexes                      COMPLETE   18.79    1    2  -            START->COMPLETE
+[2026-08-06 00:49:39,168] {subprocess.py:106} INFO - rag.evaluate                           COMPLETE   33.99    2    1  -            START->COMPLETE
+[2026-08-06T00:49:39.168+0300] {subprocess.py:106} INFO - rag.evaluate                           COMPLETE   33.99    2    1  -            START->COMPLETE
+[2026-08-06 00:49:39,170] {subprocess.py:106} INFO - ingest.produce                         COMPLETE    0.40    1    1  -            START->COMPLETE
+[2026-08-06T00:49:39.170+0300] {subprocess.py:106} INFO - ingest.produce                         COMPLETE    0.40    1    1  -            START->COMPLETE
+[2026-08-06 00:49:39,171] {subprocess.py:106} INFO - ingest.consume_validate                COMPLETE    8.61    1    3  -            START->COMPLETE
+[2026-08-06T00:49:39.171+0300] {subprocess.py:106} INFO - ingest.consume_validate                COMPLETE    8.61    1    3  -            START->COMPLETE
+[2026-08-06 00:49:39,172] {subprocess.py:106} INFO - quality.gate_bronze                    COMPLETE    1.29    1    1  12 ok/0 bad  START->COMPLETE
+[2026-08-06T00:49:39.172+0300] {subprocess.py:106} INFO - quality.gate_bronze                    COMPLETE    1.29    1    1  12 ok/0 bad  START->COMPLETE
+[2026-08-06 00:49:39,173] {subprocess.py:106} INFO - lakehouse.build_silver                 COMPLETE    0.47    1    1  -            START->COMPLETE
+[2026-08-06T00:49:39.173+0300] {subprocess.py:106} INFO - lakehouse.build_silver                 COMPLETE    0.47    1    1  -            START->COMPLETE
+[2026-08-06 00:49:39,175] {subprocess.py:106} INFO - quality.gate_silver                    COMPLETE    1.36    1    1  13 ok/0 bad  START->COMPLETE
+[2026-08-06T00:49:39.175+0300] {subprocess.py:106} INFO - quality.gate_silver                    COMPLETE    1.36    1    1  13 ok/0 bad  START->COMPLETE
+[2026-08-06 00:49:39,176] {subprocess.py:106} INFO - rag.build_chunks                       COMPLETE    0.31    1    1  -            START->COMPLETE
+[2026-08-06T00:49:39.176+0300] {subprocess.py:106} INFO - rag.build_chunks                       COMPLETE    0.31    1    1  -            START->COMPLETE
+[2026-08-06 00:49:39,178] {subprocess.py:106} INFO - quality.gate_chunks                    COMPLETE    1.22    1    1  10 ok/0 bad  START->COMPLETE
+[2026-08-06T00:49:39.178+0300] {subprocess.py:106} INFO - quality.gate_chunks                    COMPLETE    1.22    1    1  10 ok/0 bad  START->COMPLETE
+[2026-08-06 00:49:39,179] {subprocess.py:106} INFO - lakehouse.build_gold                   COMPLETE    1.18    4    4  -            START->COMPLETE
+[2026-08-06T00:49:39.179+0300] {subprocess.py:106} INFO - lakehouse.build_gold                   COMPLETE    1.18    4    4  -            START->COMPLETE
+[2026-08-06 00:49:39,180] {subprocess.py:106} INFO - quality.gate_gold                      COMPLETE    4.02    4    4  26 ok/0 bad  START->COMPLETE
+[2026-08-06T00:49:39.180+0300] {subprocess.py:106} INFO - quality.gate_gold                      COMPLETE    4.02    4    4  26 ok/0 bad  START->COMPLETE
+[2026-08-06 00:49:39,182] {subprocess.py:106} INFO - quality.gate_gold_department_summary   COMPLETE    1.06    1    1  7 ok/0 bad   START->COMPLETE
+[2026-08-06T00:49:39.182+0300] {subprocess.py:106} INFO - quality.gate_gold_department_summary   COMPLETE    1.06    1    1  7 ok/0 bad   START->COMPLETE
+[2026-08-06 00:49:39,184] {subprocess.py:106} INFO - quality.gate_gold_doc_type_summary     COMPLETE    1.02    1    1  8 ok/0 bad   START->COMPLETE
+[2026-08-06T00:49:39.184+0300] {subprocess.py:106} INFO - quality.gate_gold_doc_type_summary     COMPLETE    1.02    1    1  8 ok/0 bad   START->COMPLETE
+[2026-08-06 00:49:39,185] {subprocess.py:106} INFO - quality.gate_gold_corpus_kpis          COMPLETE    0.94    1    1  5 ok/0 bad   START->COMPLETE
+[2026-08-06T00:49:39.185+0300] {subprocess.py:106} INFO - quality.gate_gold_corpus_kpis          COMPLETE    0.94    1    1  5 ok/0 bad   START->COMPLETE
+[2026-08-06 00:49:39,186] {subprocess.py:106} INFO - quality.gate_gold_ingestion_quality    COMPLETE    0.93    1    1  6 ok/0 bad   START->COMPLETE
+[2026-08-06T00:49:39.186+0300] {subprocess.py:106} INFO - quality.gate_gold_ingestion_quality    COMPLETE    0.93    1    1  6 ok/0 bad   START->COMPLETE
+[2026-08-06 00:49:39,188] {subprocess.py:106} INFO - rag.build_indexes                      COMPLETE   20.22    1    2  -            START->COMPLETE
+[2026-08-06T00:49:39.188+0300] {subprocess.py:106} INFO - rag.build_indexes                      COMPLETE   20.22    1    2  -            START->COMPLETE
+[2026-08-06 00:49:39,189] {subprocess.py:106} INFO - rag.evaluate                           COMPLETE   33.42    2    1  -            START->COMPLETE
+[2026-08-06T00:49:39.189+0300] {subprocess.py:106} INFO - rag.evaluate                           COMPLETE   33.42    2    1  -            START->COMPLETE
+[2026-08-06 00:49:39,191] {subprocess.py:106} INFO - quality.demo_gate_silver_duplicated_doc_id FAIL        1.30    1    1  12 ok/1 bad  START->FAIL
+[2026-08-06T00:49:39.191+0300] {subprocess.py:106} INFO - quality.demo_gate_silver_duplicated_doc_id FAIL        1.30    1    1  12 ok/1 bad  START->FAIL
+[2026-08-06 00:49:39,192] {subprocess.py:106} INFO -     error: QualityGateFailed: demo_gate_silver_duplicated_doc_id failed 1/13 expectations on _demo/silver_g
+[2026-08-06T00:49:39.192+0300] {subprocess.py:106} INFO -     error: QualityGateFailed: demo_gate_silver_duplicated_doc_id failed 1/13 expectations on _demo/silver_g
+[2026-08-06 00:49:39,193] {subprocess.py:106} INFO - demo.deliberate_failure.214854         FAIL        0.01    0    0  -            START->FAIL
+[2026-08-06T00:49:39.193+0300] {subprocess.py:106} INFO - demo.deliberate_failure.214854         FAIL        0.01    0    0  -            START->FAIL
+[2026-08-06 00:49:39,195] {subprocess.py:106} INFO -     error: ValueError: deliberate failure to demonstrate the FAIL lineage event
+[2026-08-06T00:49:39.195+0300] {subprocess.py:106} INFO -     error: ValueError: deliberate failure to demonstrate the FAIL lineage event
+[2026-08-06 00:49:39,196] {subprocess.py:106} INFO - ingest.produce                         COMPLETE    0.99    1    1  -            START->COMPLETE
+[2026-08-06T00:49:39.196+0300] {subprocess.py:106} INFO - ingest.produce                         COMPLETE    0.99    1    1  -            START->COMPLETE
+[2026-08-06 00:49:39,198] {subprocess.py:106} INFO - ingest.consume_validate                COMPLETE    8.79    1    3  -            START->COMPLETE
+[2026-08-06T00:49:39.198+0300] {subprocess.py:106} INFO - ingest.consume_validate                COMPLETE    8.79    1    3  -            START->COMPLETE
+[2026-08-06 00:49:39,199] {subprocess.py:106} INFO - quality.gate_bronze                    COMPLETE    1.37    1    1  12 ok/0 bad  START->COMPLETE
+[2026-08-06T00:49:39.199+0300] {subprocess.py:106} INFO - quality.gate_bronze                    COMPLETE    1.37    1    1  12 ok/0 bad  START->COMPLETE
+[2026-08-06 00:49:39,200] {subprocess.py:106} INFO - lakehouse.build_silver                 COMPLETE    0.53    1    1  -            START->COMPLETE
+[2026-08-06T00:49:39.200+0300] {subprocess.py:106} INFO - lakehouse.build_silver                 COMPLETE    0.53    1    1  -            START->COMPLETE
+[2026-08-06 00:49:39,202] {subprocess.py:106} INFO - quality.gate_silver                    FAIL        1.45    1    1  12 ok/1 bad  START->FAIL
+[2026-08-06T00:49:39.202+0300] {subprocess.py:106} INFO - quality.gate_silver                    FAIL        1.45    1    1  12 ok/1 bad  START->FAIL
+[2026-08-06 00:49:39,203] {subprocess.py:106} INFO -     error: QualityGateFailed: gate_silver failed 1/13 expectations on lakehouse/silver/documents: expect_co
+[2026-08-06T00:49:39.203+0300] {subprocess.py:106} INFO -     error: QualityGateFailed: gate_silver failed 1/13 expectations on lakehouse/silver/documents: expect_co
+[2026-08-06 00:49:39,205] {subprocess.py:106} INFO - --------------------------------------------------------------------------------------------------------
+[2026-08-06T00:49:39.205+0300] {subprocess.py:106} INFO - --------------------------------------------------------------------------------------------------------
+[2026-08-06 00:49:39,206] {subprocess.py:106} INFO - 37 stage runs: 34 COMPLETE, 3 FAIL, 0 unfinished
+[2026-08-06T00:49:39.206+0300] {subprocess.py:106} INFO - 37 stage runs: 34 COMPLETE, 3 FAIL, 0 unfinished
+[2026-08-06 00:49:39,208] {subprocess.py:106} INFO - 
+[2026-08-06T00:49:39.208+0300] {subprocess.py:106} INFO - 
+[2026-08-06 00:49:39,210] {subprocess.py:106} INFO - Events file: /mnt/d/Claude-Code/Data-Engineer/data/lineage/events.jsonl (74 events)
+[2026-08-06T00:49:39.210+0300] {subprocess.py:106} INFO - Events file: /mnt/d/Claude-Code/Data-Engineer/data/lineage/events.jsonl (74 events)
+[2026-08-06 00:49:39,211] {subprocess.py:106} INFO - Wrote evidence/lineage_report.txt and evidence/lineage_graph.mmd
+[2026-08-06T00:49:39.211+0300] {subprocess.py:106} INFO - Wrote evidence/lineage_report.txt and evidence/lineage_graph.mmd
+[2026-08-06 00:49:39,212] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-08-06T00:49:39.212+0300] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-08-06T00:49:39.234+0300] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2026-08-06T00:49:39.235+0300] {taskinstance.py:361} INFO - Marking task as SUCCESS. dag_id=suka_document_pipeline, task_id=lineage_report, run_id=manual__2026-08-06T00:00:00+00:00, execution_date=20260806T000000, start_date=, end_date=20260805T214939
+[2026-08-06T00:49:39.265+0300] {dag.py:4410} INFO - [DAG TEST] end task task_id=lineage_report map_index=-1
+[2026-08-06T00:49:39.269+0300] {dagrun.py:823} ERROR - Marking run <DagRun suka_document_pipeline @ 2026-08-06 00:00:00+00:00: manual__2026-08-06T00:00:00+00:00, state:running, queued_at: None. externally triggered: False> failed
+[2026-08-06T00:49:39.270+0300] {dagrun.py:905} INFO - DagRun Finished: dag_id=suka_document_pipeline, execution_date=2026-08-06 00:00:00+00:00, run_id=manual__2026-08-06T00:00:00+00:00, run_start_date=2026-08-06 00:00:00+00:00, run_end_date=2026-08-05 21:49:39.270727+00:00, run_duration=-7820.729273, state=failed, external_trigger=False, run_type=manual, data_interval_start=2026-08-05 00:00:00+00:00, data_interval_end=2026-08-06 00:00:00+00:00, dag_hash=None
+DagRun failed

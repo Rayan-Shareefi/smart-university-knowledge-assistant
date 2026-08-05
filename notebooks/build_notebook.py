@@ -347,11 +347,14 @@ report = json.loads(report_path.read_text())
 print(f"questions               : {report['questions']}")
 print(f"answer accuracy         : {report['answer_accuracy']:.0%}")
 print(f"citation rate           : {report['citation_rate']:.0%}")
-print(f"expected-document recall: {report['expected_doc_recall']:.0%}")
+print(f"retrieval recall        : {report['expected_doc_recall']:.0%}   (expected doc among retrieved chunks)")
+print(f"citation recall         : {report.get('expected_doc_citation_recall', float('nan')):.0%}   (expected doc among CITED sources)")
 print(f"threshold               : {report['min_accuracy_required']:.0%}")
 print(f"passed                  : {report['passed']}")
 print()
-pd.DataFrame(report["results"])[["question", "correct", "cited", "expected_doc_id", "retrieved_expected_doc"]]
+pd.DataFrame(report["results"])[
+    ["question", "correct", "cited", "expected_doc_id", "retrieved_expected_doc", "cited_expected_doc"]
+]
 """),
 
     md("""
@@ -386,6 +389,43 @@ for result in demos.demo_gate_failure(settings):
     print(f"       {result.detail}")
     for key, value in result.evidence.items():
         print(f"         {key}: {str(value)[:150]}")
+"""),
+
+    md("""
+### And the DAG genuinely stops
+
+A raised exception failing a task is only half the claim. The other half is
+that Airflow leaves everything downstream unrun. `evidence/logs/08_airflow_gate_failure.log`
+is a real DAG run against a Silver table corrupted with a duplicate `doc_id`.
+"""),
+
+    code("""
+log_path = REPO_ROOT / "evidence" / "logs" / "08_airflow_gate_failure.log"
+if not log_path.exists():
+    print("Not captured yet. Run: bash scripts/capture_evidence.sh")
+else:
+    import re
+    outcomes = {}
+    for state, task in re.findall(
+        r"Marking task as (SUCCESS|FAILED|UPSTREAM_FAILED)\\. dag_id=[^,]*, task_id=([^,]*)",
+        log_path.read_text(errors="replace"),
+    ):
+        outcomes.setdefault(task, state)
+
+    order = ["begin", "produce_to_kafka", "consume_and_validate", "gate_bronze",
+             "build_silver", "gate_silver", "build_chunks", "gate_chunks",
+             "build_gold", "gate_gold", "build_indexes", "evaluate_rag",
+             "lineage_report", "end"]
+    for task in order:
+        state = outcomes.get(task, "(never ran)")
+        mark = {"SUCCESS": "  ok  ", "FAILED": " FAIL ", "UPSTREAM_FAILED": " halted"}.get(state, "  --  ")
+        print(f"  [{mark}] {task:<24} {state}")
+
+    halted = sum(1 for s in outcomes.values() if s == "UPSTREAM_FAILED")
+    print()
+    print(f"{halted} task(s) left unrun because the Silver gate failed.")
+    print("The vector store was never rebuilt, so the assistant could not have")
+    print("started answering from the corrupted table.")
 """),
 
     md("""

@@ -54,7 +54,7 @@
     "demo": "lineage_emits_fail_event",
     "behaved_correctly": true,
     "detail": "emitted START -> FAIL (expected START -> FAIL)",
-    "job": "demo.deliberate_failure.204938",
+    "job": "demo.deliberate_failure.214854",
     "states": [
       "START",
       "FAIL"

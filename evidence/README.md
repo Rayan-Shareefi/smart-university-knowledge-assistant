@@ -1,6 +1,6 @@
 # Evidence
 
-Captured from a real pipeline run at 2026-08-05T20:49:46+00:00.
+Captured from a real pipeline run at 2026-08-05T21:51:45+00:00.
 
 | File | What it shows |
 |---|---|
@@ -12,5 +12,7 @@ Captured from a real pipeline run at 2026-08-05T20:49:46+00:00.
 | [lineage_graph.mmd](lineage_graph.mmd) | Dataset-level lineage graph (Mermaid) |
 | [rag_evaluation.json](rag_evaluation.json) | Gold-standard question set results |
 | [failure_path_demos.json](failure_path_demos.json) | Proof that the safeguards actually fire |
-| [logs/](logs/) | Raw stdout from the real runs, including the Airflow DAG |
+| [logs/02_airflow_dag_run.log](logs/02_airflow_dag_run.log) | A full Airflow DAG run, all 14 tasks SUCCESS |
+| [logs/08_airflow_gate_failure.log](logs/08_airflow_gate_failure.log) | A DAG run against corrupted Silver: the gate fails and every downstream task stays unrun |
+| [logs/](logs/) | Raw stdout from every stage of the real runs |
 
