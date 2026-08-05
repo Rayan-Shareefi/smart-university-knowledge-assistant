@@ -162,6 +162,39 @@ is given up.
 
 ---
 
+## Quick start
+
+Three commands to install everything, then one to run the whole pipeline:
+
+```bash
+bash scripts/setup_toolchain.sh      # uv, a JDK and Kafka, all under $HOME
+bash scripts/setup_python_envs.sh    # the two virtual environments
+bash scripts/kafka_start.sh          # broker + topics
+./scripts/suka pipeline              # ingest -> lakehouse -> RAG, every gate on the way
+```
+
+Then ask it something:
+
+```bash
+./scripts/suka ask "What is the minimum attendance requirement?"
+```
+
+```
+Q: What is the minimum attendance requirement?
+
+4.1 A student whose attendance in a course falls below 75% without an accepted
+excuse is barred from sitting the final examination of that course. [1]
+
+Sources:
+  [1] CCS-REG-002 v1.4 | Attendance and Absence Policy |
+      Attendance and Absence Policy > Article 4: Denial of Entry to the Final Examination
+```
+
+The first run downloads about 180 MB of models; later runs use the cache. The
+sections below cover the same ground in detail.
+
+---
+
 ## Prerequisites
 
 - **Linux, macOS, or Windows with WSL2.** Apache Airflow does not run natively
@@ -236,40 +269,55 @@ source scripts/env.sh
 
 ### Option B: stage by stage from the CLI
 
-```bash
-source scripts/env.sh
-alias suka="$SUKA_PY -m suka.cli"
+`scripts/suka` sources the environment and runs the right interpreter, so there
+is nothing to activate:
 
-suka build-corpus     # render the Markdown corpus into PDF / DOCX / MD
-suka produce          # publish 34 messages (22 valid + 12 deliberately broken)
-suka consume          # validate; 22 -> Bronze, 12 -> DLQ + quarantine
-suka gate bronze      # Great Expectations gate
-suka silver           # clean, deduplicate, MERGE on doc_id
-suka gate silver      # asserts one row per doc_id: proves the MERGE upserted
-suka chunk            # section-aware chunking
-suka gate chunks
-suka gold             # rebuild the four aggregate tables
-suka gate gold
-suka index            # embed into ChromaDB + build the BM25 index
-suka evaluate         # score the gold-standard question set
-suka lineage-report   # summarise the emitted OpenLineage events
+```bash
+./scripts/suka build-corpus     # render the Markdown corpus into PDF / DOCX / MD
+./scripts/suka produce          # publish 34 messages (22 valid + 12 deliberately broken)
+./scripts/suka consume          # validate; 22 -> Bronze, 12 -> DLQ + quarantine
+./scripts/suka gate bronze      # Great Expectations gate
+./scripts/suka silver           # clean, deduplicate, MERGE on doc_id
+./scripts/suka gate silver      # asserts one row per doc_id: proves the MERGE upserted
+./scripts/suka chunk            # section-aware chunking
+./scripts/suka gate chunks
+./scripts/suka gold             # rebuild the four aggregate tables
+./scripts/suka gate gold
+./scripts/suka index            # embed into ChromaDB + build the BM25 index
+./scripts/suka evaluate         # score the gold-standard question set
+./scripts/suka lineage-report   # summarise the emitted OpenLineage events
 ```
 
 Or all of it in one go:
 
 ```bash
-suka pipeline
+./scripts/suka pipeline
+```
+
+**From Windows PowerShell**, `suka.ps1` forwards the same commands into WSL:
+
+```powershell
+.\suka.ps1 pipeline
 ```
 
 ### Ask it something
 
 ```bash
-suka ask "What is the minimum attendance requirement?"
-suka ask "How many credit hours is SWE 321?" --explain
+./scripts/suka ask "What is the minimum attendance requirement?"
+./scripts/suka ask "How many credit hours is SWE 321?" --explain
 ```
 
 `--explain` prints the retrieval trace: which chunks each leg found, their RRF
 scores, and what the cross-encoder promoted or dropped.
+
+```
+  CHUNK                  VIA          DENSE    BM25       RRF   RERANK
+  LIB-REG-001#0003       dense+bm25       3       3   0.03175     5.41
+  STU-FAQ-001#0007       dense+bm25       9       1   0.03089     4.99
+  ...
+  promoted by reranker: LIB-REG-001#0004
+  dropped by reranker:  LIB-REG-001#0005
+```
 
 ---
 
