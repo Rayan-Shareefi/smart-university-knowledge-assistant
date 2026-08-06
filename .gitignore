@@ -25,6 +25,8 @@ course-material/
 # ---------------------------------------------------------------- runtime state
 airflow_home/
 kafka_data/
+# RUN.sh mirrors each run into logs/last-run.log so nothing is lost when a
+# double-clicked console closes. That is local scratch, not a deliverable.
 /logs/
 *.log
 *.pid

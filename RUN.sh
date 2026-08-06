@@ -52,6 +52,17 @@ while [ $# -gt 0 ]; do
   esac
 done
 
+# ------------------------------------------------------------------ transcript
+# Mirror everything to logs/last-run.log. On Windows this file is the only
+# record left if the console was opened by a double-click, because it closes
+# the moment the run ends. Colour codes are stripped from the file copy so it
+# stays readable in Notepad.
+mkdir -p logs
+if [ -z "${SUKA_RUN_LOGGING:-}" ] && command -v tee >/dev/null 2>&1; then
+  export SUKA_RUN_LOGGING=1
+  exec > >(tee >(sed -u 's/\x1b\[[0-9;]*m//g' > logs/last-run.log)) 2>&1
+fi
+
 # ------------------------------------------------------------------ output
 c_head=$'\033[36m'; c_ok=$'\033[32m'; c_warn=$'\033[33m'; c_err=$'\033[31m'; c_off=$'\033[0m'
 step() { printf '\n%s=== %s %s%s\n' "$c_head" "$1" "$(printf '=%.0s' $(seq 1 $((62 - ${#1}))))" "$c_off"; }

@@ -78,16 +78,27 @@ goto :finish
 
 REM ===========================================================================
 :finish
-REM  No pause and no prompt here, deliberately.
+REM  Was this started from Explorer rather than from a terminal that was
+REM  already open? Explorer runs it as `cmd /c "...\RUN.cmd"`, so this script's
+REM  own name appears in the command line that created this console. A terminal
+REM  that was already open shows only `cmd.exe` there.
 REM
-REM  An earlier version paused with "press any key to close this window", which
-REM  left the terminal stuck: the run had finished but nothing could be typed.
-REM  Replacing it with an interactive sub-shell was no better, because there is
-REM  no reliable way in batch to tell a double-click from a normal invocation -
-REM  PowerShell also launches a .cmd through `cmd /c` with the full path, so
-REM  every check for the script's own name in %cmdcmdline% fires either way.
+REM  It matters because in the Explorer case the console disappears the instant
+REM  this script returns, taking the whole run with it - which is exactly what
+REM  happened after an earlier version removed its pause.
 REM
-REM  So this simply returns to whatever shell called it. Double-clicking still
-REM  works, but the window closes at the end, which is why the README asks for
-REM  it to be run from a terminal.
+REM  `timeout` is used rather than `pause` so it can never leave a terminal
+REM  stuck: any key continues immediately, and it releases on its own anyway.
+REM  Either way the full run is in logs\last-run.log.
+echo %cmdcmdline% | find /i "%~nx0" >nul
+if not errorlevel 1 (
+    echo.
+    echo   Full output of this run was saved to:
+    echo       %~dp0logs\last-run.log
+    echo.
+    REM `timeout` refuses to run when stdin is redirected, which happens if the
+    REM output is piped somewhere. Fall back to pause in that case.
+    timeout /t 90 2>nul || pause
+)
+
 exit /b %EXITCODE%
