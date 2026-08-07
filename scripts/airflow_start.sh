@@ -33,7 +33,19 @@ start_component () {
 }
 
 start_component scheduler "$AIRFLOW_BIN" scheduler
-start_component webserver "$AIRFLOW_BIN" webserver --port 8080
+
+# Bind the UI to the loopback interface only.
+#
+# Airflow defaults web_server_host to 0.0.0.0, which listens on every network
+# interface. This project ships a known admin login (suka/suka, documented in
+# the README so the DAG can be demonstrated), so on a shared network - campus
+# wifi, a café, a hotel - anyone who found port 8080 could sign in as Admin.
+# Airflow runs its tasks through BashOperator, so that is not just read access
+# to a dashboard; it is arbitrary command execution on this machine.
+#
+# 127.0.0.1 makes the UI reachable from this computer and nowhere else, which
+# is all a local demonstration needs.
+start_component webserver "$AIRFLOW_BIN" webserver --hostname 127.0.0.1 --port 8080
 
 log "waiting for the webserver ..."
 for _ in $(seq 1 45); do

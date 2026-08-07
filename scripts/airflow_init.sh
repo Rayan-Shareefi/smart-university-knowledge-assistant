@@ -39,6 +39,13 @@ if [ -f "$CFG" ]; then
   # The pipeline is a batch job; a paused DAG on creation avoids a surprise
   # run against an empty lakehouse the moment the scheduler starts.
   sed -i "s|^dags_are_paused_at_creation = .*|dags_are_paused_at_creation = True|" "$CFG"
+  # Listen on loopback only. Airflow's default is 0.0.0.0, every interface,
+  # and this project ships a known admin login so the DAG can be demonstrated.
+  # On a shared network that combination hands anyone who finds port 8080 an
+  # Admin session, and Airflow runs tasks through BashOperator - so it is
+  # command execution on this machine, not just a dashboard.
+  log "binding the web UI to 127.0.0.1 (Airflow defaults to all interfaces)"
+  sed -i "s|^web_server_host = .*|web_server_host = 127.0.0.1|" "$CFG"
 fi
 
 # ------------------------------------------------------------------ admin user
