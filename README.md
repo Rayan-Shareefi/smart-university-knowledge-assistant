@@ -154,8 +154,8 @@ Full detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 **Proving the failure paths** (rubric: *"prove the failure paths, not just the
 happy path"*) is a first-class command:
 
-```bash
-python -m suka.cli demo
+```
+suka.cmd demo
 ```
 
 It shows Delta refusing a badly typed write, a corrupted Silver table failing
@@ -217,8 +217,9 @@ below. `RUN.cmd` is a batch file rather than a PowerShell script because
 Windows sets PowerShell's execution policy to Restricted by default, which
 refuses to run `.ps1` files at all.
 
-Double-clicking `RUN.cmd` works, but the window closes when the run ends and
-takes the output with it, so a terminal is better.
+Double-clicking `RUN.cmd` works too: it holds the window open at the end so the
+output can be read. Either way the whole run is also written to
+`logs\last-run.log`.
 
 That is the whole thing. One command installs every prerequisite into your home
 folder, starts the Kafka broker, runs the complete pipeline, and then answers a
@@ -437,18 +438,22 @@ correct; they describe different points in the same run.
 
 Check the state of everything at any time:
 
-```bash
-suka status                  # row counts and Delta versions for every table
-suka history silver          # the Delta transaction log
 ```
+suka.cmd status                  # row counts and Delta versions for every table
+suka.cmd history silver          # the Delta transaction log
+```
+
+On Linux or macOS use `./scripts/suka` in place of `suka.cmd`.
 
 ### Proving the MERGE
 
 Ingesting the update batch (three revised documents and two the pipeline has
 never seen) drives both branches of the upsert at once:
 
-```bash
-suka produce --batch update --no-invalid && suka consume && suka silver
+```
+suka.cmd produce --batch update --no-invalid
+suka.cmd consume
+suka.cmd silver
 ```
 
 ```
